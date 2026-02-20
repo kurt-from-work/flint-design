@@ -22,7 +22,6 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { ChevronsUpDown } from "lucide-react";
@@ -132,14 +131,6 @@ export default function CardsPage() {
         </Collapsible>
       </ShowcaseSection>
 
-      <ShowcaseSection title="Badge" description="Small status indicators and labels.">
-        <div className="flex flex-wrap gap-2">
-          <Badge>Default</Badge>
-          <Badge variant="secondary">Secondary</Badge>
-          <Badge variant="outline">Outline</Badge>
-          <Badge variant="destructive">Destructive</Badge>
-        </div>
-      </ShowcaseSection>
     </ShowcaseLayout>
   );
 }

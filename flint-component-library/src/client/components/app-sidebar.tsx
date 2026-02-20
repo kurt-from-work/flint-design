@@ -24,6 +24,9 @@ import {
   Accessibility,
   Braces,
   RectangleHorizontal,
+  Activity,
+  Terminal,
+  Pencil,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -58,10 +61,11 @@ const navSections: NavSection[] = [
       { label: "Color", href: "/foundations/color", icon: Palette },
       { label: "Typography", href: "/foundations/typography", icon: Type },
       { label: "Spacing", href: "/foundations/spacing", icon: Ruler },
-      { label: "Iconography", href: "/foundations/iconography", icon: Shapes, wip: true },
+      { label: "Iconography", href: "/foundations/iconography", icon: Shapes },
       { label: "Logos", href: "/foundations/logos", icon: Image, wip: true },
+      { label: "Illustrations", href: "/foundations/illustrations", icon: Pencil, wip: true },
       { label: "Border & Radius", href: "/foundations/radius", icon: RectangleHorizontal },
-      { label: "Accessibility", href: "/foundations/accessibility", icon: Accessibility, wip: true },
+      { label: "Accessibility", href: "/foundations/accessibility", icon: Accessibility },
       { label: "Tokens", href: "/foundations/tokens", icon: Braces },
     ],
   },
@@ -69,13 +73,14 @@ const navSections: NavSection[] = [
     title: "Components",
     items: [
       { label: "Buttons & Toggle", href: "/buttons", icon: MousePointerClick },
-      { label: "Inputs & Forms", href: "/inputs", icon: FormInput },
+      { label: "Forms & Input", href: "/forms", icon: FormInput },
       { label: "Cards & Containers", href: "/cards", icon: PanelTop },
-      { label: "Feedback & Overlays", href: "/feedback", icon: MessageSquare },
-      { label: "Layout & Navigation", href: "/layout", icon: Navigation },
+      { label: "Navigation & Layout", href: "/navigation", icon: Navigation },
+      { label: "Overlays", href: "/overlays", icon: Layers },
+      { label: "Messaging", href: "/messaging", icon: MessageSquare },
+      { label: "Status & Loading", href: "/status", icon: Activity },
       { label: "Data Display", href: "/data-display", icon: Table2 },
-      { label: "Typography & Misc", href: "/typography", icon: Type },
-      { label: "Surfaces & Layers", href: "/surfaces", icon: Layers },
+      { label: "Text & Code", href: "/text-code", icon: Terminal },
     ],
   },
 ];
@@ -105,7 +110,7 @@ function SidebarContent({
             Flint
           </h1>
         </div>
-        <p className="text-[10px] text-sidebar-foreground/60 ml-[26px]">Design System</p>
+        <span className="block text-[10px] font-extrabold tracking-widest uppercase ml-[26px] w-fit" style={{ background: "linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Design System</span>
       </div>
       <nav className="flex-1 overflow-y-auto px-2 pb-4">
         {navSections.map((section, sectionIdx) => (

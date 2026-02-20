@@ -1,26 +1,45 @@
 import Link from "next/link";
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { Badge } from "@/components/ui/badge";
+import {
+  Palette,
+  Type,
+  Ruler,
+  RectangleHorizontal,
+  Shapes,
+  Accessibility,
+  Braces,
+} from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
-const foundationPages = [
-  { name: "Color", description: "Palette, scales, and semantic tokens", href: "/foundations/color" },
-  { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography" },
-  { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing" },
-  { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius" },
-  { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens" },
+const foundationPages: {
+  name: string;
+  description: string;
+  href: string;
+  icon: LucideIcon;
+  color: string;
+}[] = [
+  { name: "Color", description: "Palette, scales, and semantic tokens", href: "/foundations/color", icon: Palette, color: "text-[#D8441A] dark:text-[#F97316]" },
+  { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography", icon: Type, color: "text-[#5C3330] dark:text-[#D4A5B9]" },
+  { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing", icon: Ruler, color: "text-[#0369A1] dark:text-[#38BDF8]" },
+  { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius", icon: RectangleHorizontal, color: "text-[#6B665C] dark:text-[#B9B3A6]" },
+  { name: "Iconography", description: "Lucide icons and emoji system", href: "/foundations/iconography", icon: Shapes, color: "text-[#9828D9] dark:text-[#C084FC]" },
+  { name: "Accessibility", description: "Building for inclusive design", href: "/foundations/accessibility", icon: Accessibility, color: "text-[#047857] dark:text-[#34D399]" },
+  { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens", icon: Braces, color: "text-[#BE123C] dark:text-[#FB7185]" },
 ];
 
 const componentGroups = [
-  { name: "Buttons & Toggle", count: 5, href: "/buttons" },
-  { name: "Inputs & Forms", count: 14, href: "/inputs" },
-  { name: "Cards & Containers", count: 4, href: "/cards" },
-  { name: "Feedback & Overlays", count: 10, href: "/feedback" },
-  { name: "Layout & Navigation", count: 7, href: "/layout" },
-  { name: "Data Display", count: 7, href: "/data-display" },
-  { name: "Typography & Misc", count: 5, href: "/typography" },
-  { name: "Surfaces & Layers", count: 3, href: "/surfaces" },
+  { name: "Buttons & Toggle", count: 4, href: "/buttons" },
+  { name: "Forms & Input", count: 14, href: "/forms" },
+  { name: "Cards & Containers", count: 3, href: "/cards" },
+  { name: "Navigation & Layout", count: 7, href: "/navigation" },
+  { name: "Overlays", count: 9, href: "/overlays" },
+  { name: "Messaging", count: 3, href: "/messaging" },
+  { name: "Status & Loading", count: 4, href: "/status" },
+  { name: "Data Display", count: 6, href: "/data-display" },
+  { name: "Text & Code", count: 3, href: "/text-code" },
 ];
 
 export default function Home() {
@@ -28,10 +47,10 @@ export default function Home() {
     <ShowcaseLayout>
       <div className="mb-8">
         <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">
-          Flint Design System
+          Design system + Component library
         </p>
         <h1 className="text-3xl font-bold tracking-tight mb-2" style={{ fontFamily: "var(--font-display)" }}>
-          Component Library
+          Better education by design
         </h1>
         <p className="text-muted-foreground text-lg">
           A living reference of every component, token, and foundation in the Flint design system.
@@ -45,18 +64,24 @@ export default function Home() {
           Foundations
         </p>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          {foundationPages.map((page) => (
-            <Link
-              key={page.href}
-              href={page.href}
-              className="group rounded-lg border border-border bg-brand-white dark:bg-card px-4 py-3 hover:border-primary hover:shadow-md dark:hover:border-primary/40 transition-all"
-            >
-              <h3 className="text-sm font-semibold text-brand-dark dark:text-foreground mb-0.5">
-                {page.name}
-              </h3>
-              <p className="text-[11px] text-muted-foreground">{page.description}</p>
-            </Link>
-          ))}
+          {foundationPages.map((page) => {
+            const Icon = page.icon;
+            return (
+              <Link
+                key={page.href}
+                href={page.href}
+                className="group rounded-lg border border-border bg-brand-white dark:bg-card px-4 py-3 hover:border-primary hover:shadow-md dark:hover:border-primary/40 transition-all"
+              >
+                <div className="flex items-center gap-2 mb-0.5">
+                  <Icon size={14} className={page.color} />
+                  <h3 className="text-sm font-semibold text-brand-dark dark:text-foreground">
+                    {page.name}
+                  </h3>
+                </div>
+                <p className="text-[11px] text-muted-foreground">{page.description}</p>
+              </Link>
+            );
+          })}
         </div>
       </div>
 

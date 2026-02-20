@@ -2,6 +2,7 @@
 
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { ShowcaseSection } from "@/client/components/showcase-section";
+import { Braces } from "lucide-react";
 
 /* ── Data ── */
 
@@ -66,11 +67,12 @@ const uiGreen = [
 ];
 
 const learningPastels = [
-  { name: "Cream", var: "learning-cream", hex: "#F7EBDA", usage: "Default background for learning cards and content areas" },
   { name: "Peach", var: "learning-peach", hex: "#F5CBA7", usage: "Warm highlight for creative and arts-related content" },
   { name: "Blue", var: "learning-blue", hex: "#DAE6F2", usage: "STEM and science subject indicators" },
   { name: "Green", var: "learning-green", hex: "#C5E0B4", usage: "Nature, environment, and health topics" },
   { name: "Mauve", var: "learning-mauve", hex: "#D4A5B9", usage: "Humanities, social studies, and literature" },
+  { name: "Lavender", var: "learning-lavender", hex: "#C9C0E8", usage: "Language arts, writing, and communication" },
+  { name: "Buttercup", var: "learning-buttercup", hex: "#F2DE8C", usage: "Mathematics, logic, and problem-solving" },
 ];
 
 const semanticTokens = [
@@ -221,10 +223,17 @@ export default function ColorPage() {
             </p>
           </div>
           <div className="rounded-lg border border-border bg-card p-5">
-            <div className="flex gap-1 mb-3">
-              <div className="h-3 w-6 rounded-sm" style={{ backgroundColor: "var(--background)" }} />
-              <div className="h-3 w-6 rounded-sm" style={{ backgroundColor: "var(--card)" }} />
-            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-3" aria-hidden="true">
+              <defs>
+                <linearGradient id="brand-gradient-icon" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stopColor="#F05023" />
+                  <stop offset="70%" stopColor="#E11D48" />
+                  <stop offset="100%" stopColor="#9828D9" />
+                </linearGradient>
+              </defs>
+              <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" stroke="url(#brand-gradient-icon)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1" stroke="url(#brand-gradient-icon)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
             <h3 className="text-sm font-semibold mb-1">Semantic Tokens</h3>
             <p className="text-xs text-muted-foreground">
               Theme-aware tokens that automatically adapt between light and dark mode.

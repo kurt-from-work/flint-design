@@ -12,7 +12,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Skeleton } from "@/components/ui/skeleton";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import {
@@ -70,7 +69,7 @@ export default function DataDisplayPage() {
     <ShowcaseLayout>
       <h1 className="text-3xl font-bold tracking-tight mb-2">Data Display</h1>
       <p className="text-muted-foreground mb-8">
-        Tables, avatars, skeletons, scroll areas, and carousels.
+        Tables, avatars, scroll areas, carousels, and charts.
       </p>
 
       <ShowcaseSection title="Table" description="A structured data table with headers and rows.">
@@ -127,23 +126,6 @@ export default function DataDisplayPage() {
           <Avatar>
             <AvatarFallback>DB</AvatarFallback>
           </Avatar>
-        </div>
-      </ShowcaseSection>
-
-      <ShowcaseSection title="Skeleton" description="Loading placeholder content.">
-        <div className="flex items-center space-x-4">
-          <Skeleton className="h-12 w-12 rounded-full" />
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-[min(250px,60vw)]" />
-            <Skeleton className="h-4 w-[min(200px,50vw)]" />
-          </div>
-        </div>
-        <div className="mt-4 space-y-3">
-          <Skeleton className="h-[125px] w-full rounded-xl" />
-          <div className="space-y-2">
-            <Skeleton className="h-4 w-full" />
-            <Skeleton className="h-4 w-4/5" />
-          </div>
         </div>
       </ShowcaseSection>
 

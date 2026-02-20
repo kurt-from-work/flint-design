@@ -100,11 +100,12 @@
   --ui-gray-700: #2A2722;
 
   /* ── Learning Pastels ── */
-  --learning-cream: #F7EBDA;
   --learning-peach: #F5CBA7;
   --learning-blue: #DAE6F2;
   --learning-green: #C5E0B4;
   --learning-mauve: #D4A5B9;
+  --learning-lavender: #C9C0E8;
+  --learning-buttercup: #F2DE8C;
 
   /* ── Brand Gradient (orange → red → purple) ── */
   --brand-gradient: linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%);
@@ -122,7 +123,7 @@
   --secondary: #F2E5D5;
   --secondary-hover: #FBEFDF;
   --secondary-foreground: var(--brand-dark);
-  --muted: var(--learning-cream);
+  --muted: #F7EBDA;
   --muted-foreground: var(--brand-brown);
   --accent: var(--ui-blue);
   --accent-foreground: #FFFFFF;
@@ -281,11 +282,12 @@
   --color-ui-gray-700: var(--ui-gray-700);
 
   /* Learning pastels */
-  --color-learning-cream: var(--learning-cream);
   --color-learning-peach: var(--learning-peach);
   --color-learning-blue: var(--learning-blue);
   --color-learning-green: var(--learning-green);
   --color-learning-mauve: var(--learning-mauve);
+  --color-learning-lavender: var(--learning-lavender);
+  --color-learning-buttercup: var(--learning-buttercup);
 
   /* Font family utilities */
   --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
