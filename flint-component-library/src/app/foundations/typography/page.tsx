@@ -199,7 +199,7 @@ export default function TypographyPage() {
       {/* Font Weight */}
       <ShowcaseSection
         title="Font Weight"
-        description="Flint uses two primary font weights to create hierarchy within text."
+        description="Flint uses four font weights to create hierarchy within text and navigation."
       >
         <div className="space-y-4">
           <div className="flex items-baseline gap-4">
@@ -208,11 +208,11 @@ export default function TypographyPage() {
           </div>
           <div className="flex items-baseline gap-4">
             <span className="text-lg font-medium">Medium (500)</span>
-            <span className="text-xs text-muted-foreground">Emphasized body text, active navigation items</span>
+            <span className="text-xs text-muted-foreground">Navigation items (default state), emphasized body text</span>
           </div>
           <div className="flex items-baseline gap-4">
             <span className="text-lg font-semibold">Semibold (600)</span>
-            <span className="text-xs text-muted-foreground">Headings (h2-h4), button labels, table headers</span>
+            <span className="text-xs text-muted-foreground">Headings (h2-h4), button labels, table headers, active navigation items</span>
           </div>
           <div className="flex items-baseline gap-4">
             <span className="text-lg font-bold">Bold (700)</span>

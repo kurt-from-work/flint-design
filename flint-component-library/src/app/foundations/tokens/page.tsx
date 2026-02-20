@@ -15,7 +15,7 @@ const tokenLayers = [
       { token: "--brand-orange", value: "#F05023" },
       { token: "--ui-blue", value: "#0369A1" },
       { token: "--ui-gray-400", value: "#908A7D" },
-      { token: "--learning-cream", value: "#F7EBDA" },
+      { token: "--learning-lavender", value: "#C9C0E8" },
     ],
   },
   {
@@ -27,7 +27,7 @@ const tokenLayers = [
       { token: "--background", value: "var(--brand-cream) / var(--dark-accent)" },
       { token: "--primary", value: "var(--ui-orange) / var(--ui-orange-hover)" },
       { token: "--card", value: "var(--brand-white) / var(--brand-deep-brown)" },
-      { token: "--muted", value: "var(--learning-cream) / var(--brand-brown)" },
+      { token: "--muted", value: "#F7EBDA / var(--brand-brown)" },
     ],
   },
   {
