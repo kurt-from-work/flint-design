@@ -4,13 +4,50 @@
 
 @custom-variant dark (&:is(.dark *));
 
+/* ─── GT Super Display Font ─── */
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold-Italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
 /* ─── Flint Design System ─── */
 
 :root {
   --font-size: 16px;
 
   /* ── Font families ── */
-  --font-display: var(--font-libre-baskerville, 'Libre Baskerville'), 'GT Super', Georgia, serif;
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
   --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
 
   /* ── Brand Core (immutable brand marks) ── */
@@ -251,7 +288,7 @@
   --color-learning-mauve: var(--learning-mauve);
 
   /* Font family utilities */
-  --font-display: var(--font-libre-baskerville, 'Libre Baskerville'), 'GT Super', Georgia, serif;
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
   --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
 }
 

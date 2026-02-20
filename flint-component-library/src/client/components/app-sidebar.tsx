@@ -57,7 +57,7 @@ const navSections: NavSection[] = [
     items: [
       { label: "Color", href: "/foundations/color", icon: Palette },
       { label: "Typography", href: "/foundations/typography", icon: Type },
-      { label: "Spacing", href: "/foundations/spacing", icon: Ruler, wip: true },
+      { label: "Spacing", href: "/foundations/spacing", icon: Ruler },
       { label: "Iconography", href: "/foundations/iconography", icon: Shapes, wip: true },
       { label: "Logos", href: "/foundations/logos", icon: Image, wip: true },
       { label: "Border & Radius", href: "/foundations/radius", icon: RectangleHorizontal },

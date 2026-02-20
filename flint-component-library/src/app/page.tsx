@@ -7,6 +7,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 const foundationPages = [
   { name: "Color", description: "Palette, scales, and semantic tokens", href: "/foundations/color" },
   { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography" },
+  { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing" },
   { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius" },
   { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens" },
 ];

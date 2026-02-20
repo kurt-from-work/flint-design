@@ -8,11 +8,12 @@ import { ShowcaseSection } from "@/client/components/showcase-section";
 const fontFamilies = [
   {
     name: "Display",
-    font: "GT Super Display / Libre Baskerville",
+    font: "GT Super Display",
+    fallback: "Libre Baskerville",
     cssVar: "--font-display",
     specimen: "The quick brown fox jumps over the lazy dog",
     description:
-      "A warm serif used for headings, page titles, and brand moments. GT Super Display is the primary typeface; Libre Baskerville serves as the web-safe fallback loaded from Google Fonts. The display font establishes Flint's personality: approachable, energetic, and grounded in education.",
+      "A warm serif used for headings, page titles, and brand moments. GT Super Display is self-hosted via @font-face at weights 400, 500, and 700. Libre Baskerville (Google Fonts) serves as the web-safe fallback. The display font establishes Flint's personality: approachable, energetic, and grounded in education.",
     usage: "Page titles (h1, h2), hero text, brand banners, onboarding headlines",
   },
   {
@@ -79,8 +80,16 @@ export default function TypographyPage() {
         <div className="space-y-8">
           {fontFamilies.map((f) => (
             <div key={f.name} className="space-y-3">
-              <div className="flex items-baseline gap-3">
+              <div className="flex items-baseline gap-3 flex-wrap">
                 <h3 className="text-sm font-semibold">{f.name}</h3>
+                <span className="text-sm text-muted-foreground">
+                  {f.font}
+                  {"fallback" in f && (f as { fallback: string }).fallback && (
+                    <span className="text-xs text-muted-foreground/60">
+                      {" "}/ {(f as { fallback: string }).fallback}
+                    </span>
+                  )}
+                </span>
                 <span className="text-xs text-muted-foreground font-mono">{f.cssVar}</span>
               </div>
               <div
