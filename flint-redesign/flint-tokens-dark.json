@@ -1,0 +1,337 @@
+{
+  "core": {
+    "desk": {
+      "$type": "color",
+      "$value": "#382B2D",
+      "$description": "Sidebar background — dark mode (warm dark brown)"
+    },
+    "light-desk": {
+      "$type": "color",
+      "$value": "#2E2325",
+      "$description": "Sidebar background dark — solid approximation of rgba(56,43,45,0.5). Use 50% layer opacity in Figma for true effect."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "#252120",
+      "$description": "Cards, content areas — dark mode"
+    },
+    "chalkboard": {
+      "$type": "color",
+      "$value": "#FAF5F0",
+      "$description": "Inverted — now light (used for text on dark)"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#FF6B2C",
+      "$description": "Brighter orange for dark backgrounds"
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "#FF7D42",
+      "$description": "Orange hover — lighter on dark"
+    },
+    "primary-light": {
+      "$type": "color",
+      "$value": "#2D1F18",
+      "$description": "Subtle orange tint — solid approximation of rgba(255,107,44,0.15) on dark bg"
+    },
+    "pencil": {
+      "$type": "color",
+      "$value": "#F2C94C",
+      "$description": "Yellow accent (unchanged)"
+    },
+    "soap": {
+      "$type": "color",
+      "$value": "#FF8A80",
+      "$description": "Coral accent (unchanged)"
+    },
+    "fruitsnack": {
+      "$type": "color",
+      "$value": "#F8BBD9",
+      "$description": "Pink accent (unchanged)"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "#F0EBE6",
+      "$description": "Main text — light on dark"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#A89F9F",
+      "$description": "Secondary text — dark mode"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#9A9090",
+      "$description": "Muted text — dark mode (WCAG AAA adjusted)"
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "#17090E",
+      "$description": "Text on light surfaces in dark mode"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "White text on orange buttons (unchanged)"
+    }
+  },
+  "border": {
+    "light": {
+      "$type": "color",
+      "$value": "#3A3230",
+      "$description": "Subtle dividers — dark mode"
+    },
+    "medium": {
+      "$type": "color",
+      "$value": "#4A4240",
+      "$description": "Stronger borders — dark mode"
+    },
+    "sidebar": {
+      "$type": "color",
+      "$value": "#3A3230",
+      "$description": "Sidebar border — dark mode"
+    }
+  },
+  "bg": {
+    "hover": {
+      "$type": "color",
+      "$value": "#302A28",
+      "$description": "Hover state — solid approximation of rgba(255,255,255,0.06) on dark bg"
+    },
+    "primary-light": {
+      "$type": "color",
+      "$value": "#2D1F18",
+      "$description": "Subtle orange tint — dark mode"
+    }
+  },
+  "pale": {
+    "yellow": {
+      "$type": "color",
+      "$value": "#3D3520",
+      "$description": "Dark mode — muted yellow (design system enhancement, not in prototype)"
+    },
+    "peach": {
+      "$type": "color",
+      "$value": "#3D2E1E",
+      "$description": "Dark mode — muted peach (design system enhancement, not in prototype)"
+    },
+    "blue": {
+      "$type": "color",
+      "$value": "#1E3040",
+      "$description": "Dark mode — muted blue (design system enhancement, not in prototype)"
+    },
+    "green": {
+      "$type": "color",
+      "$value": "#1E3525",
+      "$description": "Dark mode — muted green (design system enhancement, not in prototype)"
+    },
+    "mauve": {
+      "$type": "color",
+      "$value": "#2E1F3D",
+      "$description": "Dark mode — muted mauve (design system enhancement, not in prototype)"
+    },
+    "orange": {
+      "$type": "color",
+      "$value": "#3D2E1E",
+      "$description": "Dark mode — muted orange (design system enhancement, not in prototype)"
+    }
+  },
+  "category": {
+    "math": {
+      "$type": "color",
+      "$value": "#7C4DFF",
+      "$description": "Purple — Math subject"
+    },
+    "english": {
+      "$type": "color",
+      "$value": "#FF5252",
+      "$description": "Red — English subject"
+    },
+    "social-studies": {
+      "$type": "color",
+      "$value": "#FFAB40",
+      "$description": "Orange — Social Studies subject"
+    },
+    "science": {
+      "$type": "color",
+      "$value": "#69F0AE",
+      "$description": "Green — Science subject"
+    },
+    "comp-sci": {
+      "$type": "color",
+      "$value": "#40C4FF",
+      "$description": "Light blue — Computer Science subject"
+    },
+    "world-lang": {
+      "$type": "color",
+      "$value": "#7E57C2",
+      "$description": "Deep purple — World Languages subject"
+    },
+    "arts": {
+      "$type": "color",
+      "$value": "#FF4081",
+      "$description": "Pink — Arts subject"
+    },
+    "phys-ed": {
+      "$type": "color",
+      "$value": "#00E5FF",
+      "$description": "Cyan — Physical Education subject"
+    }
+  },
+  "activity": {
+    "blue-bg": {
+      "$type": "color",
+      "$value": "#1E3A5F",
+      "$description": "Activity card blue background — dark mode"
+    },
+    "blue-text": {
+      "$type": "color",
+      "$value": "#64B5F6",
+      "$description": "Activity card blue text — dark mode"
+    },
+    "green-bg": {
+      "$type": "color",
+      "$value": "#1E3E28",
+      "$description": "Activity card green background — dark mode"
+    },
+    "green-text": {
+      "$type": "color",
+      "$value": "#81C784",
+      "$description": "Activity card green text — dark mode"
+    },
+    "purple-bg": {
+      "$type": "color",
+      "$value": "#2E1F3D",
+      "$description": "Activity card purple background — dark mode"
+    },
+    "purple-text": {
+      "$type": "color",
+      "$value": "#BA68C8",
+      "$description": "Activity card purple text — dark mode"
+    },
+    "orange-bg": {
+      "$type": "color",
+      "$value": "#3D2E1E",
+      "$description": "Activity card orange background — dark mode"
+    },
+    "orange-text": {
+      "$type": "color",
+      "$value": "#FFB74D",
+      "$description": "Activity card orange text — dark mode"
+    },
+    "pink-bg": {
+      "$type": "color",
+      "$value": "#3D1E2E",
+      "$description": "Activity card pink background — dark mode"
+    },
+    "pink-text": {
+      "$type": "color",
+      "$value": "#F48FB1",
+      "$description": "Activity card pink text — dark mode"
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Tiny — badge padding, icon gaps"
+    },
+    "2": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Small — icon-to-text, nav padding vertical"
+    },
+    "3": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Nav item padding, sidebar internal"
+    },
+    "4": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Default padding, paragraph gaps"
+    },
+    "5": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Card content padding"
+    },
+    "6": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "Card padding, section internal spacing"
+    },
+    "8": {
+      "$type": "number",
+      "$value": 32,
+      "$description": "Between groups of content"
+    },
+    "10": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Section spacing"
+    },
+    "12": {
+      "$type": "number",
+      "$value": 48,
+      "$description": "Between major page sections"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Logo icon corners"
+    },
+    "md": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Buttons, nav items, inputs, small cards"
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Cards, modals, chat input"
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Large cards, hero elements"
+    },
+    "full": {
+      "$type": "number",
+      "$value": 9999,
+      "$description": "Circles — avatars, pills, notification dots"
+    }
+  },
+  "layout": {
+    "sidebar-expanded": {
+      "$type": "number",
+      "$value": 231,
+      "$description": "Sidebar width expanded"
+    },
+    "sidebar-collapsed": {
+      "$type": "number",
+      "$value": 56,
+      "$description": "Sidebar width collapsed"
+    },
+    "content-max": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Content area max width"
+    },
+    "content-narrow": {
+      "$type": "number",
+      "$value": 760,
+      "$description": "Narrow content — chat, forms"
+    },
+    "nav-height": {
+      "$type": "number",
+      "$value": 56,
+      "$description": "Sidebar header height"
+    }
+  }
+}

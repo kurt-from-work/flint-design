@@ -1,0 +1,337 @@
+{
+  "core": {
+    "desk": {
+      "$type": "color",
+      "$value": "#FAF5F0",
+      "$description": "Sidebar background, warm cream"
+    },
+    "light-desk": {
+      "$type": "color",
+      "$value": "#FFF6EC",
+      "$description": "Sidebar background — solid approximation of rgba(250,245,240,0.5). Use 50% layer opacity in Figma for true effect."
+    },
+    "paper": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "Cards, content areas"
+    },
+    "chalkboard": {
+      "$type": "color",
+      "$value": "#17090E",
+      "$description": "Dark elements, active nav state"
+    },
+    "primary": {
+      "$type": "color",
+      "$value": "#FD5512",
+      "$description": "Flint orange — buttons, links, accents"
+    },
+    "primary-hover": {
+      "$type": "color",
+      "$value": "#E84A0E",
+      "$description": "Orange hover state"
+    },
+    "primary-light": {
+      "$type": "color",
+      "$value": "#FEF0EB",
+      "$description": "Light orange tint — solid approximation of rgba(253,85,18,0.08)"
+    },
+    "pencil": {
+      "$type": "color",
+      "$value": "#F2C94C",
+      "$description": "Yellow accent"
+    },
+    "soap": {
+      "$type": "color",
+      "$value": "#FF8A80",
+      "$description": "Coral accent"
+    },
+    "fruitsnack": {
+      "$type": "color",
+      "$value": "#F8BBD9",
+      "$description": "Pink accent"
+    }
+  },
+  "text": {
+    "primary": {
+      "$type": "color",
+      "$value": "#201515",
+      "$description": "Main headings, body text"
+    },
+    "secondary": {
+      "$type": "color",
+      "$value": "#6B5E5E",
+      "$description": "Nav items, descriptions"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "#9B8F8F",
+      "$description": "Timestamps, placeholders, meta"
+    },
+    "inverse": {
+      "$type": "color",
+      "$value": "#FFF6EC",
+      "$description": "Text on dark backgrounds"
+    },
+    "on-primary": {
+      "$type": "color",
+      "$value": "#FFFFFF",
+      "$description": "White text on orange buttons"
+    }
+  },
+  "border": {
+    "light": {
+      "$type": "color",
+      "$value": "#F0EBE4",
+      "$description": "Subtle dividers, card borders"
+    },
+    "medium": {
+      "$type": "color",
+      "$value": "#E0D8CF",
+      "$description": "Stronger borders, chip outlines"
+    },
+    "sidebar": {
+      "$type": "color",
+      "$value": "#E4D1BC",
+      "$description": "Sidebar right border"
+    }
+  },
+  "bg": {
+    "hover": {
+      "$type": "color",
+      "$value": "#F5F0EB",
+      "$description": "Hover state — solid approximation of rgba(32,21,21,0.04)"
+    },
+    "primary-light": {
+      "$type": "color",
+      "$value": "#FEF0EB",
+      "$description": "Light orange tint"
+    }
+  },
+  "pale": {
+    "yellow": {
+      "$type": "color",
+      "$value": "#FFF9C4",
+      "$description": "Card accent, tag background"
+    },
+    "peach": {
+      "$type": "color",
+      "$value": "#FFE0B2",
+      "$description": "Card accent, tag background"
+    },
+    "blue": {
+      "$type": "color",
+      "$value": "#B3E5FC",
+      "$description": "Card accent, tag background"
+    },
+    "green": {
+      "$type": "color",
+      "$value": "#C8E6C9",
+      "$description": "Card accent, tag background"
+    },
+    "mauve": {
+      "$type": "color",
+      "$value": "#E1BEE7",
+      "$description": "Card accent, tag background"
+    },
+    "orange": {
+      "$type": "color",
+      "$value": "#FDDCCC",
+      "$description": "Card accent, tag background"
+    }
+  },
+  "category": {
+    "math": {
+      "$type": "color",
+      "$value": "#7C4DFF",
+      "$description": "Purple — Math subject"
+    },
+    "english": {
+      "$type": "color",
+      "$value": "#FF5252",
+      "$description": "Red — English subject"
+    },
+    "social-studies": {
+      "$type": "color",
+      "$value": "#FFAB40",
+      "$description": "Orange — Social Studies subject"
+    },
+    "science": {
+      "$type": "color",
+      "$value": "#69F0AE",
+      "$description": "Green — Science subject"
+    },
+    "comp-sci": {
+      "$type": "color",
+      "$value": "#40C4FF",
+      "$description": "Light blue — Computer Science subject"
+    },
+    "world-lang": {
+      "$type": "color",
+      "$value": "#7E57C2",
+      "$description": "Deep purple — World Languages subject"
+    },
+    "arts": {
+      "$type": "color",
+      "$value": "#FF4081",
+      "$description": "Pink — Arts subject"
+    },
+    "phys-ed": {
+      "$type": "color",
+      "$value": "#00E5FF",
+      "$description": "Cyan — Physical Education subject"
+    }
+  },
+  "activity": {
+    "blue-bg": {
+      "$type": "color",
+      "$value": "#E3F2FD",
+      "$description": "Activity card blue background"
+    },
+    "blue-text": {
+      "$type": "color",
+      "$value": "#1565C0",
+      "$description": "Activity card blue text"
+    },
+    "green-bg": {
+      "$type": "color",
+      "$value": "#E8F5E9",
+      "$description": "Activity card green background"
+    },
+    "green-text": {
+      "$type": "color",
+      "$value": "#2E7D32",
+      "$description": "Activity card green text"
+    },
+    "purple-bg": {
+      "$type": "color",
+      "$value": "#F3E5F5",
+      "$description": "Activity card purple background"
+    },
+    "purple-text": {
+      "$type": "color",
+      "$value": "#7B1FA2",
+      "$description": "Activity card purple text"
+    },
+    "orange-bg": {
+      "$type": "color",
+      "$value": "#FFF3E0",
+      "$description": "Activity card orange background"
+    },
+    "orange-text": {
+      "$type": "color",
+      "$value": "#E65100",
+      "$description": "Activity card orange text"
+    },
+    "pink-bg": {
+      "$type": "color",
+      "$value": "#FCE4EC",
+      "$description": "Activity card pink background"
+    },
+    "pink-text": {
+      "$type": "color",
+      "$value": "#C2185B",
+      "$description": "Activity card pink text"
+    }
+  },
+  "space": {
+    "1": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Tiny — badge padding, icon gaps"
+    },
+    "2": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Small — icon-to-text, nav padding vertical"
+    },
+    "3": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Nav item padding, sidebar internal"
+    },
+    "4": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Default padding, paragraph gaps"
+    },
+    "5": {
+      "$type": "number",
+      "$value": 20,
+      "$description": "Card content padding"
+    },
+    "6": {
+      "$type": "number",
+      "$value": 24,
+      "$description": "Card padding, section internal spacing"
+    },
+    "8": {
+      "$type": "number",
+      "$value": 32,
+      "$description": "Between groups of content"
+    },
+    "10": {
+      "$type": "number",
+      "$value": 40,
+      "$description": "Section spacing"
+    },
+    "12": {
+      "$type": "number",
+      "$value": 48,
+      "$description": "Between major page sections"
+    }
+  },
+  "radius": {
+    "sm": {
+      "$type": "number",
+      "$value": 4,
+      "$description": "Logo icon corners"
+    },
+    "md": {
+      "$type": "number",
+      "$value": 8,
+      "$description": "Buttons, nav items, inputs, small cards"
+    },
+    "lg": {
+      "$type": "number",
+      "$value": 12,
+      "$description": "Cards, modals, chat input"
+    },
+    "xl": {
+      "$type": "number",
+      "$value": 16,
+      "$description": "Large cards, hero elements"
+    },
+    "full": {
+      "$type": "number",
+      "$value": 9999,
+      "$description": "Circles — avatars, pills, notification dots"
+    }
+  },
+  "layout": {
+    "sidebar-expanded": {
+      "$type": "number",
+      "$value": 231,
+      "$description": "Sidebar width expanded"
+    },
+    "sidebar-collapsed": {
+      "$type": "number",
+      "$value": 56,
+      "$description": "Sidebar width collapsed"
+    },
+    "content-max": {
+      "$type": "number",
+      "$value": 1200,
+      "$description": "Content area max width"
+    },
+    "content-narrow": {
+      "$type": "number",
+      "$value": 760,
+      "$description": "Narrow content — chat, forms"
+    },
+    "nav-height": {
+      "$type": "number",
+      "$value": 56,
+      "$description": "Sidebar header height"
+    }
+  }
+}

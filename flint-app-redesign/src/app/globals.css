@@ -1,0 +1,394 @@
+/*
+ * Flint Design System Tokens
+ * Source of truth: /flint-component-library/src/app/globals.css
+ * Keep in sync when design tokens change.
+ */
+
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── GT Super Display Font ─── */
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold-Italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Flint Design System ─── */
+
+:root {
+  --font-size: 16px;
+
+  /* ── Font families ── */
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
+
+  /* ── Brand Core (immutable brand marks) ── */
+  --brand-orange: #F05023;
+  --brand-cream: #FAF0E1;
+  --brand-dark: #160D0E;
+  --brand-dark-hover: #370D0E;
+  --dark-accent: #1E0A0A;
+  --dark-cream: #EADECD;
+
+  /* ── UI Primary — Orange (muted for daily UI use) ── */
+  --ui-orange-100: #FED7AA;
+  --ui-orange: #D8441A;
+  --ui-orange-hover: #F05023;
+  --ui-orange-900: #7C2D12;
+
+  /* ── UI Secondary — Red ── */
+  --ui-red-100: #FECDD3;
+  --ui-red: #BE123C;
+  --ui-red-hover: #E11D48;
+  --ui-red-900: #881337;
+
+  /* ── UI Secondary — Blue ── */
+  --ui-blue-100: #BAE6FD;
+  --ui-blue: #0369A1;
+  --ui-blue-hover: #0EA5E9;
+  --ui-blue-900: #0C4A6E;
+
+  /* ── UI Secondary — Green ── */
+  --ui-green-100: #D1FAE5;
+  --ui-green: #047857;
+  --ui-green-hover: #10B981;
+  --ui-green-900: #064E3B;
+
+  /* ── Neutrals ── */
+  --brand-white: #FFFFFF;
+  --brand-pale-cream: #FFF8EC;
+  --warm-cream: #F2E5D3;
+  --brand-brown: #5C3330;
+  --brand-deep-brown: #24100F;
+
+  /* ── UI Gray (Yellow-tinted) ── */
+  --ui-gray-50:  #F5F3EE;
+  --ui-gray-100: #E8E4DC;
+  --ui-gray-200: #D5D0C5;
+  --ui-gray-300: #B9B3A6;
+  --ui-gray-400: #908A7D;
+  --ui-gray-500: #6B665C;
+  --ui-gray-600: #49453E;
+  --ui-gray-700: #2A2722;
+
+  /* ── Learning Pastels ── */
+  --learning-cream: #F7EBDA;
+  --learning-peach: #F5CBA7;
+  --learning-blue: #DAE6F2;
+  --learning-green: #C5E0B4;
+  --learning-mauve: #D4A5B9;
+
+  /* ── Brand Gradient (orange → red → purple) ── */
+  --brand-gradient: linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #F97316 0%, #F43F5E 70%, #A855F7 100%);
+
+  /* ── Semantic Tokens ── */
+  --background: var(--brand-pale-cream);
+  --foreground: var(--brand-dark);
+  --card: var(--brand-pale-cream);
+  --card-foreground: var(--brand-dark);
+  --popover: #FFFFFF;
+  --popover-foreground: var(--brand-dark);
+  --primary: var(--ui-orange);
+  --primary-foreground: #FFFFFF;
+  --secondary: #F2E5D5;
+  --secondary-hover: #FBEFDF;
+  --secondary-foreground: var(--brand-dark);
+  --muted: var(--learning-cream);
+  --muted-foreground: var(--brand-brown);
+  --accent: var(--ui-blue);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--ui-red);
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(30, 10, 10, 0.1);
+  --input: transparent;
+  --input-border: var(--dark-cream);
+  --input-background: var(--brand-cream);
+  --input-focus: var(--ui-blue);
+  --switch-background: var(--ui-orange-100);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--ui-orange);
+  --chart-1: var(--ui-orange);
+  --chart-2: var(--ui-blue);
+  --chart-3: var(--ui-green);
+  --chart-4: var(--ui-red);
+  --chart-5: var(--brand-brown);
+  --radius: 0.5rem;
+  --sidebar: var(--brand-cream);
+  --sidebar-foreground: var(--brand-dark);
+  --sidebar-primary: var(--ui-orange);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--dark-cream);
+  --sidebar-accent-foreground: var(--brand-dark);
+  --sidebar-border: var(--dark-cream);
+  --sidebar-ring: var(--ui-orange);
+  --sidebar-active: var(--brand-dark);
+  --sidebar-active-foreground: var(--brand-cream);
+}
+
+.dark {
+  --background: var(--brand-dark);
+  --foreground: var(--brand-cream);
+  --card: var(--brand-deep-brown);
+  --card-foreground: var(--brand-cream);
+  --popover: var(--brand-deep-brown);
+  --popover-foreground: var(--brand-cream);
+  --primary: var(--ui-orange);
+  --primary-foreground: #FFFFFF;
+  --secondary: var(--brand-brown);
+  --secondary-hover: #7A4541;
+  --secondary-foreground: var(--brand-cream);
+  --muted: var(--brand-brown);
+  --muted-foreground: #D2C4B5;
+  --accent: var(--ui-blue);
+  --accent-foreground: #FFFFFF;
+  --destructive: var(--ui-red);
+  --destructive-foreground: #FFFFFF;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: var(--brand-brown);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --input-background: var(--brand-brown);
+  --input-focus: var(--ui-blue);
+  --switch-background: #321314;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--ui-orange);
+  --chart-1: var(--ui-orange);
+  --chart-2: var(--ui-blue);
+  --chart-3: var(--ui-green);
+  --chart-4: var(--ui-red);
+  --chart-5: var(--brand-cream);
+  --sidebar: var(--brand-dark);
+  --sidebar-foreground: var(--brand-cream);
+  --sidebar-primary: var(--ui-orange);
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: var(--brand-deep-brown);
+  --sidebar-accent-foreground: var(--brand-cream);
+  --sidebar-border: rgba(255, 255, 255, 0.1);
+  --sidebar-ring: var(--ui-orange);
+  --sidebar-active: var(--brand-cream);
+  --sidebar-active-foreground: var(--brand-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-border: var(--input-border);
+  --color-input-background: var(--input-background);
+  --color-input-focus: var(--input-focus);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-active: var(--sidebar-active);
+  --color-sidebar-active-foreground: var(--sidebar-active-foreground);
+
+  /* Learning pastel text colors for activity cards */
+  --color-learning-orange: #E65100;
+  --color-learning-blue-text: #1565C0;
+  --color-learning-green-text: #2E7D32;
+  --color-learning-purple: #7B1FA2;
+
+  /* Brand core */
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-white: var(--brand-white);
+  --color-brand-dark-hover: var(--brand-dark-hover);
+  --color-dark-accent: var(--dark-accent);
+  --color-dark-cream: var(--dark-cream);
+  --color-brand-pale-cream: var(--brand-pale-cream);
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-deep-brown: var(--brand-deep-brown);
+
+  /* UI color scales */
+  --color-ui-orange-100: var(--ui-orange-100);
+  --color-ui-orange: var(--ui-orange);
+  --color-ui-orange-hover: var(--ui-orange-hover);
+  --color-ui-orange-900: var(--ui-orange-900);
+
+  --color-ui-red-100: var(--ui-red-100);
+  --color-ui-red: var(--ui-red);
+  --color-ui-red-hover: var(--ui-red-hover);
+  --color-ui-red-900: var(--ui-red-900);
+
+  --color-ui-blue-100: var(--ui-blue-100);
+  --color-ui-blue: var(--ui-blue);
+  --color-ui-blue-hover: var(--ui-blue-hover);
+  --color-ui-blue-900: var(--ui-blue-900);
+
+  --color-ui-green-100: var(--ui-green-100);
+  --color-ui-green: var(--ui-green);
+  --color-ui-green-hover: var(--ui-green-hover);
+  --color-ui-green-900: var(--ui-green-900);
+
+  --color-ui-gray-50:  var(--ui-gray-50);
+  --color-ui-gray-100: var(--ui-gray-100);
+  --color-ui-gray-200: var(--ui-gray-200);
+  --color-ui-gray-300: var(--ui-gray-300);
+  --color-ui-gray-400: var(--ui-gray-400);
+  --color-ui-gray-500: var(--ui-gray-500);
+  --color-ui-gray-600: var(--ui-gray-600);
+  --color-ui-gray-700: var(--ui-gray-700);
+
+  /* Learning pastels */
+  --color-learning-cream: var(--learning-cream);
+  --color-learning-peach: var(--learning-peach);
+  --color-learning-blue: var(--learning-blue);
+  --color-learning-green: var(--learning-green);
+  --color-learning-mauve: var(--learning-mauve);
+
+  /* Font family utilities */
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button:hover:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+/* ── Brand Gradient Utilities ── */
+.bg-brand-gradient {
+  background: var(--brand-gradient) !important;
+}
+
+.bg-brand-gradient-hover:hover {
+  background: var(--brand-gradient-hover) !important;
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

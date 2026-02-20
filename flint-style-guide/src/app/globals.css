@@ -1,0 +1,632 @@
+/* ─── Flint Style Guide — Global Styles ─── */
+
+/* GT Super Display */
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular-Italic.woff2')
+    format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Medium-Italic.woff2')
+    format('woff2');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold-Italic.woff2')
+    format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* GT Super Text */
+@font-face {
+  font-family: 'GT Super Text';
+  src: url('/fonts/GT Super/GT-Super-Text-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Text';
+  src: url('/fonts/GT Super/GT-Super-Text-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Text';
+  src: url('/fonts/GT Super/GT-Super-Text-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Base Reset ─── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ─── Theme Transitions ─── */
+html[data-theme] * {
+  transition: background-color 0.2s ease, color 0.15s ease,
+    border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* ─── Custom CSS Variables per Theme Layer ─── */
+html[data-theme='flint-light'] {
+  --sg-desk: #faf5f0;
+  --sg-paper: #FBF5F1;
+  --sg-text: #201515;
+  --sg-text-secondary: #5a4e4e;
+  --sg-text-dimmed: #5a4e4e; /* WCAG AAA: 7.36:1 on desk, 7.97:1 on paper */
+  --sg-primary: #8c2f09;
+  --sg-border: #928578;
+  --sg-sidebar: #fff6ec;
+  --sg-nav-hover: rgba(32, 21, 21, 0.06);
+  --sg-nav-active-bg: rgba(32, 21, 21, 0.08);
+  --sg-nav-active-text: #201515;
+  /* Override Mantine dimmed to be WCAG AAA compliant on warm backgrounds */
+  --mantine-color-dimmed: #5a4e4e;
+}
+
+html[data-theme='flint-dark'] {
+  --sg-desk: #1D1B1B;
+  --sg-paper: #1D1B1B;
+  --sg-text: #f0ebe6;
+  --sg-text-secondary: #b8b0b0;
+  --sg-text-dimmed: #b8b0b0; /* WCAG AAA: 7.05:1 on desk, 7.50:1 on paper */
+  --sg-primary: #ff8040;
+  --sg-border: #857b79;
+  --sg-sidebar: #1a1614;
+  --sg-nav-hover: rgba(255, 255, 255, 0.06);
+  --sg-nav-active-bg: rgba(255, 255, 255, 0.10);
+  --sg-nav-active-text: #f0ebe6;
+  /* Override Mantine dimmed to be WCAG AAA compliant on dark backgrounds */
+  --mantine-color-dimmed: #b8b0b0;
+}
+
+html[data-theme='current-mantine'] {
+  --sg-desk: #ffffff;
+  --sg-paper: #ffffff;
+  --sg-text: #212529;
+  --sg-text-secondary: #868e96;
+  --sg-text-dimmed: #868e96;
+  --sg-primary: #fd500b;
+  --sg-border: #dee2e6;
+  --sg-sidebar: #ffffff;
+  --sg-nav-hover: rgba(0, 0, 0, 0.04);
+  --sg-nav-active-bg: rgba(0, 0, 0, 0.06);
+  --sg-nav-active-text: #212529;
+}
+
+/* ─── Mantine Component Overrides ─── */
+/* Cards and Paper use the paper color, not default body */
+html[data-theme='flint-light'] .mantine-Card-root,
+html[data-theme='flint-light'] .mantine-Paper-root {
+  background-color: var(--sg-paper);
+}
+
+html[data-theme='flint-dark'] .mantine-Card-root,
+html[data-theme='flint-dark'] .mantine-Paper-root {
+  background-color: var(--sg-paper);
+}
+
+/* Override Mantine body color so components that use it get the desk color */
+html[data-theme='flint-light'] {
+  --mantine-color-body: #faf5f0;
+}
+
+html[data-theme='flint-dark'] {
+  --mantine-color-body: #1D1B1B;
+}
+
+/* Input borders — WCAG 1.4.11 (3:1 non-text contrast) */
+html[data-theme='flint-light'] .mantine-Input-input {
+  border-color: #928578; /* 3.59:1 on white paper */
+}
+
+html[data-theme='flint-dark'] .mantine-Input-input {
+  border-color: #857b79; /* 3.88:1 on dark paper */
+}
+
+/* Placeholder text — WCAG AAA (7:1+ on input bg) */
+html[data-theme='flint-light'] .mantine-Input-input::placeholder {
+  color: #5E5252; /* 7.49:1 on white */
+}
+
+html[data-theme='flint-dark'] .mantine-Input-input::placeholder {
+  color: #B8B0B0; /* 7.50:1 on dark paper */
+}
+
+/* Error text — WCAG AAA (7:1+ on paper) */
+html[data-theme='flint-light'] .mantine-InputWrapper-error {
+  color: #A52020; /* 7.43:1 on white */
+}
+
+html[data-theme='flint-dark'] .mantine-InputWrapper-error {
+  color: #FF9494; /* 7.53:1 on dark paper */
+}
+
+/* Error input border — WCAG 1.4.11 (3:1 UI) */
+html[data-theme='flint-light'] .mantine-Input-input[data-error] {
+  border-color: #A52020;
+}
+
+html[data-theme='flint-dark'] .mantine-Input-input[data-error] {
+  border-color: #FF9494;
+}
+
+/* Alert title/icon/body — Light mode (WCAG AAA) */
+/* Mantine sets --alert-color via variantColorResolver. In light mode, Mantine's default
+   colors for title/icon are already derived from --alert-color. Body text uses
+   --mantine-color-black. For light variant, the body text on pastel backgrounds is
+   fine (dark text on light bg). We ensure title/icon use --alert-color. */
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-title {
+  color: var(--alert-color);
+}
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-icon {
+  color: var(--alert-color);
+}
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-message {
+  color: #201515; /* dark text on pastel backgrounds — high contrast */
+}
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-title {
+  color: var(--alert-color);
+}
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-icon {
+  color: var(--alert-color);
+}
+html[data-theme='flint-light'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-message {
+  color: #201515;
+}
+
+/* ─── Dark mode — Alert contrast (WCAG AAA) ─── */
+/* Mantine v7 uses CSS Modules with :where() (zero specificity) for alert message colors.
+   data-variant IS set on the root, but data-color is NOT — so we target by variant only.
+   All light-variant alerts get dark tinted backgrounds in dark mode, so body text + title
+   + icons all need light values for 7:1+ contrast. We use the --alert-color CSS variable
+   to override title/icon color, and target .mantine-Alert-message for body text. */
+
+/* Light variant — all colors: make title, icon, and body text light */
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-title {
+  color: var(--alert-color) !important;
+}
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-icon {
+  color: var(--alert-color) !important;
+}
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='light'] .mantine-Alert-message {
+  color: #F0EBE6 !important; /* cream — high contrast on all dark tinted backgrounds */
+}
+
+/* Filled variant — white text on bright solid bg */
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='filled'] .mantine-Alert-title,
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='filled'] .mantine-Alert-icon,
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='filled'] .mantine-Alert-message {
+  color: #ffffff !important;
+}
+
+/* Outline variant — dark bg with colored border */
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-title {
+  color: var(--alert-color) !important;
+}
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-icon {
+  color: var(--alert-color) !important;
+}
+html[data-theme='flint-dark'] .mantine-Alert-root[data-variant='outline'] .mantine-Alert-message {
+  color: #F0EBE6 !important; /* cream on dark paper bg */
+}
+
+/* ─── Dark mode — Notification contrast ─── */
+html[data-theme='flint-dark'] .mantine-Notification-root {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Notification-title {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Notification-description {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Notification-closeButton {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Notification-closeButton:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── SegmentedControl — Active tab text contrast ─── */
+/* Light mode: white indicator → needs dark text */
+html[data-theme='flint-light'] .mantine-SegmentedControl-label[data-active] {
+  color: #201515 !important;
+}
+html[data-theme='flint-light'] .mantine-SegmentedControl-label[data-active] .mantine-Text-root {
+  color: #201515 !important;
+}
+html[data-theme='flint-light'] .mantine-SegmentedControl-label[data-active] svg {
+  color: #201515 !important;
+}
+
+/* Dark mode: dark indicator → needs light text */
+html[data-theme='flint-dark'] .mantine-SegmentedControl-label[data-active] {
+  color: #F0EBE6 !important;
+}
+html[data-theme='flint-dark'] .mantine-SegmentedControl-label[data-active] .mantine-Text-root {
+  color: #F0EBE6 !important;
+}
+html[data-theme='flint-dark'] .mantine-SegmentedControl-label[data-active] svg {
+  color: #F0EBE6 !important;
+}
+
+/* ─── NavLink — Dark mode contrast fix ─── */
+html[data-theme='flint-dark'] .mantine-NavLink-root {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-NavLink-label {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-NavLink-description {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-NavLink-root[data-active] {
+  background-color: rgba(255, 255, 255, 0.10);
+}
+html[data-theme='flint-dark'] .mantine-NavLink-root[data-active] .mantine-NavLink-label {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-NavLink-root:hover:not([data-active]) {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+html[data-theme='flint-dark'] .mantine-NavLink-section {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-NavLink-root[data-active] .mantine-NavLink-section {
+  color: #F0EBE6;
+}
+
+/* Light mode NavLink active states */
+html[data-theme='flint-light'] .mantine-NavLink-root[data-active] {
+  background-color: rgba(32, 21, 21, 0.08);
+}
+html[data-theme='flint-light'] .mantine-NavLink-root[data-active] .mantine-NavLink-label {
+  color: #201515;
+}
+html[data-theme='flint-light'] .mantine-NavLink-root:hover:not([data-active]) {
+  background-color: rgba(32, 21, 21, 0.04);
+}
+
+/* ─── Burger — Dark mode visibility ─── */
+html[data-theme='flint-dark'] .mantine-Burger-burger,
+html[data-theme='flint-dark'] .mantine-Burger-burger::before,
+html[data-theme='flint-dark'] .mantine-Burger-burger::after {
+  background-color: #F0EBE6;
+}
+
+html[data-theme='flint-light'] .mantine-Burger-burger,
+html[data-theme='flint-light'] .mantine-Burger-burger::before,
+html[data-theme='flint-light'] .mantine-Burger-burger::after {
+  background-color: #201515;
+}
+
+/* ─── Drawer — Dark mode surface + text contrast ─── */
+html[data-theme='flint-dark'] .mantine-Drawer-content {
+  background-color: #1D1B1B;
+}
+html[data-theme='flint-dark'] .mantine-Drawer-header {
+  background-color: #1D1B1B;
+}
+html[data-theme='flint-dark'] .mantine-Drawer-title {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Drawer-close {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Drawer-close:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Modal — Dark mode surface + text contrast ─── */
+html[data-theme='flint-dark'] .mantine-Modal-content {
+  background-color: #1D1B1B;
+}
+html[data-theme='flint-dark'] .mantine-Modal-header {
+  background-color: #1D1B1B;
+}
+html[data-theme='flint-dark'] .mantine-Modal-title {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Modal-close {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Modal-close:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Overlay — Warm dark tint ─── */
+html[data-theme='flint-dark'] .mantine-Overlay-root {
+  background-color: rgba(23, 9, 14, 0.6);
+}
+
+/* ─── Dark mode — General text contrast ─── */
+html[data-theme='flint-dark'] .mantine-Text-root {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Text-root[data-c='dimmed'] {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Title-root {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-InputWrapper-label {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Input-input {
+  color: #F0EBE6;
+  background-color: #1D1B1B;
+}
+
+/* ─── Dark mode — Tabs contrast ─── */
+html[data-theme='flint-dark'] .mantine-Tabs-tab {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Tabs-tab[data-active] {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Tabs-tab:hover:not([data-active]) {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+/* ─── Dark mode — Stepper contrast ─── */
+html[data-theme='flint-dark'] .mantine-Stepper-stepLabel {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Stepper-stepDescription {
+  color: #B8B0B0;
+}
+
+/* ─── Dark mode — Pagination contrast ─── */
+html[data-theme='flint-dark'] .mantine-Pagination-control {
+  color: #B8B0B0;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Pagination-control[data-active] {
+  color: #201515;
+  background-color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Pagination-control:hover:not([data-active]):not([data-disabled]) {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Dark mode — Breadcrumbs separator ─── */
+html[data-theme='flint-dark'] .mantine-Breadcrumbs-separator {
+  color: #B8B0B0;
+}
+
+/* ─── Dark mode — Menu dropdown ─── */
+html[data-theme='flint-dark'] .mantine-Menu-dropdown {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Menu-item {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme='flint-dark'] .mantine-Menu-label {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-Menu-divider {
+  border-color: #3A3230;
+}
+
+/* ─── Dark mode — Popover / HoverCard ─── */
+html[data-theme='flint-dark'] .mantine-Popover-dropdown {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-HoverCard-dropdown {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+
+/* ─── Dark mode — Tooltip ─── */
+html[data-theme='flint-dark'] .mantine-Tooltip-tooltip {
+  background-color: #F0EBE6;
+  color: #201515;
+}
+
+/* ─── Dark mode — Select dropdown ─── */
+html[data-theme='flint-dark'] .mantine-Select-dropdown {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Select-option {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Select-option:hover,
+html[data-theme='flint-dark'] .mantine-Select-option[data-combobox-selected] {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Dark mode — Chip ─── */
+html[data-theme='flint-dark'] .mantine-Chip-label {
+  color: #F0EBE6;
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Chip-label[data-checked] {
+  color: #201515;
+}
+
+/* ─── Dark mode — Switch ─── */
+html[data-theme='flint-dark'] .mantine-Switch-label {
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — Rating ─── */
+html[data-theme='flint-dark'] .mantine-Rating-symbolBody {
+  color: #857B79;
+}
+
+/* ─── Dark mode — Fieldset ─── */
+html[data-theme='flint-dark'] .mantine-Fieldset-root {
+  border-color: #857B79;
+}
+html[data-theme='flint-dark'] .mantine-Fieldset-legend {
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — Button variants ─── */
+html[data-theme='flint-dark'] .mantine-Button-root[data-variant='default'] {
+  background-color: #1D1B1B;
+  border-color: #857B79;
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Button-root[data-variant='default']:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+html[data-theme='flint-dark'] .mantine-Button-root[data-variant='subtle'] {
+  color: #F0EBE6;
+}
+html[data-theme='flint-dark'] .mantine-Button-root[data-variant='subtle']:hover {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+html[data-theme='flint-dark'] .mantine-Button-root[data-variant='light'] {
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — ActionIcon ─── */
+html[data-theme='flint-dark'] .mantine-ActionIcon-root[data-variant='subtle'] {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-ActionIcon-root[data-variant='subtle']:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Dark mode — Badge ─── */
+html[data-theme='flint-dark'] .mantine-Badge-root[data-variant='light'] {
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — Card/Paper borders ─── */
+html[data-theme='flint-dark'] .mantine-Card-root[data-with-border] {
+  border-color: #3A3230;
+}
+html[data-theme='flint-dark'] .mantine-Paper-root[data-with-border] {
+  border-color: #3A3230;
+}
+
+/* ─── Dark mode — Divider ─── */
+html[data-theme='flint-dark'] .mantine-Divider-root {
+  border-color: #3A3230;
+}
+html[data-theme='flint-dark'] .mantine-Divider-label {
+  color: #B8B0B0;
+}
+
+/* ─── Dark mode — Code blocks ─── */
+html[data-theme='flint-dark'] .mantine-Code-root {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — SegmentedControl track + indicator ─── */
+html[data-theme='flint-dark'] .mantine-SegmentedControl-root {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+html[data-theme='flint-dark'] .mantine-SegmentedControl-indicator {
+  background-color: #1D1B1B; /* desk color — light text (#F0EBE6) reads clearly */
+}
+html[data-theme='flint-dark'] .mantine-SegmentedControl-label {
+  color: #B8B0B0;
+}
+html[data-theme='flint-dark'] .mantine-SegmentedControl-label:hover:not([data-active]) {
+  color: #F0EBE6;
+}
+
+/* ─── Dark mode — PinInput ─── */
+html[data-theme='flint-dark'] .mantine-PinInput-input {
+  color: #F0EBE6;
+  background-color: #1D1B1B;
+  border-color: #857B79;
+}
+
+/* ─── Dark mode — NumberInput ─── */
+html[data-theme='flint-dark'] .mantine-NumberInput-control {
+  color: #B8B0B0;
+  border-color: #857B79;
+}
+
+/* ─── Dark mode — Anchor ─── */
+html[data-theme='flint-dark'] .mantine-Anchor-root {
+  color: #F0EBE6;
+}
+
+/* ─── Scrollbar Styling ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--mantine-color-gray-3);
+  border-radius: 3px;
+}
+
+html[data-theme='flint-dark'] ::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ─── Code blocks ─── */
+pre {
+  border-radius: var(--mantine-radius-md);
+  font-size: 13px;
+}
+
+code {
+  font-size: 13px;
+}
