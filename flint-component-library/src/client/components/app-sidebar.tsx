@@ -176,7 +176,7 @@ function SidebarContent({
                 setTheme(checked ? "dark" : "light")
               }
               aria-label="Toggle dark mode"
-              className="data-[state=unchecked]:bg-brand-brown"
+              className=""
             />
           </div>
         )}
