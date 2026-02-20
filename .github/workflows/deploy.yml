@@ -1,8 +1,10 @@
-name: Deploy to GitHub Pages
+name: Deploy Component Library to GitHub Pages
 
 on:
   push:
-    branches: ["flint/ui"]
+    branches: ["main"]
+    paths:
+      - "flint-component-library/**"
   workflow_dispatch:
 
 permissions:
@@ -17,6 +19,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: flint-component-library
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,6 +31,7 @@ jobs:
         with:
           node-version: "20"
           cache: "npm"
+          cache-dependency-path: flint-component-library/package-lock.json
 
       - name: Install dependencies
         run: npm ci
@@ -33,12 +39,12 @@ jobs:
       - name: Build
         run: npm run build
         env:
-          NEXT_PUBLIC_BASE_PATH: /flint-component-library
+          NEXT_PUBLIC_BASE_PATH: /flint-design
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./out
+          path: ./flint-component-library/out
 
   deploy:
     environment:

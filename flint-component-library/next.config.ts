@@ -2,12 +2,12 @@ import type { NextConfig } from "next";
 
 const isProd = process.env.NODE_ENV === "production";
 
-const basePath = isProd ? "/flint-component-library" : "";
+const basePath = isProd ? "/flint-design" : "";
 
 const nextConfig: NextConfig = {
   output: "export",
   basePath,
-  assetPrefix: isProd ? "/flint-component-library/" : "",
+  assetPrefix: isProd ? "/flint-design/" : "",
   images: {
     unoptimized: true,
   },
