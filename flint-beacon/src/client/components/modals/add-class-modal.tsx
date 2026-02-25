@@ -36,7 +36,7 @@ export function AddClassModal({ isOpen, onClose }: AddClassModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-class-title"
-        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[500px] max-h-[85vh] bg-card rounded-2xl shadow-lg z-[1002] flex flex-col overflow-hidden"
+        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[500px] max-h-[85vh] bg-brand-pale-cream rounded-2xl shadow-lg z-[1002] flex flex-col overflow-hidden"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border flex-shrink-0">

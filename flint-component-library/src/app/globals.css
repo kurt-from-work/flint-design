@@ -56,7 +56,7 @@
   --brand-dark: #160D0E;
   --brand-dark-hover: #4A2426;
   --dark-accent: #1E0A0A;
-  --dark-cream: #B28560;
+  --dark-cream: #E6BE9F;
 
   /* ── UI Primary — Orange (muted for daily UI use) ── */
   --ui-orange-100: #FBDABB;
@@ -160,7 +160,7 @@
   --sidebar-primary-foreground: #FFFCF9;
   --sidebar-accent: var(--dark-cream);
   --sidebar-accent-foreground: var(--brand-dark);
-  --sidebar-border: var(--dark-cream);
+  --sidebar-border: var(--ui-gray-200);
   --sidebar-ring: var(--ui-blue);
 }
 
