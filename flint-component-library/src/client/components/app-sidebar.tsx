@@ -167,8 +167,8 @@ function SidebarContent({
                   onClick={onNavClick}
                   className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-sm transition-colors ${
                     active
-                      ? "bg-sidebar-accent text-sidebar-accent-foreground font-semibold"
-                      : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50 hover:text-sidebar-foreground font-medium"
+                      ? "bg-dark-cream text-sidebar-accent-foreground font-semibold"
+                      : "text-sidebar-foreground/70 hover:bg-dark-cream/40 hover:text-sidebar-foreground font-medium"
                   }`}
                 >
                   <Icon size={16} />
@@ -179,7 +179,7 @@ function SidebarContent({
           </div>
         ))}
       </nav>
-      <Separator className="bg-sidebar-border" />
+      <Separator className="bg-ui-gray-200" />
       <div className="p-3">
         {mounted && (
           <div className="flex items-center justify-between">
@@ -208,7 +208,7 @@ function SidebarContent({
 
 export function MobileHeader({ onMenuClick }: { onMenuClick: () => void }) {
   return (
-    <header className="md:hidden sticky top-0 z-40 flex items-center gap-3 border-b border-sidebar-border bg-sidebar px-4 py-3">
+    <header className="md:hidden sticky top-0 z-40 flex items-center gap-3 border-b border-ui-gray-200 bg-sidebar px-4 py-3">
       <button
         onClick={onMenuClick}
         className="text-sidebar-foreground"
@@ -254,7 +254,7 @@ export function MobileDrawer({
       />
       {/* Drawer */}
       <aside
-        className={`fixed inset-y-0 left-0 z-50 w-64 bg-sidebar border-r border-sidebar-border flex flex-col transition-transform duration-300 md:hidden ${
+        className={`fixed inset-y-0 left-0 z-50 w-64 bg-sidebar border-r border-ui-gray-200 flex flex-col transition-transform duration-300 md:hidden ${
           open ? "translate-x-0" : "-translate-x-full"
         }`}
       >
@@ -275,7 +275,7 @@ export function MobileDrawer({
 
 export function AppSidebar() {
   return (
-    <aside className="hidden md:flex w-60 min-w-60 border-r border-sidebar-border bg-sidebar h-screen sticky top-0 flex-col">
+    <aside className="hidden md:flex w-60 min-w-60 border-r border-ui-gray-200 bg-sidebar h-screen sticky top-0 flex-col">
       <SidebarContent />
     </aside>
   );
