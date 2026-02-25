@@ -428,8 +428,6 @@ export function Sidebar({
         ))}
       </div>
 
-      {/* ── Bottom scroll-shadow divider ── */}
-      <div className="px-2 py-1.5 border-t border-sidebar-border shadow-[0_-4px_8px_rgba(0,0,0,0.03)] dark:shadow-[0_-4px_8px_rgba(0,0,0,0.15)]" />
     </nav>
   )
 }

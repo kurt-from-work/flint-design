@@ -164,7 +164,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
           const TrendIcon = stat.trend === 'up' ? IconTrendingUp : stat.trend === 'down' ? IconTrendingDown : IconMinus
           const trendColor = stat.trend === 'up' ? 'text-ui-green' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
           return (
-            <Card key={i} className="p-4 gap-1 border-border/60 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
+            <Card key={i} className="p-4 gap-1 border-border cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
               <span className="text-xs text-muted-foreground font-medium">{stat.label}</span>
               <div className="flex items-end gap-2">
                 <span className="text-2xl font-semibold text-foreground">{stat.value}</span>
@@ -409,7 +409,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
           const trendColor = metric.trend === 'up' ? 'text-ui-green' : metric.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
           return (
             <Link key={i} href="/analytics" className="no-underline">
-            <Card className="p-4 gap-1 border-border/60 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)] h-full">
+            <Card className="p-4 gap-1 border-border cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)] h-full">
               <span className="text-xs text-muted-foreground font-medium">{metric.label}</span>
               <div className="flex items-end gap-2">
                 <span className="text-2xl font-semibold text-foreground">{metric.value}{metric.unit || ''}</span>
@@ -545,7 +545,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
 
           {/* Department overview */}
           <Link href="/analytics" className="no-underline">
-          <Card className="p-4 gap-3 border-border/60 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
+          <Card className="p-4 gap-3 border-border cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
             <h3 className="text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Department overview</h3>
             <div className="space-y-2.5">
               {[
