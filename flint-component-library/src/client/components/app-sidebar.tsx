@@ -4,38 +4,38 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
-  LayoutDashboard,
-  MousePointerClick,
-  FormInput,
-  PanelTop,
-  MessageSquare,
-  Layers,
-  Table2,
-  Navigation,
-  Type,
-  Palette,
-  Sun,
-  Moon,
-  Menu,
-  X,
-  Ruler,
-  Shapes,
-  Image,
-  Accessibility,
-  Braces,
-  RectangleHorizontal,
-  Activity,
-  Terminal,
-  Pencil,
-  ArrowRightLeft,
-  Component,
-} from "lucide-react";
+  IconLayoutDashboard,
+  IconClick,
+  IconForms,
+  IconColumns,
+  IconMessage,
+  IconStack2,
+  IconTable,
+  IconNavigation,
+  IconTypography,
+  IconPalette,
+  IconSun,
+  IconMoon,
+  IconMenu2,
+  IconX,
+  IconRuler2,
+  IconShape,
+  IconPhoto,
+  IconAccessible,
+  IconBraces,
+  IconRectangle,
+  IconActivity,
+  IconTerminal,
+  IconPencil,
+  IconArrowsLeftRight,
+  IconComponents,
+} from "@tabler/icons-react";
+import type { TablerIcon } from "@tabler/icons-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
 import { Separator } from "@/components/ui/separator";
 import { Badge } from "@/components/ui/badge";
 import { useEffect, useState } from "react";
-import type { LucideIcon } from "lucide-react";
 import { FlintLogo } from "./flint-logo";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
@@ -43,7 +43,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 type NavItem = {
   label: string;
   href: string;
-  icon: LucideIcon;
+  icon: TablerIcon;
   wip?: boolean;
   exact?: boolean;
 };
@@ -56,46 +56,46 @@ type NavSection = {
 const navSections: NavSection[] = [
   {
     items: [
-      { label: "Get Started", href: "/", icon: LayoutDashboard },
+      { label: "Get Started", href: "/", icon: IconLayoutDashboard },
     ],
   },
   {
     title: "Foundations",
     items: [
-      { label: "Color", href: "/foundations/color", icon: Palette },
-      { label: "Typography", href: "/foundations/typography", icon: Type },
-      { label: "Spacing", href: "/foundations/spacing", icon: Ruler },
-      { label: "Iconography", href: "/foundations/iconography", icon: Shapes },
-      { label: "Logos", href: "/foundations/logos", icon: Image, wip: true },
-      { label: "Illustrations", href: "/foundations/illustrations", icon: Pencil, wip: true },
-      { label: "Border & Radius", href: "/foundations/radius", icon: RectangleHorizontal },
-      { label: "Accessibility", href: "/foundations/accessibility", icon: Accessibility },
-      { label: "Tokens", href: "/foundations/tokens", icon: Braces },
+      { label: "Color", href: "/foundations/color", icon: IconPalette },
+      { label: "Typography", href: "/foundations/typography", icon: IconTypography },
+      { label: "Spacing", href: "/foundations/spacing", icon: IconRuler2 },
+      { label: "Iconography", href: "/foundations/iconography", icon: IconShape },
+      { label: "Logos", href: "/foundations/logos", icon: IconPhoto, wip: true },
+      { label: "Illustrations", href: "/foundations/illustrations", icon: IconPencil, wip: true },
+      { label: "Border & Radius", href: "/foundations/radius", icon: IconRectangle },
+      { label: "Accessibility", href: "/foundations/accessibility", icon: IconAccessible },
+      { label: "Tokens", href: "/foundations/tokens", icon: IconBraces },
     ],
   },
   {
     title: "Components",
     items: [
-      { label: "Buttons & Toggle", href: "/buttons", icon: MousePointerClick },
-      { label: "Forms & Input", href: "/forms", icon: FormInput },
-      { label: "Cards & Containers", href: "/cards", icon: PanelTop },
-      { label: "Navigation & Layout", href: "/navigation", icon: Navigation },
-      { label: "Overlays", href: "/overlays", icon: Layers },
-      { label: "Messaging", href: "/messaging", icon: MessageSquare },
-      { label: "Status & Loading", href: "/status", icon: Activity },
-      { label: "Data Display", href: "/data-display", icon: Table2 },
-      { label: "Text & Code", href: "/text-code", icon: Terminal },
+      { label: "Buttons & Toggle", href: "/buttons", icon: IconClick },
+      { label: "Forms & Input", href: "/forms", icon: IconForms },
+      { label: "Cards & Containers", href: "/cards", icon: IconColumns },
+      { label: "Navigation & Layout", href: "/navigation", icon: IconNavigation },
+      { label: "Overlays", href: "/overlays", icon: IconStack2 },
+      { label: "Messaging", href: "/messaging", icon: IconMessage },
+      { label: "Status & Loading", href: "/status", icon: IconActivity },
+      { label: "Data Display", href: "/data-display", icon: IconTable },
+      { label: "Text & Code", href: "/text-code", icon: IconTerminal },
     ],
   },
   {
     title: "V1: Updating Styles",
     items: [
-      { label: "Overview", href: "/v1-updating-styles", icon: ArrowRightLeft, exact: true },
-      { label: "Color Remapping", href: "/v1-updating-styles/color-remapping", icon: Palette },
-      { label: "Component Remapping", href: "/v1-updating-styles/component-remapping", icon: Component, exact: true },
-      { label: "Primitives", href: "/v1-updating-styles/component-remapping/primitives", icon: Shapes },
-      { label: "Components", href: "/v1-updating-styles/component-remapping/components", icon: MousePointerClick },
-      { label: "Patterns", href: "/v1-updating-styles/component-remapping/patterns", icon: Layers },
+      { label: "Overview", href: "/v1-updating-styles", icon: IconArrowsLeftRight, exact: true },
+      { label: "Color Remapping", href: "/v1-updating-styles/color-remapping", icon: IconPalette },
+      { label: "Component Remapping", href: "/v1-updating-styles/component-remapping", icon: IconComponents, exact: true },
+      { label: "Primitives", href: "/v1-updating-styles/component-remapping/primitives", icon: IconShape },
+      { label: "Components", href: "/v1-updating-styles/component-remapping/components", icon: IconClick },
+      { label: "Patterns", href: "/v1-updating-styles/component-remapping/patterns", icon: IconStack2 },
     ],
   },
 ];
@@ -187,7 +187,7 @@ function SidebarContent({
               htmlFor="dark-mode"
               className="flex items-center gap-2 text-xs text-sidebar-foreground/70 cursor-pointer"
             >
-              {isDark ? <Moon size={14} /> : <Sun size={14} />}
+              {isDark ? <IconMoon size={14} /> : <IconSun size={14} />}
               {isDark ? "Dark" : "Light"} mode
             </Label>
             <Switch
@@ -214,7 +214,7 @@ export function MobileHeader({ onMenuClick }: { onMenuClick: () => void }) {
         className="text-sidebar-foreground"
         aria-label="Open navigation menu"
       >
-        <Menu size={22} />
+        <IconMenu2 size={22} />
       </button>
       <FlintLogo size={16} className="text-brand-orange" />
       <span className="text-sm font-bold text-sidebar-foreground tracking-tight" style={{ fontFamily: "var(--font-display)" }}>
@@ -264,7 +264,7 @@ export function MobileDrawer({
             className="text-sidebar-foreground/70 hover:text-sidebar-foreground p-1"
             aria-label="Close navigation menu"
           >
-            <X size={20} />
+            <IconX size={20} />
           </button>
         </div>
         <SidebarContent onNavClick={onClose} />

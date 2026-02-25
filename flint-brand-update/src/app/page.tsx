@@ -149,7 +149,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
               {greeting}, {userName} {greetingEmoji}
             </h1>
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] chatbox-glow" />
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:shadow-md" />
           </div>
         </div>
       {/* ═══ Main 2-column digest ═══ */}
@@ -371,7 +371,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
               {greeting}, {userName} {greetingEmoji}
             </h1>
-            <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] chatbox-glow" />
+            <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="focus-within:shadow-md" />
           </div>
         </div>
       {/* ═══ 2-column layout ═══ */}
@@ -549,7 +549,7 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
               {greeting}, {userName} {greetingEmoji}
             </h1>
-            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] chatbox-glow" />
+            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." className="focus-within:shadow-md" />
           </div>
         </div>
       {/* ═══ Main 2-column digest ═══ */}

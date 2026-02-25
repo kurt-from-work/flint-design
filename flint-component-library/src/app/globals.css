@@ -56,7 +56,7 @@
   --brand-dark: #160D0E;
   --brand-dark-hover: #4A2426;
   --dark-accent: #1E0A0A;
-  --dark-cream: #F5D5B8;
+  --dark-cream: #B28560;
 
   /* ── UI Primary — Orange (muted for daily UI use) ── */
   --ui-orange-100: #FBDABB;
@@ -130,10 +130,10 @@
   --popover-foreground: var(--brand-dark);
   --primary: var(--brand-dark);
   --primary-foreground: #FFFCF9;
-  --secondary: #FFF0E0;
-  --secondary-hover: #FFF5EA;
+  --secondary: #EBDAC8;
+  --secondary-hover: #F2E2D0;
   --secondary-foreground: var(--brand-dark);
-  --muted: #FFF8F0;
+  --muted: #F0E4D4;
   --muted-foreground: var(--brand-brown);
   --accent: var(--ui-blue);
   --accent-foreground: #FFFCF9;

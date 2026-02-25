@@ -51,7 +51,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { CalendarIcon, Check, ChevronsUpDown, DollarSign, Mail, Search } from "lucide-react";
+import { Multiselect } from "@/components/ui/multiselect";
+import { IconCalendar, IconCheck, IconSelector, IconCurrencyDollar, IconMail, IconSearch, IconHome, IconBook, IconFlask, IconPalette, IconMusic } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 
 const subjects = [
@@ -62,6 +63,22 @@ const subjects = [
   { value: "art", label: "Art" },
 ];
 
+const tagOptions = [
+  { value: "name", label: "Name" },
+  { value: "status", label: "Status" },
+  { value: "date", label: "Date" },
+  { value: "grade", label: "Grade" },
+  { value: "subject", label: "Subject" },
+];
+
+const listOptions = [
+  { value: "home", label: "Home", icon: <IconHome className="size-4" stroke={1.75} /> },
+  { value: "science", label: "Science Lab", icon: <IconFlask className="size-4" stroke={1.75} /> },
+  { value: "library", label: "Library", icon: <IconBook className="size-4" stroke={1.75} /> },
+  { value: "art", label: "Art Studio", icon: <IconPalette className="size-4" stroke={1.75} /> },
+  { value: "music", label: "Music Room", icon: <IconMusic className="size-4" stroke={1.75} /> },
+];
+
 export default function InputsPage() {
   const [date, setDate] = useState<Date | undefined>(new Date());
   const [sliderValue, setSliderValue] = useState([50]);
@@ -69,6 +86,8 @@ export default function InputsPage() {
   const [comboValue, setComboValue] = useState("");
   const [pickerOpen, setPickerOpen] = useState(false);
   const [pickerDate, setPickerDate] = useState<Date | undefined>();
+  const [tagSelected, setTagSelected] = useState<string[]>(["name", "status"]);
+  const [listSelected, setListSelected] = useState<string[]>(["home", "science"]);
 
   return (
     <ShowcaseLayout>
@@ -102,7 +121,7 @@ export default function InputsPage() {
             <Label>With icon</Label>
             <InputGroup>
               <InputGroupAddon>
-                <InputGroupText><Search className="h-4 w-4" /></InputGroupText>
+                <InputGroupText><IconSearch className="h-4 w-4" stroke={1.75} /></InputGroupText>
               </InputGroupAddon>
               <InputGroupInput placeholder="Search..." />
             </InputGroup>
@@ -111,7 +130,7 @@ export default function InputsPage() {
             <Label>With prefix text</Label>
             <InputGroup>
               <InputGroupAddon>
-                <InputGroupText><DollarSign className="h-4 w-4" /></InputGroupText>
+                <InputGroupText><IconCurrencyDollar className="h-4 w-4" stroke={1.75} /></InputGroupText>
               </InputGroupAddon>
               <InputGroupInput placeholder="0.00" type="number" />
             </InputGroup>
@@ -197,7 +216,7 @@ export default function InputsPage() {
                 {comboValue
                   ? subjects.find((s) => s.value === comboValue)?.label
                   : "Select subject..."}
-                <ChevronsUpDown className="ml-2 h-4 w-4 shrink-0 opacity-50" />
+                <IconSelector className="ml-2 h-4 w-4 shrink-0 opacity-50" stroke={1.75} />
               </Button>
             </PopoverTrigger>
             <PopoverContent className="w-[min(300px,80vw)] p-0">
@@ -215,7 +234,7 @@ export default function InputsPage() {
                           setComboOpen(false);
                         }}
                       >
-                        <Check className={cn("mr-2 h-4 w-4", comboValue === s.value ? "opacity-100" : "opacity-0")} />
+                        <IconCheck className={cn("mr-2 h-4 w-4", comboValue === s.value ? "opacity-100" : "opacity-0")} stroke={1.75} />
                         {s.label}
                       </CommandItem>
                     ))}
@@ -224,6 +243,32 @@ export default function InputsPage() {
               </Command>
             </PopoverContent>
           </Popover>
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Multiselect (Tag)" description="Select multiple items shown as removable tag chips.">
+        <div className="space-y-2">
+          <Label>Columns</Label>
+          <Multiselect
+            options={tagOptions}
+            value={tagSelected}
+            onValueChange={setTagSelected}
+            placeholder="Select columns..."
+            variant="tag"
+          />
+        </div>
+      </ShowcaseSection>
+
+      <ShowcaseSection title="Multiselect (List)" description="Searchable multiselect with icons and clear-all.">
+        <div className="space-y-2">
+          <Label>Rooms</Label>
+          <Multiselect
+            options={listOptions}
+            value={listSelected}
+            onValueChange={setListSelected}
+            placeholder="Select rooms..."
+            variant="list"
+          />
         </div>
       </ShowcaseSection>
 
@@ -236,7 +281,7 @@ export default function InputsPage() {
                 variant="outline"
                 className={cn("w-full justify-start text-left font-normal", !pickerDate && "text-muted-foreground")}
               >
-                <CalendarIcon className="mr-2 h-4 w-4" />
+                <IconCalendar className="mr-2 h-4 w-4" stroke={1.75} />
                 {pickerDate ? pickerDate.toLocaleDateString() : "Pick a date"}
               </Button>
             </PopoverTrigger>

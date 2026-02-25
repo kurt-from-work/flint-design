@@ -86,7 +86,7 @@ export function ChatBox({
   return (
     <div
       className={cn(
-        'bg-chatbox-background border border-border dark:border-[rgba(255,255,255,0.25)] rounded-xl overflow-visible transition-shadow duration-200',
+        'bg-card border border-border dark:border-[rgba(255,255,255,0.25)] rounded-xl overflow-visible transition-shadow duration-200',
         className
       )}
     >

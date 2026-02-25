@@ -24,7 +24,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { ChevronsUpDown } from "lucide-react";
+import { IconSelector } from "@tabler/icons-react";
 import { useState } from "react";
 
 export default function CardsPage() {
@@ -112,7 +112,7 @@ export default function CardsPage() {
             </h4>
             <CollapsibleTrigger asChild>
               <Button variant="ghost" size="sm">
-                <ChevronsUpDown className="h-4 w-4" />
+                <IconSelector className="h-4 w-4" stroke={1.75} />
                 <span className="sr-only">Toggle</span>
               </Button>
             </CollapsibleTrigger>

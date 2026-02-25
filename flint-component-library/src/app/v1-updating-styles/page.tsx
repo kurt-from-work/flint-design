@@ -3,7 +3,7 @@
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { ShowcaseSection } from "@/client/components/showcase-section";
 import Link from "next/link";
-import { ArrowRight, Palette, Component } from "lucide-react";
+import { IconArrowRight, IconPalette, IconComponents } from "@tabler/icons-react";
 
 export default function V1UpdatingStylesPage() {
   return (
@@ -74,12 +74,12 @@ export default function V1UpdatingStylesPage() {
             className="flex items-start gap-4 p-5 rounded-xl border border-border bg-card hover:border-primary hover:shadow-sm transition-all no-underline group"
           >
             <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
-              <Palette className="size-5 text-primary" />
+              <IconPalette className="size-5 text-primary" stroke={1.75} />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-semibold text-foreground mb-1 flex items-center gap-1.5">
                 Color Remapping
-                <ArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <IconArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" stroke={1.75} />
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Complete mapping of every Mantine color token from the
@@ -94,12 +94,12 @@ export default function V1UpdatingStylesPage() {
             className="flex items-start gap-4 p-5 rounded-xl border border-border bg-card hover:border-primary hover:shadow-sm transition-all no-underline group"
           >
             <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center flex-shrink-0">
-              <Component className="size-5 text-accent" />
+              <IconComponents className="size-5 text-accent" stroke={1.75} />
             </div>
             <div className="flex-1 min-w-0">
               <h3 className="text-sm font-semibold text-foreground mb-1 flex items-center gap-1.5">
                 Component Remapping
-                <ArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" />
+                <IconArrowRight className="size-3.5 text-muted-foreground group-hover:text-primary transition-colors" stroke={1.75} />
               </h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
                 Every primitive, component, and pattern from the live Mantine app

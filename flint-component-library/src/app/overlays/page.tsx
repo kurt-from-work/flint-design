@@ -78,7 +78,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Info, CheckCircle2, MoreHorizontal } from "lucide-react";
+import { IconInfoCircle, IconCircleCheck, IconDots } from "@tabler/icons-react";
 
 export default function OverlaysPage() {
   return (
@@ -205,7 +205,7 @@ export default function OverlaysPage() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button variant="outline">
-              <MoreHorizontal className="h-4 w-4" />
+              <IconDots className="h-4 w-4" stroke={1.75} />
               Options
             </Button>
           </DropdownMenuTrigger>
@@ -289,7 +289,7 @@ export default function OverlaysPage() {
             <Tooltip>
               <TooltipTrigger asChild>
                 <Button variant="outline" size="icon">
-                  <Info className="h-4 w-4" />
+                  <IconInfoCircle className="h-4 w-4" stroke={1.75} />
                 </Button>
               </TooltipTrigger>
               <TooltipContent>
@@ -310,7 +310,7 @@ export default function OverlaysPage() {
                   create engaging learning experiences.
                 </p>
                 <div className="flex items-center pt-2">
-                  <CheckCircle2 className="mr-2 h-4 w-4 text-muted-foreground" />
+                  <IconCircleCheck className="mr-2 h-4 w-4 text-muted-foreground" stroke={1.75} />
                   <span className="text-xs text-muted-foreground">
                     Joined December 2023
                   </span>

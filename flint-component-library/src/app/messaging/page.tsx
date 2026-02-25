@@ -17,7 +17,7 @@ import {
   EmptyDescription,
   EmptyContent,
 } from "@/components/ui/empty";
-import { Terminal, AlertCircle, Inbox, FileSearch } from "lucide-react";
+import { IconInfoCircle, IconAlertCircle, IconInbox, IconFileSearch } from "@tabler/icons-react";
 
 export default function MessagingPage() {
   return (
@@ -30,14 +30,14 @@ export default function MessagingPage() {
       <ShowcaseSection title="Alert" description="Contextual feedback messages.">
         <div className="space-y-3 max-w-lg">
           <Alert>
-            <Terminal className="h-4 w-4" />
+            <IconInfoCircle className="h-4 w-4" stroke={1.75} />
             <AlertTitle>Heads up!</AlertTitle>
             <AlertDescription>
               You can add components using the shadcn CLI.
             </AlertDescription>
           </Alert>
           <Alert variant="destructive">
-            <AlertCircle className="h-4 w-4" />
+            <IconAlertCircle className="h-4 w-4" stroke={1.75} />
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>
               Your session has expired. Please log in again.
@@ -82,7 +82,7 @@ export default function MessagingPage() {
           <Empty className="border">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <Inbox />
+                <IconInbox stroke={1.75} />
               </EmptyMedia>
               <EmptyTitle>No activities yet</EmptyTitle>
               <EmptyDescription>
@@ -96,7 +96,7 @@ export default function MessagingPage() {
           <Empty className="border">
             <EmptyHeader>
               <EmptyMedia variant="icon">
-                <FileSearch />
+                <IconFileSearch stroke={1.75} />
               </EmptyMedia>
               <EmptyTitle>No results found</EmptyTitle>
               <EmptyDescription>

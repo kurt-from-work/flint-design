@@ -22,28 +22,28 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  Home,
-  Search,
-  Settings,
-  MessageSquare,
-  ChevronRight,
-  ChevronDown,
-  MoreHorizontal,
-  Mail,
-  Star,
-  Trash2,
-  Pin,
-  X,
-  Plus,
-  Paperclip,
-  Mic,
-  Camera,
-  Loader2,
-  AlertCircle,
-  Info,
-  Check,
-  Sparkles,
-} from "lucide-react";
+  IconHome,
+  IconSearch,
+  IconSettings,
+  IconMessage,
+  IconChevronRight,
+  IconChevronDown,
+  IconDots,
+  IconMail,
+  IconStar,
+  IconTrash,
+  IconPin,
+  IconX,
+  IconPlus,
+  IconPaperclip,
+  IconMicrophone,
+  IconCamera,
+  IconLoader2,
+  IconAlertCircle,
+  IconInfoCircle,
+  IconCheck,
+  IconSparkles,
+} from "@tabler/icons-react";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                            */
@@ -225,7 +225,7 @@ export default function ComponentsPage() {
             <div className="flex flex-wrap gap-3 items-end">
               <div>
                 <Button variant="gradient">
-                  <Sparkles className="size-4" /> Special Action
+                  <IconSparkles stroke={1.75}className="size-4" /> Special Action
                 </Button>
                 <StateLabel>Gradient</StateLabel>
               </div>
@@ -528,25 +528,25 @@ export default function ComponentsPage() {
             <div className="flex flex-wrap gap-3 items-end">
               <div>
                 <button className="w-9 h-9 inline-flex items-center justify-center bg-transparent border border-[#ced4da] rounded text-[#868e96] transition-colors">
-                  <Settings className="size-4" />
+                  <IconSettings stroke={1.75}className="size-4" />
                 </button>
                 <StateLabel>Default</StateLabel>
               </div>
               <div>
                 <button className="w-9 h-9 inline-flex items-center justify-center bg-[#f8f9fa] border border-[#ced4da] rounded text-[#868e96]">
-                  <Search className="size-4" />
+                  <IconSearch stroke={1.75}className="size-4" />
                 </button>
                 <StateLabel>Hover</StateLabel>
               </div>
               <div>
                 <button className="w-9 h-9 inline-flex items-center justify-center bg-[#f1f3f5] border border-[#ced4da] rounded text-[#868e96]">
-                  <Mail className="size-4" />
+                  <IconMail stroke={1.75}className="size-4" />
                 </button>
                 <StateLabel>Active</StateLabel>
               </div>
               <div>
                 <button className="w-9 h-9 inline-flex items-center justify-center bg-transparent border border-[#ced4da] rounded text-[#868e96] ring-2 ring-[#228be6] ring-offset-2 ring-offset-white">
-                  <Star className="size-4" />
+                  <IconStar stroke={1.75}className="size-4" />
                 </button>
                 <StateLabel>Focus</StateLabel>
               </div>
@@ -555,7 +555,7 @@ export default function ComponentsPage() {
                   className="w-9 h-9 inline-flex items-center justify-center bg-transparent border border-[#ced4da] rounded text-[#868e96] opacity-50 cursor-not-allowed"
                   disabled
                 >
-                  <Trash2 className="size-4" />
+                  <IconTrash stroke={1.75}className="size-4" />
                 </button>
                 <StateLabel>Disabled</StateLabel>
               </div>
@@ -567,31 +567,31 @@ export default function ComponentsPage() {
             <div className="flex flex-wrap gap-3 items-end">
               <div>
                 <Button variant="ghost" size="icon">
-                  <Settings className="size-4" />
+                  <IconSettings stroke={1.75}className="size-4" />
                 </Button>
                 <StateLabel>Default</StateLabel>
               </div>
               <div>
                 <Button variant="ghost" size="icon" className="bg-secondary">
-                  <Search className="size-4" />
+                  <IconSearch stroke={1.75}className="size-4" />
                 </Button>
                 <StateLabel>Hover</StateLabel>
               </div>
               <div>
                 <Button variant="ghost" size="icon" className="bg-secondary brightness-95">
-                  <Mail className="size-4" />
+                  <IconMail stroke={1.75}className="size-4" />
                 </Button>
                 <StateLabel>Active</StateLabel>
               </div>
               <div>
                 <Button variant="ghost" size="icon" className="ring-2 ring-ring ring-offset-2 ring-offset-card">
-                  <Star className="size-4" />
+                  <IconStar stroke={1.75}className="size-4" />
                 </Button>
                 <StateLabel>Focus</StateLabel>
               </div>
               <div>
                 <Button variant="ghost" size="icon" disabled>
-                  <Trash2 className="size-4" />
+                  <IconTrash stroke={1.75}className="size-4" />
                 </Button>
                 <StateLabel>Disabled</StateLabel>
               </div>
@@ -617,19 +617,19 @@ export default function ComponentsPage() {
             <div className="flex flex-wrap gap-3 items-end">
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-[#e7f5ff] text-[#228be6] inline-flex items-center justify-center">
-                  <Home className="size-5" />
+                  <IconHome stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Home</StateLabel>
               </div>
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-[#fff4e6] text-[#e8590c] inline-flex items-center justify-center">
-                  <Star className="size-5" />
+                  <IconStar stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Favorites</StateLabel>
               </div>
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-[#ebfbee] text-[#2f9e44] inline-flex items-center justify-center">
-                  <MessageSquare className="size-5" />
+                  <IconMessage stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Chat</StateLabel>
               </div>
@@ -641,19 +641,19 @@ export default function ComponentsPage() {
             <div className="flex flex-wrap gap-3 items-end">
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-primary/10 text-primary inline-flex items-center justify-center">
-                  <Home className="size-5" />
+                  <IconHome stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Home</StateLabel>
               </div>
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-orange-100 text-orange-600 inline-flex items-center justify-center">
-                  <Star className="size-5" />
+                  <IconStar stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Favorites</StateLabel>
               </div>
               <div className="flex flex-col items-center">
                 <div className="w-12 h-12 rounded-full bg-green-100 text-green-600 inline-flex items-center justify-center">
-                  <MessageSquare className="size-5" />
+                  <IconMessage stroke={1.75}className="size-5" />
                 </div>
                 <StateLabel>Chat</StateLabel>
               </div>
@@ -837,21 +837,21 @@ export default function ComponentsPage() {
               <div>
                 <div className="h-9 w-full max-w-[220px] rounded border border-[#ced4da] bg-white px-3 text-sm text-[#adb5bd] inline-flex items-center justify-between cursor-pointer">
                   <span>Select a subject</span>
-                  <ChevronDown className="size-4 text-[#868e96]" />
+                  <IconChevronDown stroke={1.75}className="size-4 text-[#868e96]" />
                 </div>
                 <StateLabel>Default</StateLabel>
               </div>
               <div>
                 <div className="h-9 w-full max-w-[220px] rounded border border-[#228be6] ring-1 ring-[#228be6] bg-white px-3 text-sm text-[#adb5bd] inline-flex items-center justify-between cursor-pointer">
                   <span>Select a subject</span>
-                  <ChevronDown className="size-4 text-[#868e96]" />
+                  <IconChevronDown stroke={1.75}className="size-4 text-[#868e96]" />
                 </div>
                 <StateLabel>Focused</StateLabel>
               </div>
               <div>
                 <div className="h-9 w-full max-w-[220px] rounded border border-[#ced4da] bg-white px-3 text-sm text-[#212529] inline-flex items-center justify-between">
                   <span>6th Grade Math</span>
-                  <ChevronDown className="size-4 text-[#868e96]" />
+                  <IconChevronDown stroke={1.75}className="size-4 text-[#868e96]" />
                 </div>
                 <StateLabel>Selected</StateLabel>
               </div>
@@ -897,7 +897,7 @@ export default function ComponentsPage() {
               </div>
               <div className="flex flex-col items-center">
                 <div className="w-[18px] h-[18px] rounded-sm bg-[#228be6] inline-flex items-center justify-center">
-                  <Check className="size-3 text-white" strokeWidth={3} />
+                  <IconCheck stroke={1.75}className="size-3 text-white" strokeWidth={3} />
                 </div>
                 <StateLabel>Checked</StateLabel>
               </div>
@@ -1279,7 +1279,7 @@ export default function ComponentsPage() {
                     <td className="py-2.5">
                       <div className="flex items-center gap-1">
                         <button className="w-7 h-7 inline-flex items-center justify-center rounded text-[#868e96] hover:bg-[#f8f9fa]">
-                          <MoreHorizontal className="size-4" />
+                          <IconDots stroke={1.75}className="size-4" />
                         </button>
                       </div>
                     </td>
@@ -1314,7 +1314,7 @@ export default function ComponentsPage() {
                     </td>
                     <td className="py-2.5">
                       <Button variant="ghost" size="icon-xs">
-                        <MoreHorizontal className="size-4" />
+                        <IconDots stroke={1.75}className="size-4" />
                       </Button>
                     </td>
                   </tr>
@@ -1345,7 +1345,7 @@ export default function ComponentsPage() {
             <ColumnLabel>Current (app.flintk12.com)</ColumnLabel>
             <div className="space-y-3">
               <div className="bg-[#e7f5ff] border border-[#228be6]/20 rounded-lg p-4 flex gap-3">
-                <Info className="size-5 text-[#228be6] shrink-0 mt-0.5" />
+                <IconInfoCircle stroke={1.75}className="size-5 text-[#228be6] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-[#1c7ed6]">New feature available</p>
                   <p className="text-xs text-[#1c7ed6]/80 mt-0.5">
@@ -1354,7 +1354,7 @@ export default function ComponentsPage() {
                 </div>
               </div>
               <div className="bg-[#fff5f5] border border-[#fa5252]/20 rounded-lg p-4 flex gap-3">
-                <AlertCircle className="size-5 text-[#fa5252] shrink-0 mt-0.5" />
+                <IconAlertCircle stroke={1.75}className="size-5 text-[#fa5252] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-[#e03131]">Action required</p>
                   <p className="text-xs text-[#e03131]/80 mt-0.5">
@@ -1369,7 +1369,7 @@ export default function ComponentsPage() {
             <ColumnLabel>Updated (Brand Update)</ColumnLabel>
             <div className="space-y-3">
               <div className="bg-primary/5 border border-primary/20 rounded-lg p-4 flex gap-3">
-                <Info className="size-5 text-primary shrink-0 mt-0.5" />
+                <IconInfoCircle stroke={1.75}className="size-5 text-primary shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-foreground">New feature available</p>
                   <p className="text-xs text-muted-foreground mt-0.5">
@@ -1378,7 +1378,7 @@ export default function ComponentsPage() {
                 </div>
               </div>
               <div className="bg-destructive/5 border border-destructive/20 rounded-lg p-4 flex gap-3">
-                <AlertCircle className="size-5 text-destructive shrink-0 mt-0.5" />
+                <IconAlertCircle stroke={1.75}className="size-5 text-destructive shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-destructive">Action required</p>
                   <p className="text-xs text-destructive/80 mt-0.5">
@@ -1408,7 +1408,7 @@ export default function ComponentsPage() {
             <div className="flex flex-col items-start gap-4">
               <div className="relative inline-block">
                 <button className="w-9 h-9 inline-flex items-center justify-center bg-transparent border border-[#ced4da] rounded text-[#868e96]">
-                  <Pin className="size-4" />
+                  <IconPin stroke={1.75}className="size-4" />
                 </button>
                 <div className="absolute left-1/2 -translate-x-1/2 -top-10 bg-[#212529] text-white text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap shadow-lg">
                   Pin activity
@@ -1423,7 +1423,7 @@ export default function ComponentsPage() {
             <div className="flex flex-col items-start gap-4">
               <div className="relative inline-block">
                 <Button variant="ghost" size="icon">
-                  <Pin className="size-4" />
+                  <IconPin stroke={1.75}className="size-4" />
                 </Button>
                 <div className="absolute left-1/2 -translate-x-1/2 -top-10 bg-foreground text-background text-xs px-2.5 py-1.5 rounded-md whitespace-nowrap shadow-lg">
                   Pin activity
@@ -1499,7 +1499,7 @@ export default function ComponentsPage() {
             <ColumnLabel>Updated (Brand Update)</ColumnLabel>
             <div className="flex items-center gap-6">
               <div className="flex flex-col items-center gap-2">
-                <Loader2 className="size-5 animate-spin text-primary" />
+                <IconLoader2 stroke={1.75}className="size-5 animate-spin text-primary" />
                 <StateLabel>Spinner</StateLabel>
               </div>
               <div className="flex flex-col items-center gap-2">
@@ -1591,9 +1591,9 @@ export default function ComponentsPage() {
             <ColumnLabel>Updated (Brand Update)</ColumnLabel>
             <nav className="flex items-center gap-1.5 text-sm">
               <span className="text-primary cursor-pointer hover:underline">Home</span>
-              <ChevronRight className="size-3.5 text-muted-foreground" />
+              <IconChevronRight stroke={1.75}className="size-3.5 text-muted-foreground" />
               <span className="text-primary cursor-pointer hover:underline">6th Grade Math</span>
-              <ChevronRight className="size-3.5 text-muted-foreground" />
+              <IconChevronRight stroke={1.75}className="size-3.5 text-muted-foreground" />
               <span className="text-foreground font-medium">French Restaurant</span>
             </nav>
           </div>

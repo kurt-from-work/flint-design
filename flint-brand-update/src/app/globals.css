@@ -56,7 +56,7 @@
   --brand-dark: #160D0E;
   --brand-dark-hover: #4A2426;
   --dark-accent: #1E0A0A;
-  --dark-cream: #F5D5B8;
+  --dark-cream: #B28560;
 
   /* ── UI Primary — Orange ── */
   --ui-orange-100: #FBDABB;
@@ -75,6 +75,12 @@
   --ui-blue: #5658F1;
   --ui-blue-hover: #8384F5;
   --ui-blue-900: #3638C1;
+
+  /* ── UI Support — Purple (4-step scale, #551451 base) ── */
+  --ui-purple-100: #F2E0F1;
+  --ui-purple: #7B2D78;
+  --ui-purple-hover: #9A4E97;
+  --ui-purple-900: #551451;
 
   /* ── UI Secondary — Green ── */
   --ui-green-100: #D1FAE5;
@@ -134,12 +140,12 @@
   --popover-foreground: var(--brand-dark);
   --primary: var(--brand-dark);
   --primary-foreground: #FFFCF9;
-  --secondary: #FFF0E0;
-  --secondary-hover: #FFF5EA;
+  --secondary: #EBDAC8;
+  --secondary-hover: #F2E2D0;
   --secondary-foreground: var(--brand-dark);
-  --muted: #FFF8F0;
+  --muted: #F0E4D4;
   --muted-foreground: var(--brand-brown);
-  --accent: var(--ui-blue);
+  --accent: var(--ui-purple);
   --accent-foreground: #FFFCF9;
   --destructive: var(--ui-red);
   --destructive-foreground: #FFFCF9;
@@ -147,12 +153,11 @@
   --input: transparent;
   --input-border: var(--dark-cream);
   --input-background: var(--brand-white);
-  --chatbox-background: var(--brand-white);
-  --input-focus: var(--ui-blue);
+  --input-focus: var(--ui-purple);
   --switch-background: var(--ui-gray-100);
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: var(--ui-blue);
+  --ring: var(--ui-purple);
   --chart-1: var(--ui-blue);
   --chart-2: var(--ui-green);
   --chart-3: var(--ui-red);
@@ -166,7 +171,7 @@
   --sidebar-accent: var(--dark-cream);
   --sidebar-accent-foreground: var(--brand-dark);
   --sidebar-border: var(--dark-cream);
-  --sidebar-ring: var(--ui-blue);
+  --sidebar-ring: var(--ui-purple);
 }
 
 .dark {
@@ -184,7 +189,7 @@
   --secondary-foreground: var(--brand-cream);
   --muted: #331C18;
   --muted-foreground: #C8B8A9;
-  --accent: var(--ui-blue);
+  --accent: var(--ui-purple);
   --accent-foreground: #FFFEFB;
   --destructive: var(--ui-red);
   --destructive-foreground: #FFFEFB;
@@ -192,12 +197,11 @@
   --input: transparent;
   --input-border: rgba(255, 255, 255, 0.15);
   --input-background: #331C18;
-  --chatbox-background: #150C0D;
-  --input-focus: var(--ui-blue);
+  --input-focus: var(--ui-purple);
   --switch-background: #321314;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: var(--ui-blue);
+  --ring: var(--ui-purple);
 
   /* ── UI Orange (dark mode) ── */
   --ui-orange-100: #3D1A0A;
@@ -216,6 +220,12 @@
   --ui-blue: #7E80F5;
   --ui-blue-hover: #A5A6F8;
   --ui-blue-900: #C8C9FB;
+
+  /* ── UI Purple (dark mode — lightened for contrast) ── */
+  --ui-purple-100: #2A0E28;
+  --ui-purple: #B06DAD;
+  --ui-purple-hover: #C88DC5;
+  --ui-purple-900: #E4B9E1;
 
   /* ── UI Green (dark mode) ── */
   --ui-green-100: #052E16;
@@ -270,7 +280,7 @@
   --sidebar-accent: #2E1614;
   --sidebar-accent-foreground: var(--brand-cream);
   --sidebar-border: rgba(255, 255, 255, 0.08);
-  --sidebar-ring: var(--ui-blue);
+  --sidebar-ring: var(--ui-purple);
 }
 
 @theme inline {
@@ -295,7 +305,6 @@
   --color-input: var(--input);
   --color-input-border: var(--input-border);
   --color-input-background: var(--input-background);
-  --color-chatbox-background: var(--chatbox-background);
   --color-input-focus: var(--input-focus);
   --color-switch-background: var(--switch-background);
   --color-ring: var(--ring);
@@ -373,6 +382,12 @@
 
   /* UI Violet (used) */
   --color-ui-violet: var(--ui-violet);
+
+  /* UI Purple (support) */
+  --color-ui-purple-100: var(--ui-purple-100);
+  --color-ui-purple: var(--ui-purple);
+  --color-ui-purple-hover: var(--ui-purple-hover);
+  --color-ui-purple-900: var(--ui-purple-900);
 
   /* UI Magenta (used) */
   --color-ui-magenta: var(--ui-magenta);
@@ -492,69 +507,3 @@
   background-clip: text;
 }
 
-/* ── Chatbox animated glow (homepage only) ── */
-@property --glow-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-.chatbox-glow {
-  position: relative;
-  isolation: isolate;
-}
-
-.chatbox-glow::before {
-  content: '';
-  position: absolute;
-  inset: -3px;
-  border-radius: 14px;
-  background: conic-gradient(
-    from var(--glow-angle),
-    rgba(240, 80, 35, 0.4),
-    rgba(225, 29, 72, 0.35),
-    rgba(99, 102, 241, 0.35),
-    rgba(240, 80, 35, 0.4)
-  );
-  filter: blur(12px);
-  opacity: 0;
-  transition: opacity 300ms ease;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* Opaque background layer — sits above ::before (glow) but below content,
-   so the glow only peeks out around the edges as an aura */
-.chatbox-glow::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: var(--chatbox-background);
-  z-index: -1;
-  pointer-events: none;
-}
-
-.chatbox-glow:focus-within::before {
-  opacity: 1;
-  animation:
-    glow-rotate 3000ms linear infinite,
-    glow-pulse 3000ms ease-in-out infinite;
-}
-
-@keyframes glow-rotate {
-  from { --glow-angle: 0deg; }
-  to { --glow-angle: 360deg; }
-}
-
-@keyframes glow-pulse {
-  0%, 100% {
-    filter: blur(12px);
-    opacity: 0.7;
-  }
-  50% {
-    filter: blur(22px);
-    opacity: 1;
-    inset: -5px;
-  }
-}

@@ -2,7 +2,7 @@
 
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { ShowcaseSection } from "@/client/components/showcase-section";
-import { Home, Search, Settings, MessageSquare, BarChart3, Users } from "lucide-react";
+import { IconHome, IconSearch, IconSettings, IconMessage, IconChartBar, IconUsers } from "@tabler/icons-react";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
@@ -49,7 +49,7 @@ const MONO_FONT =
 /*  Icon helper                                                       */
 /* ------------------------------------------------------------------ */
 
-const ICONS = [Home, Search, Settings, MessageSquare, BarChart3, Users] as const;
+const ICONS = [IconHome, IconSearch, IconSettings, IconMessage, IconChartBar, IconUsers] as const;
 const ICON_LABELS = ["Home", "Search", "Settings", "Chat", "Chart", "Users"];
 
 function IconRow({

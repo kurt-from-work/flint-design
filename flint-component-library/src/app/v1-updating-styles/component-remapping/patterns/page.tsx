@@ -4,27 +4,27 @@ import { useState } from "react";
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { ShowcaseSection } from "@/client/components/showcase-section";
 import {
-  Home,
-  Search,
-  MessageSquare,
-  BarChart3,
-  Settings,
-  Users,
-  BookOpen,
-  Globe,
-  ChevronRight,
-  ChevronLeft,
-  ChevronDown,
-  Plus,
-  Paperclip,
-  Mic,
-  Camera,
-  Pin,
-  Send,
-  Volume2,
-  X,
-  Sparkles,
-} from "lucide-react";
+  IconHome,
+  IconSearch,
+  IconMessage,
+  IconChartBar,
+  IconSettings,
+  IconUsers,
+  IconBook,
+  IconGlobe,
+  IconChevronRight,
+  IconChevronLeft,
+  IconChevronDown,
+  IconPlus,
+  IconPaperclip,
+  IconMicrophone,
+  IconCamera,
+  IconPin,
+  IconSend,
+  IconVolume,
+  IconX,
+  IconSparkles,
+} from "@tabler/icons-react";
 
 /* ------------------------------------------------------------------ */
 /*  Helpers                                                           */
@@ -272,11 +272,11 @@ export default function PatternsPage() {
 function CurrentSidebar() {
   const [active, setActive] = useState("Home");
   const navItems = [
-    { icon: Home, label: "Home" },
-    { icon: MessageSquare, label: "My chats" },
-    { icon: BookOpen, label: "My activities" },
-    { icon: BarChart3, label: "Analytics" },
-    { icon: Settings, label: "Settings & members" },
+    { icon: IconHome, label: "Home" },
+    { icon: IconMessage, label: "My chats" },
+    { icon: IconBook, label: "My activities" },
+    { icon: IconChartBar, label: "Analytics" },
+    { icon: IconSettings, label: "Settings & members" },
   ];
 
   return (
@@ -316,7 +316,7 @@ function CurrentSidebar() {
         <div className="pt-3">
           <div className="flex items-center justify-between px-2 mb-1">
             <span className="text-[9px] font-semibold text-[#adb5bd] uppercase tracking-wider">Groups</span>
-            <Plus size={11} className="text-[#adb5bd] cursor-pointer hover:text-[#495057] transition-colors" />
+            <IconPlus stroke={1.75}size={11} className="text-[#adb5bd] cursor-pointer hover:text-[#495057] transition-colors" />
           </div>
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-[#495057] cursor-pointer hover:bg-[#f8f9fa] transition-colors">
             <div className="w-4 h-4 rounded-full bg-[#495057] flex items-center justify-center text-white text-[8px] font-bold">6</div>
@@ -331,10 +331,10 @@ function CurrentSidebar() {
         {/* Bottom links */}
         <div className="pt-3 mt-auto border-t border-[#f1f3f5]">
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-[#495057] cursor-pointer hover:bg-[#f8f9fa] transition-colors">
-            <BookOpen size={13} /> School library
+            <IconBook stroke={1.75}size={13} /> School library
           </div>
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-[#495057] cursor-pointer hover:bg-[#f8f9fa] transition-colors">
-            <Globe size={13} /> Public library
+            <IconGlobe stroke={1.75}size={13} /> Public library
           </div>
         </div>
       </nav>
@@ -354,10 +354,10 @@ function CurrentSidebar() {
 function UpdatedSidebar() {
   const [active, setActive] = useState("Home");
   const contentNavItems = [
-    { icon: MessageSquare, label: "My chats" },
-    { icon: BookOpen, label: "My activities" },
-    { icon: BarChart3, label: "Analytics" },
-    { icon: Settings, label: "Settings & members" },
+    { icon: IconMessage, label: "My chats" },
+    { icon: IconBook, label: "My activities" },
+    { icon: IconChartBar, label: "Analytics" },
+    { icon: IconSettings, label: "Settings & members" },
   ];
 
   return (
@@ -384,7 +384,7 @@ function UpdatedSidebar() {
               : "text-sidebar-foreground/70 hover:bg-sidebar-accent/50"
           }`}
         >
-          <Home size={13} /> Home
+          <IconHome stroke={1.75}size={13} /> Home
         </div>
 
         {/* User profile — directly below Home */}
@@ -415,10 +415,10 @@ function UpdatedSidebar() {
         {/* Libraries */}
         <div className="pt-3 mt-auto border-t border-sidebar-border">
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-sidebar-foreground/70 cursor-pointer hover:bg-sidebar-accent/50 transition-colors">
-            <BookOpen size={13} /> School library
+            <IconBook stroke={1.75}size={13} /> School library
           </div>
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-sidebar-foreground/70 cursor-pointer hover:bg-sidebar-accent/50 transition-colors">
-            <Globe size={13} /> Public library
+            <IconGlobe stroke={1.75}size={13} /> Public library
           </div>
         </div>
 
@@ -426,7 +426,7 @@ function UpdatedSidebar() {
         <div className="pt-3 border-t border-sidebar-border">
           <div className="flex items-center justify-between px-2 mb-1">
             <span className="text-[9px] font-semibold text-sidebar-foreground/40 uppercase tracking-wider">Groups</span>
-            <Plus size={11} className="text-sidebar-foreground/40 cursor-pointer hover:text-sidebar-foreground/70 transition-colors" />
+            <IconPlus stroke={1.75}size={11} className="text-sidebar-foreground/40 cursor-pointer hover:text-sidebar-foreground/70 transition-colors" />
           </div>
           <div className="flex items-center gap-2 px-2 py-1.5 rounded text-sidebar-foreground/70 cursor-pointer hover:bg-sidebar-accent/50 transition-colors">
             <div className="w-4 h-4 rounded-full bg-[#F59E0B] flex items-center justify-center text-white text-[8px] font-bold">6</div>
@@ -459,7 +459,7 @@ function CurrentChat() {
           <div className="bg-[#f1f3f5] rounded-lg p-2.5 max-w-[200px]">
             <p className="text-[11px] text-[#212529]">Hi! I&apos;m Sparky, your AI teaching assistant. How can I help today?</p>
             <button className="mt-1.5 flex items-center gap-1 text-[10px] text-[#868e96] hover:text-[#495057] transition-colors cursor-pointer">
-              <Volume2 size={10} /> Listen
+              <IconVolume stroke={1.75}size={10} /> Listen
             </button>
           </div>
         </div>
@@ -473,7 +473,7 @@ function CurrentChat() {
                 key={label}
                 className="flex items-center gap-1.5 border border-[#dee2e6] rounded-lg px-2.5 py-1.5 text-[10px] text-[#495057] cursor-pointer hover:bg-[#f8f9fa] hover:border-[#ced4da] transition-colors"
               >
-                {emojis[i]} {label} <ChevronRight size={10} className="ml-auto text-[#adb5bd]" />
+                {emojis[i]} {label} <IconChevronRight stroke={1.75}size={10} className="ml-auto text-[#adb5bd]" />
               </div>
             );
           })}
@@ -489,12 +489,12 @@ function CurrentChat() {
 
       {/* Input bar */}
       <div className="border-t border-[#dee2e6] p-2 flex items-center gap-2">
-        <Plus size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
+        <IconPlus stroke={1.75}size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
         <input className="flex-1 text-[11px] bg-transparent outline-none placeholder-[#adb5bd]" placeholder="Type a message here." readOnly />
-        <Paperclip size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
-        <Camera size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
+        <IconPaperclip stroke={1.75}size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
+        <IconCamera stroke={1.75}size={14} className="text-[#868e96] cursor-pointer hover:text-[#495057] transition-colors" />
         <div className="w-6 h-6 rounded-full bg-[#40916c] flex items-center justify-center cursor-pointer hover:bg-[#2d6a4f] transition-colors hover:scale-105">
-          <Mic size={11} className="text-white" />
+          <IconMicrophone stroke={1.75}size={11} className="text-white" />
         </div>
       </div>
     </div>
@@ -514,7 +514,7 @@ function UpdatedChat() {
           <div className="bg-[#E8EEFF] rounded-lg p-2.5 max-w-[200px]">
             <p className="text-[11px] text-foreground">Hi! I&apos;m Sparky, your AI teaching assistant. How can I help today?</p>
             <button className="mt-1.5 flex items-center gap-1 text-[10px] text-primary hover:text-primary/80 transition-colors cursor-pointer">
-              <Volume2 size={10} /> Listen
+              <IconVolume stroke={1.75}size={10} /> Listen
             </button>
           </div>
         </div>
@@ -528,7 +528,7 @@ function UpdatedChat() {
                 key={label}
                 className="flex items-center gap-1.5 border border-border rounded-lg px-2.5 py-1.5 text-[10px] text-foreground cursor-pointer hover:bg-secondary/50 hover:border-border/80 transition-colors"
               >
-                {emojis[i]} {label} <ChevronRight size={10} className="ml-auto text-muted-foreground" />
+                {emojis[i]} {label} <IconChevronRight stroke={1.75}size={10} className="ml-auto text-muted-foreground" />
               </div>
             );
           })}
@@ -544,12 +544,12 @@ function UpdatedChat() {
 
       {/* Input bar */}
       <div className="border-t border-border p-2 flex items-center gap-2">
-        <Plus size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
+        <IconPlus stroke={1.75}size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
         <input className="flex-1 text-[11px] bg-transparent outline-none placeholder-muted-foreground" placeholder="Type a message here." readOnly />
-        <Paperclip size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
-        <Camera size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
+        <IconPaperclip stroke={1.75}size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
+        <IconCamera stroke={1.75}size={14} className="text-muted-foreground cursor-pointer hover:text-foreground transition-colors" />
         <div className="w-6 h-6 rounded-full bg-primary flex items-center justify-center cursor-pointer hover:bg-primary/90 transition-all hover:scale-105">
-          <Mic size={11} className="text-primary-foreground" />
+          <IconMicrophone stroke={1.75}size={11} className="text-primary-foreground" />
         </div>
       </div>
     </div>
@@ -572,7 +572,7 @@ function CurrentActivityCard() {
             <span className="text-lg">&#x1F1EB;&#x1F1F7;</span>
             <h3 className="text-[13px] font-semibold text-[#212529]">French Restaurant Role-play</h3>
           </div>
-          <Pin size={13} className="text-[#adb5bd] shrink-0 hover:text-[#495057] transition-colors cursor-pointer" />
+          <IconPin stroke={1.75}size={13} className="text-[#adb5bd] shrink-0 hover:text-[#495057] transition-colors cursor-pointer" />
         </div>
 
         <div className="bg-[#fff4e6] rounded-lg p-2.5 mb-3">
@@ -607,7 +607,7 @@ function UpdatedActivityCard() {
             <span className="text-lg">&#x1F1EB;&#x1F1F7;</span>
             <h3 className="text-[13px] font-semibold text-foreground">French Restaurant Role-play</h3>
           </div>
-          <Pin size={13} className="text-muted-foreground shrink-0 hover:text-foreground transition-colors cursor-pointer" />
+          <IconPin stroke={1.75}size={13} className="text-muted-foreground shrink-0 hover:text-foreground transition-colors cursor-pointer" />
         </div>
 
         <div className="bg-[#FFF7ED] rounded-lg p-2.5 mb-3">
@@ -636,10 +636,10 @@ function UpdatedActivityCard() {
 
 function CurrentMetrics() {
   const metrics = [
-    { icon: Users, color: "#fa5252", bg: "#fff5f5", label: "Members", value: "3" },
-    { icon: MessageSquare, color: "#40c057", bg: "#ebfbee", label: "Sessions", value: "72" },
-    { icon: BookOpen, color: "#868e96", bg: "#f8f9fa", label: "Activities", value: "84" },
-    { icon: BarChart3, color: "#be4bdb", bg: "#f8f0fc", label: "Messages", value: "148" },
+    { icon: IconUsers, color: "#fa5252", bg: "#fff5f5", label: "Members", value: "3" },
+    { icon: IconMessage, color: "#40c057", bg: "#ebfbee", label: "Sessions", value: "72" },
+    { icon: IconBook, color: "#868e96", bg: "#f8f9fa", label: "Activities", value: "84" },
+    { icon: IconChartBar, color: "#be4bdb", bg: "#f8f0fc", label: "Messages", value: "148" },
   ];
 
   return (
@@ -662,10 +662,10 @@ function CurrentMetrics() {
 
 function UpdatedMetrics() {
   const metrics = [
-    { icon: Users, colorClass: "text-destructive", bgClass: "bg-destructive/10", label: "Members", value: "3" },
-    { icon: MessageSquare, colorClass: "text-green-600", bgClass: "bg-green-50", label: "Sessions", value: "72" },
-    { icon: BookOpen, colorClass: "text-accent", bgClass: "bg-accent/10", label: "Activities", value: "84" },
-    { icon: BarChart3, colorClass: "text-violet-600", bgClass: "bg-violet-50", label: "Messages", value: "148" },
+    { icon: IconUsers, colorClass: "text-destructive", bgClass: "bg-destructive/10", label: "Members", value: "3" },
+    { icon: IconMessage, colorClass: "text-green-600", bgClass: "bg-green-50", label: "Sessions", value: "72" },
+    { icon: IconBook, colorClass: "text-accent", bgClass: "bg-accent/10", label: "Activities", value: "84" },
+    { icon: IconChartBar, colorClass: "text-violet-600", bgClass: "bg-violet-50", label: "Messages", value: "148" },
   ];
 
   return (
@@ -688,11 +688,11 @@ function UpdatedMetrics() {
       {/* Date range selector pill */}
       <div className="flex items-center gap-2 mt-4">
         <button className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-muted-foreground cursor-pointer hover:bg-secondary hover:text-foreground transition-colors active:scale-95">
-          <ChevronLeft size={13} />
+          <IconChevronLeft stroke={1.75}size={13} />
         </button>
         <span className="text-[11px] font-medium text-foreground px-3 py-1 border border-border rounded-full">Last 30 days</span>
         <button className="w-7 h-7 rounded-full border border-border flex items-center justify-center text-muted-foreground cursor-pointer hover:bg-secondary hover:text-foreground transition-colors active:scale-95">
-          <ChevronRight size={13} />
+          <IconChevronRight stroke={1.75}size={13} />
         </button>
       </div>
     </div>
@@ -716,7 +716,7 @@ function CurrentSettingsForm() {
         <label className="text-[11px] font-medium text-[#212529]">Visibility</label>
         <div className="w-full h-8 rounded border border-[#ced4da] bg-white px-2.5 text-[11px] text-[#212529] flex items-center justify-between cursor-pointer hover:border-[#adb5bd] transition-colors">
           <span>Private</span>
-          <ChevronDown size={12} className="text-[#868e96]" />
+          <IconChevronDown stroke={1.75}size={12} className="text-[#868e96]" />
         </div>
       </div>
       <div className="flex items-center justify-between">
@@ -753,7 +753,7 @@ function UpdatedSettingsForm() {
         <label className="text-[11px] font-medium text-foreground">Visibility</label>
         <div className="w-full h-8 rounded-md border border-border bg-background px-2.5 text-[11px] text-foreground flex items-center justify-between cursor-pointer hover:border-foreground/20 transition-colors">
           <span>Private</span>
-          <ChevronDown size={12} className="text-muted-foreground" />
+          <IconChevronDown stroke={1.75}size={12} className="text-muted-foreground" />
         </div>
       </div>
       <div className="flex items-center justify-between">
@@ -789,7 +789,7 @@ function CurrentSearchOverlay() {
     >
       <div className="p-3 border-b border-[#f1f3f5]">
         <div className="flex items-center gap-2">
-          <Search size={14} className="text-[#868e96]" />
+          <IconSearch stroke={1.75}size={14} className="text-[#868e96]" />
           <span className="text-[12px] text-[#adb5bd]">Search...</span>
         </div>
       </div>
@@ -802,7 +802,7 @@ function CurrentSearchOverlay() {
             <div className="space-y-1">
               <div className="flex items-center gap-2 px-2 py-1 rounded bg-[#f8f9fa] text-[10px] text-[#495057] cursor-pointer hover:bg-[#f1f3f5] transition-colors">
                 <div className="w-4 h-4 rounded-full bg-[#f1f3f5] flex items-center justify-center">
-                  <Search size={8} className="text-[#868e96]" />
+                  <IconSearch stroke={1.75}size={8} className="text-[#868e96]" />
                 </div>
                 Sample result
               </div>
@@ -822,7 +822,7 @@ function UpdatedSearchOverlay() {
     >
       <div className="p-3 border-b border-border">
         <div className="flex items-center gap-2">
-          <Search size={14} className="text-muted-foreground" />
+          <IconSearch stroke={1.75}size={14} className="text-muted-foreground" />
           <span className="text-[12px] text-muted-foreground">Search...</span>
         </div>
       </div>
@@ -835,7 +835,7 @@ function UpdatedSearchOverlay() {
             <div className="space-y-1">
               <div className="flex items-center gap-2 px-2 py-1 rounded-md bg-accent text-[10px] text-accent-foreground cursor-pointer hover:bg-accent/90 transition-colors">
                 <div className="w-4 h-4 rounded-full bg-white/20 flex items-center justify-center">
-                  <Search size={8} className="text-accent-foreground" />
+                  <IconSearch stroke={1.75}size={8} className="text-accent-foreground" />
                 </div>
                 Sample result
               </div>
@@ -857,12 +857,12 @@ function CurrentAuthFlow() {
       <button className="w-full h-10 rounded border border-[#ced4da] bg-white flex items-center px-3 text-[12px] text-[#212529] cursor-pointer hover:bg-[#f8f9fa] hover:border-[#adb5bd] transition-colors">
         <span className="text-lg mr-3">G</span>
         <span className="flex-1 text-center">Continue with Google</span>
-        <ChevronRight size={14} className="text-[#adb5bd]" />
+        <IconChevronRight stroke={1.75}size={14} className="text-[#adb5bd]" />
       </button>
       <button className="w-full h-10 rounded border border-[#ced4da] bg-white flex items-center px-3 text-[12px] text-[#212529] cursor-pointer hover:bg-[#f8f9fa] hover:border-[#adb5bd] transition-colors">
         <span className="text-lg mr-3">M</span>
         <span className="flex-1 text-center">Continue with Microsoft</span>
-        <ChevronRight size={14} className="text-[#adb5bd]" />
+        <IconChevronRight stroke={1.75}size={14} className="text-[#adb5bd]" />
       </button>
 
       <div className="relative flex items-center">
@@ -886,12 +886,12 @@ function UpdatedAuthFlow() {
       <button className="w-full h-10 rounded-md border border-border bg-card flex items-center px-3 text-[12px] text-foreground cursor-pointer hover:bg-secondary/50 hover:border-border/80 transition-colors">
         <span className="text-lg mr-3">G</span>
         <span className="flex-1 text-center">Continue with Google</span>
-        <ChevronRight size={14} className="text-muted-foreground" />
+        <IconChevronRight stroke={1.75}size={14} className="text-muted-foreground" />
       </button>
       <button className="w-full h-10 rounded-md border border-border bg-card flex items-center px-3 text-[12px] text-foreground cursor-pointer hover:bg-secondary/50 hover:border-border/80 transition-colors">
         <span className="text-lg mr-3">M</span>
         <span className="flex-1 text-center">Continue with Microsoft</span>
-        <ChevronRight size={14} className="text-muted-foreground" />
+        <IconChevronRight stroke={1.75}size={14} className="text-muted-foreground" />
       </button>
 
       <div className="relative flex items-center">

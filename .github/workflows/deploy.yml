@@ -6,6 +6,7 @@ on:
     paths:
       - "flint-component-library/**"
       - "flint-brand-update/**"
+      - "flint-beacon/**"
   workflow_dispatch:
 
 permissions:
@@ -54,6 +55,18 @@ jobs:
           NODE_ENV: production
           NEXT_PUBLIC_BASE_PATH: /flint-design/brand-update
 
+      # ── Build Beacon ──
+      - name: Install Beacon dependencies
+        working-directory: flint-beacon
+        run: npm ci
+
+      - name: Build Beacon
+        working-directory: flint-beacon
+        run: npx next build --webpack
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_BASE_PATH: /flint-design/beacon
+
       # ── Merge outputs ──
       - name: Merge static outputs
         run: |
@@ -61,6 +74,8 @@ jobs:
           cp -r flint-component-library/out/* combined-out/
           mkdir -p combined-out/brand-update
           cp -r flint-brand-update/out/* combined-out/brand-update/
+          mkdir -p combined-out/beacon
+          cp -r flint-beacon/out/* combined-out/beacon/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

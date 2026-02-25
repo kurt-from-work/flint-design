@@ -14,13 +14,13 @@ import {
 import { Badge } from "@/components/ui/badge";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
 import {
-  Calculator,
-  Calendar,
-  CreditCard,
-  Settings,
-  User,
-  Smile,
-} from "lucide-react";
+  IconCalculator,
+  IconCalendar,
+  IconCreditCard,
+  IconSettings,
+  IconUser,
+  IconMoodSmile,
+} from "@tabler/icons-react";
 
 export default function TypographyPage() {
   return (
@@ -90,30 +90,30 @@ export default function TypographyPage() {
             <CommandEmpty>No results found.</CommandEmpty>
             <CommandGroup heading="Suggestions">
               <CommandItem>
-                <Calendar className="mr-2 h-4 w-4" />
+                <IconCalendar className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Calendar</span>
               </CommandItem>
               <CommandItem>
-                <Smile className="mr-2 h-4 w-4" />
+                <IconMoodSmile className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Search Emoji</span>
               </CommandItem>
               <CommandItem>
-                <Calculator className="mr-2 h-4 w-4" />
+                <IconCalculator className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Calculator</span>
               </CommandItem>
             </CommandGroup>
             <CommandSeparator />
             <CommandGroup heading="Settings">
               <CommandItem>
-                <User className="mr-2 h-4 w-4" />
+                <IconUser className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Profile</span>
               </CommandItem>
               <CommandItem>
-                <CreditCard className="mr-2 h-4 w-4" />
+                <IconCreditCard className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Billing</span>
               </CommandItem>
               <CommandItem>
-                <Settings className="mr-2 h-4 w-4" />
+                <IconSettings className="mr-2 h-4 w-4" stroke={1.75} />
                 <span>Settings</span>
               </CommandItem>
             </CommandGroup>

@@ -2,15 +2,15 @@ import Link from "next/link";
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { Badge } from "@/components/ui/badge";
 import {
-  Palette,
-  Type,
-  Ruler,
-  RectangleHorizontal,
-  Shapes,
-  Accessibility,
-  Braces,
-} from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+  IconPalette,
+  IconTypography,
+  IconRuler2,
+  IconRectangle,
+  IconShape,
+  IconAccessible,
+  IconBraces,
+} from "@tabler/icons-react";
+import type { TablerIcon } from "@tabler/icons-react";
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
 
@@ -18,16 +18,16 @@ const foundationPages: {
   name: string;
   description: string;
   href: string;
-  icon: LucideIcon;
+  icon: TablerIcon;
   color: string;
 }[] = [
-  { name: "Color", description: "Palette, scales, and semantic tokens", href: "/foundations/color", icon: Palette, color: "text-[#D8441A] dark:text-[#F97316]" },
-  { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography", icon: Type, color: "text-[#5C3330] dark:text-[#D4A5B9]" },
-  { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing", icon: Ruler, color: "text-[#0369A1] dark:text-[#38BDF8]" },
-  { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius", icon: RectangleHorizontal, color: "text-[#6B665C] dark:text-[#B9B3A6]" },
-  { name: "Iconography", description: "Tabler icons and emoji system", href: "/foundations/iconography", icon: Shapes, color: "text-[#9828D9] dark:text-[#C084FC]" },
-  { name: "Accessibility", description: "Building for inclusive design", href: "/foundations/accessibility", icon: Accessibility, color: "text-[#047857] dark:text-[#34D399]" },
-  { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens", icon: Braces, color: "text-[#BE123C] dark:text-[#FB7185]" },
+  { name: "Color", description: "Palette, scales, and semantic tokens", href: "/foundations/color", icon: IconPalette, color: "text-[#D8441A] dark:text-[#F97316]" },
+  { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography", icon: IconTypography, color: "text-[#5C3330] dark:text-[#D4A5B9]" },
+  { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing", icon: IconRuler2, color: "text-[#0369A1] dark:text-[#38BDF8]" },
+  { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius", icon: IconRectangle, color: "text-[#6B665C] dark:text-[#B9B3A6]" },
+  { name: "Iconography", description: "Tabler icons and emoji system", href: "/foundations/iconography", icon: IconShape, color: "text-[#9828D9] dark:text-[#C084FC]" },
+  { name: "Accessibility", description: "Building for inclusive design", href: "/foundations/accessibility", icon: IconAccessible, color: "text-[#047857] dark:text-[#34D399]" },
+  { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens", icon: IconBraces, color: "text-[#BE123C] dark:text-[#FB7185]" },
 ];
 
 const componentGroups = [
@@ -73,7 +73,7 @@ export default function Home() {
                 className="group rounded-lg border border-border bg-brand-white dark:bg-card px-4 py-3 hover:border-primary hover:shadow-md dark:hover:border-primary/40 transition-all"
               >
                 <div className="flex items-center gap-2 mb-0.5">
-                  <Icon size={14} className={page.color} />
+                  <Icon size={14} stroke={1.75} className={page.color} />
                   <h3 className="text-sm font-semibold text-brand-dark dark:text-foreground">
                     {page.name}
                   </h3>

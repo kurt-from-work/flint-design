@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
-import { Shapes, MousePointerClick, Layers } from "lucide-react";
+import { IconShape, IconClick, IconStack2 } from "@tabler/icons-react";
 
 const sections = [
   {
     title: "Primitives",
     href: "/v1-updating-styles/component-remapping/primitives",
-    icon: Shapes,
+    icon: IconShape,
     description:
       "The foundational building blocks: typography, icons, spacing, shadows, and radius. These are design tokens and atomic elements that all components are built from.",
     items: ["Typography & Fonts", "Icon System", "Spacing & Layout", "Border Radius & Shadows"],
@@ -16,7 +16,7 @@ const sections = [
   {
     title: "Components",
     href: "/v1-updating-styles/component-remapping/components",
-    icon: MousePointerClick,
+    icon: IconClick,
     description:
       "Reusable UI elements built from primitives: buttons, inputs, cards, badges, tables, overlays. Each one has a direct Mantine-to-shadcn mapping with interactive states.",
     items: ["Buttons (8 variants)", "Form Controls (8 types)", "Data Display", "Overlays & Feedback", "Navigation Elements"],
@@ -24,7 +24,7 @@ const sections = [
   {
     title: "Patterns",
     href: "/v1-updating-styles/component-remapping/patterns",
-    icon: Layers,
+    icon: IconStack2,
     description:
       "Compositions of components that solve specific user needs: the sidebar navigation, the chat interface, the activity builder, analytics dashboards, and search.",
     items: ["App Shell & Sidebar", "Sparky Chat", "Activity Cards", "Analytics", "Settings & Auth"],
@@ -70,7 +70,7 @@ export default function ComponentRemappingPage() {
             >
               <div className="flex items-center gap-3 mb-3">
                 <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-primary/10 text-primary">
-                  <Icon size={18} />
+                  <Icon size={18} stroke={1.75} />
                 </div>
                 <h3
                   className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors"

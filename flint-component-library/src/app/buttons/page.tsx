@@ -7,23 +7,23 @@ import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group"
 import { Toggle } from "@/components/ui/toggle";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import {
-  Bold,
-  Italic,
-  Underline,
-  AlignLeft,
-  AlignCenter,
-  AlignRight,
-  ArrowRight,
-  ChevronLeft,
-  ChevronRight,
-  Mail,
-  Loader2,
-  Sparkles,
-  Zap,
-  Copy,
-  Scissors,
-  Clipboard,
-} from "lucide-react";
+  IconBold,
+  IconItalic,
+  IconUnderline,
+  IconAlignLeft,
+  IconAlignCenter,
+  IconAlignRight,
+  IconArrowRight,
+  IconChevronLeft,
+  IconChevronRight,
+  IconMail,
+  IconLoader2,
+  IconSparkles,
+  IconBolt,
+  IconCopy,
+  IconScissors,
+  IconClipboard,
+} from "@tabler/icons-react";
 
 export default function ButtonsPage() {
   return (
@@ -42,15 +42,15 @@ export default function ButtonsPage() {
       >
         <div className="flex flex-wrap gap-3">
           <Button variant="gradient" className="rounded-lg px-6 py-2.5 h-auto">
-            <Sparkles className="w-4 h-4" />
+            <IconSparkles className="w-4 h-4" stroke={1.75} />
             Get Started Free
           </Button>
           <Button variant="gradient" className="rounded-full px-6 py-2.5 h-auto">
             Subscribe Now
-            <ArrowRight className="w-4 h-4" />
+            <IconArrowRight className="w-4 h-4" stroke={1.75} />
           </Button>
           <Button variant="gradient" className="rounded-lg px-6 py-3.5 h-auto text-[1.0625rem]">
-            <Zap className="w-5 h-5" />
+            <IconBolt className="w-5 h-5" stroke={1.75} />
             Upgrade to Pro
           </Button>
         </div>
@@ -77,7 +77,7 @@ export default function ButtonsPage() {
           <Button size="sm">Small</Button>
           <Button size="default">Default</Button>
           <Button size="lg">Large</Button>
-          <Button size="icon"><Mail size={16} /></Button>
+          <Button size="icon"><IconMail size={16} stroke={1.75} /></Button>
         </div>
       </ShowcaseSection>
 
@@ -86,7 +86,7 @@ export default function ButtonsPage() {
           <Button>Default</Button>
           <Button className="ring-2 ring-primary ring-offset-2 ring-offset-card">Focused</Button>
           <Button disabled>
-            <Loader2 className="animate-spin" />
+            <IconLoader2 className="animate-spin" stroke={1.75} />
             Loading
           </Button>
           <Button disabled>Disabled</Button>
@@ -96,10 +96,10 @@ export default function ButtonsPage() {
       <ShowcaseSection title="Buttons with Icons" description="Leading and trailing icon patterns.">
         <div className="flex flex-wrap gap-3">
           <Button>
-            <Mail /> Login with Email
+            <IconMail stroke={1.75} /> Login with Email
           </Button>
           <Button variant="outline">
-            Next <ChevronRight />
+            Next <IconChevronRight stroke={1.75} />
           </Button>
         </div>
       </ShowcaseSection>
@@ -109,19 +109,19 @@ export default function ButtonsPage() {
           <div>
             <p className="text-sm text-muted-foreground mb-2">Horizontal</p>
             <ButtonGroup>
-              <Button variant="outline"><ChevronLeft className="h-4 w-4" /></Button>
+              <Button variant="outline"><IconChevronLeft className="h-4 w-4" stroke={1.75} /></Button>
               <Button variant="outline">Today</Button>
-              <Button variant="outline"><ChevronRight className="h-4 w-4" /></Button>
+              <Button variant="outline"><IconChevronRight className="h-4 w-4" stroke={1.75} /></Button>
             </ButtonGroup>
           </div>
           <div>
             <p className="text-sm text-muted-foreground mb-2">With separators</p>
             <ButtonGroup>
-              <Button variant="outline" size="sm"><Scissors className="h-4 w-4" /> Cut</Button>
+              <Button variant="outline" size="sm"><IconScissors className="h-4 w-4" stroke={1.75} /> Cut</Button>
               <ButtonGroupSeparator />
-              <Button variant="outline" size="sm"><Copy className="h-4 w-4" /> Copy</Button>
+              <Button variant="outline" size="sm"><IconCopy className="h-4 w-4" stroke={1.75} /> Copy</Button>
               <ButtonGroupSeparator />
-              <Button variant="outline" size="sm"><Clipboard className="h-4 w-4" /> Paste</Button>
+              <Button variant="outline" size="sm"><IconClipboard className="h-4 w-4" stroke={1.75} /> Paste</Button>
             </ButtonGroup>
           </div>
           <div>
@@ -138,13 +138,13 @@ export default function ButtonsPage() {
       <ShowcaseSection title="Toggle" description="A two-state button that can be on or off.">
         <div className="flex flex-wrap gap-3">
           <Toggle aria-label="Toggle bold">
-            <Bold className="h-4 w-4" />
+            <IconBold className="h-4 w-4" stroke={1.75} />
           </Toggle>
           <Toggle aria-label="Toggle italic">
-            <Italic className="h-4 w-4" />
+            <IconItalic className="h-4 w-4" stroke={1.75} />
           </Toggle>
           <Toggle aria-label="Toggle underline">
-            <Underline className="h-4 w-4" />
+            <IconUnderline className="h-4 w-4" stroke={1.75} />
           </Toggle>
         </div>
       </ShowcaseSection>
@@ -155,13 +155,13 @@ export default function ButtonsPage() {
             <p className="text-sm text-muted-foreground mb-2">Single select</p>
             <ToggleGroup type="single" defaultValue="center">
               <ToggleGroupItem value="left" aria-label="Align left">
-                <AlignLeft className="h-4 w-4" />
+                <IconAlignLeft className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
               <ToggleGroupItem value="center" aria-label="Align center">
-                <AlignCenter className="h-4 w-4" />
+                <IconAlignCenter className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
               <ToggleGroupItem value="right" aria-label="Align right">
-                <AlignRight className="h-4 w-4" />
+                <IconAlignRight className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>
@@ -169,13 +169,13 @@ export default function ButtonsPage() {
             <p className="text-sm text-muted-foreground mb-2">Multiple select</p>
             <ToggleGroup type="multiple" defaultValue={["bold", "italic"]}>
               <ToggleGroupItem value="bold" aria-label="Toggle bold">
-                <Bold className="h-4 w-4" />
+                <IconBold className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
               <ToggleGroupItem value="italic" aria-label="Toggle italic">
-                <Italic className="h-4 w-4" />
+                <IconItalic className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
               <ToggleGroupItem value="underline" aria-label="Toggle underline">
-                <Underline className="h-4 w-4" />
+                <IconUnderline className="h-4 w-4" stroke={1.75} />
               </ToggleGroupItem>
             </ToggleGroup>
           </div>

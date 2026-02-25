@@ -2,30 +2,30 @@
 
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import {
-  Eye,
-  Ear,
-  Hand,
-  Brain,
-  Keyboard,
-  Monitor,
-  SunMedium,
-  Type,
-  MousePointer2,
-  ImageIcon,
-  Play,
-  Globe,
-  ShieldCheck,
-  Baby,
-  Scale,
-  FileCheck,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-  Users,
-  Lock,
-  Gauge,
-  Palette,
-} from "lucide-react";
+  IconEye,
+  IconEar,
+  IconHandStop,
+  IconBrain,
+  IconKeyboard,
+  IconDeviceDesktop,
+  IconSun,
+  IconTypography,
+  IconPointer,
+  IconPhoto,
+  IconPlayerPlay,
+  IconGlobe,
+  IconShieldCheck,
+  IconBabyCarriage,
+  IconScale,
+  IconFileCheck,
+  IconCircleCheck,
+  IconAlertTriangle,
+  IconCircleX,
+  IconUsers,
+  IconLock,
+  IconGauge,
+  IconPalette,
+} from "@tabler/icons-react";
 
 /* ------------------------------------------------------------------ */
 /*  DATA                                                               */
@@ -36,50 +36,50 @@ const principles = [
     title: "Build Consistent Experiences",
     description:
       "Use design system components as the foundation \u2014 they include built-in keyboard support and ARIA attributes. Maintain consistent patterns across pages to reduce cognitive load.",
-    icon: Monitor,
+    icon: IconDeviceDesktop,
   },
   {
     title: "Keep Language Simple",
     description:
       "Write concise, plain-language content. Target a reading level appropriate for your audience (ages 8\u201318 in K\u201312). Avoid jargon, metaphors, and non-literal phrases.",
-    icon: Type,
+    icon: IconTypography,
   },
   {
     title: "Be Inclusive",
     description:
       "Apply inclusive language throughout design and copy. Avoid assumptions about abilities, devices, or connectivity. Consider permanent, temporary, and situational disabilities.",
-    icon: Users,
+    icon: IconUsers,
   },
   {
     title: "Give People Control",
     description:
       "Allow reflow across screen sizes. Let users adjust scale, contrast, and colors. Respect the prefers-reduced-motion media query. Notify users before high-impact changes.",
-    icon: Hand,
+    icon: IconHandStop,
   },
   {
     title: "Provide Text Alternatives",
     description:
       "Use visible, accessible labels for all controls. Write concise alt text for images and diagrams. Provide captions and transcripts for video and audio content.",
-    icon: ImageIcon,
+    icon: IconPhoto,
   },
   {
     title: "Ensure Color Is Accessible",
     description:
       "Never use color alone to convey meaning. Maintain a 4.5:1 contrast ratio for regular text and 3:1 for large text, icons, and UI components.",
-    icon: Palette,
+    icon: IconPalette,
   },
   {
     title: "Use Semantic HTML",
     description:
       "Use elements like <header>, <nav>, <main>, and <footer> instead of generic <div>. Proper semantics give assistive technology the structure they need.",
-    icon: Globe,
+    icon: IconGlobe,
   },
 ];
 
 const disabilities = [
   {
     category: "Visual",
-    icon: Eye,
+    icon: IconEye,
     permanent: "Blindness, low vision, color blindness",
     temporary: "Eye surgery recovery, migraine",
     situational: "Bright sunlight, lost glasses",
@@ -93,7 +93,7 @@ const disabilities = [
   },
   {
     category: "Auditory",
-    icon: Ear,
+    icon: IconEar,
     permanent: "Deafness, hard of hearing",
     temporary: "Ear infection, tinnitus",
     situational: "Noisy classroom, public transport",
@@ -106,7 +106,7 @@ const disabilities = [
   },
   {
     category: "Motor / Mobility",
-    icon: Hand,
+    icon: IconHandStop,
     permanent: "Cerebral palsy, paralysis, tremors",
     temporary: "Broken arm, RSI",
     situational: "Holding a child, using a touchscreen on a bus",
@@ -120,7 +120,7 @@ const disabilities = [
   },
   {
     category: "Cognitive",
-    icon: Brain,
+    icon: IconBrain,
     permanent: "Dyslexia, ADHD, autism, intellectual disability",
     temporary: "Stress, fatigue, anxiety",
     situational: "Second language, unfamiliar interface, busy environment",
@@ -477,7 +477,7 @@ export default function AccessibilityPage() {
                         key={i}
                         className="flex items-start gap-2 text-sm text-muted-foreground"
                       >
-                        <CheckCircle2
+                        <IconCircleCheck stroke={1.75}
                           size={14}
                           className="text-primary mt-0.5 shrink-0"
                         />
@@ -547,7 +547,7 @@ export default function AccessibilityPage() {
       {/* ── Keyboard Navigation ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <Keyboard size={20} className="text-primary" />
+          <IconKeyboard stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">Keyboard Navigation</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
@@ -580,23 +580,23 @@ export default function AccessibilityPage() {
           <p className="text-sm font-medium">Focus Management Rules</p>
           <ul className="space-y-1 text-sm text-muted-foreground">
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-primary mt-0.5 shrink-0" />
               Every focusable element must have a visible focus ring (at least 2px, contrast 3:1)
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-primary mt-0.5 shrink-0" />
               When a dialog opens, focus moves to the first interactive element inside
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-primary mt-0.5 shrink-0" />
               When a dialog closes, focus returns to the trigger element
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-primary mt-0.5 shrink-0" />
               Focus must be trapped inside modal overlays (dialog, alert dialog)
             </li>
             <li className="flex items-start gap-2">
-              <CheckCircle2 size={14} className="text-primary mt-0.5 shrink-0" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-primary mt-0.5 shrink-0" />
               Skip-to-content links must be the first focusable element on each page
             </li>
           </ul>
@@ -631,7 +631,7 @@ export default function AccessibilityPage() {
       {/* ── Motion & Animation ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <Play size={20} className="text-primary" />
+          <IconPlayerPlay stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">Motion &amp; Animation</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
@@ -643,19 +643,19 @@ export default function AccessibilityPage() {
             <h3 className="text-sm font-semibold">Do</h3>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
+                <IconCircleCheck stroke={1.75}size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
                 Wrap animations in a <code className="rounded bg-muted px-1 py-0.5 text-xs font-mono">prefers-reduced-motion</code> media query
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
+                <IconCircleCheck stroke={1.75}size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
                 Keep transitions under 200ms for UI feedback
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
+                <IconCircleCheck stroke={1.75}size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
                 Use animation to guide attention (e.g., toast slide-in)
               </li>
               <li className="flex items-start gap-2">
-                <CheckCircle2 size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
+                <IconCircleCheck stroke={1.75}size={14} className="text-green-600 dark:text-green-400 mt-0.5 shrink-0" />
                 Provide a static fallback when motion is disabled
               </li>
             </ul>
@@ -664,19 +664,19 @@ export default function AccessibilityPage() {
             <h3 className="text-sm font-semibold">Don&apos;t</h3>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
               <li className="flex items-start gap-2">
-                <XCircle size={14} className="text-destructive mt-0.5 shrink-0" />
+                <IconCircleX stroke={1.75}size={14} className="text-destructive mt-0.5 shrink-0" />
                 Use flashing or strobing content (seizure risk, WCAG 2.3.1)
               </li>
               <li className="flex items-start gap-2">
-                <XCircle size={14} className="text-destructive mt-0.5 shrink-0" />
+                <IconCircleX stroke={1.75}size={14} className="text-destructive mt-0.5 shrink-0" />
                 Auto-play looping animations without a pause control
               </li>
               <li className="flex items-start gap-2">
-                <XCircle size={14} className="text-destructive mt-0.5 shrink-0" />
+                <IconCircleX stroke={1.75}size={14} className="text-destructive mt-0.5 shrink-0" />
                 Use parallax scrolling that causes vestibular discomfort
               </li>
               <li className="flex items-start gap-2">
-                <XCircle size={14} className="text-destructive mt-0.5 shrink-0" />
+                <IconCircleX stroke={1.75}size={14} className="text-destructive mt-0.5 shrink-0" />
                 Rely on animation alone to convey important state changes
               </li>
             </ul>
@@ -708,7 +708,7 @@ export default function AccessibilityPage() {
         <div className="grid gap-4 sm:grid-cols-2">
           <div className="rounded-lg border bg-card p-5 space-y-3">
             <h3 className="text-sm font-semibold flex items-center gap-2">
-              <CheckCircle2 size={14} className="text-green-600 dark:text-green-400" />
+              <IconCircleCheck stroke={1.75}size={14} className="text-green-600 dark:text-green-400" />
               Required Patterns
             </h3>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
@@ -722,7 +722,7 @@ export default function AccessibilityPage() {
           </div>
           <div className="rounded-lg border bg-card p-5 space-y-3">
             <h3 className="text-sm font-semibold flex items-center gap-2">
-              <AlertTriangle size={14} className="text-yellow-600 dark:text-yellow-400" />
+              <IconAlertTriangle stroke={1.75}size={14} className="text-yellow-600 dark:text-yellow-400" />
               Common Mistakes
             </h3>
             <ul className="space-y-1.5 text-sm text-muted-foreground">
@@ -740,7 +740,7 @@ export default function AccessibilityPage() {
       {/* ── Touch Targets ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <MousePointer2 size={20} className="text-primary" />
+          <IconPointer stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">Touch Targets &amp; Sizing</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
@@ -791,7 +791,7 @@ export default function AccessibilityPage() {
       {/* ── Compliance Frameworks ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <Scale size={20} className="text-primary" />
+          <IconScale stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">
             Compliance &amp; Legal Frameworks
           </h2>
@@ -819,7 +819,7 @@ export default function AccessibilityPage() {
       {/* ── COPPA UI Requirements ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <Baby size={20} className="text-primary" />
+          <IconBabyCarriage stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">
             COPPA: UI &amp; Design Requirements
           </h2>
@@ -848,7 +848,7 @@ export default function AccessibilityPage() {
                   </p>
                   {req.doList.map((item, i) => (
                     <p key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <CheckCircle2
+                      <IconCircleCheck stroke={1.75}
                         size={14}
                         className="text-green-600 dark:text-green-400 mt-0.5 shrink-0"
                       />
@@ -862,7 +862,8 @@ export default function AccessibilityPage() {
                   </p>
                   {req.dontList.map((item, i) => (
                     <p key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                      <XCircle
+                      <IconCircleX
+                        stroke={1.75}
                         size={14}
                         className="text-destructive mt-0.5 shrink-0"
                       />
@@ -879,7 +880,7 @@ export default function AccessibilityPage() {
       {/* ── GDPR Age-Appropriate Design ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <ShieldCheck size={20} className="text-primary" />
+          <IconShieldCheck stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">
             GDPR: Age-Appropriate Design
           </h2>
@@ -900,7 +901,7 @@ export default function AccessibilityPage() {
                     key={i}
                     className="flex items-start gap-2 text-sm text-muted-foreground"
                   >
-                    <Lock size={12} className="text-primary mt-1 shrink-0" />
+                    <IconLock stroke={1.75}size={12} className="text-primary mt-1 shrink-0" />
                     {item}
                   </li>
                 ))}
@@ -913,7 +914,7 @@ export default function AccessibilityPage() {
       {/* ── Testing Checklist ── */}
       <section className="mb-12">
         <div className="flex items-center gap-2 mb-1">
-          <FileCheck size={20} className="text-primary" />
+          <IconFileCheck stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">Accessibility Testing Checklist</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-6">
@@ -943,7 +944,7 @@ export default function AccessibilityPage() {
       {/* ── Tools & Resources ── */}
       <section className="mb-6">
         <div className="flex items-center gap-2 mb-1">
-          <Gauge size={20} className="text-primary" />
+          <IconGauge stroke={1.75}size={20} className="text-primary" />
           <h2 className="text-xl font-semibold">Tools &amp; Resources</h2>
         </div>
         <p className="text-sm text-muted-foreground mb-6">

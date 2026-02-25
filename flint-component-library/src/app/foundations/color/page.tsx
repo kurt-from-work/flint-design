@@ -2,7 +2,7 @@
 
 import { ShowcaseLayout } from "@/client/components/showcase-layout";
 import { ShowcaseSection } from "@/client/components/showcase-section";
-import { Braces } from "lucide-react";
+import { IconBraces } from "@tabler/icons-react";
 
 /* ── Data ── */
 
