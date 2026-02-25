@@ -153,6 +153,33 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] focus-within:shadow-[0_3px_28px_rgba(240,80,35,0.28),0_3px_18px_rgba(99,102,241,0.18)]" />
           </div>
         </div>
+      {/* ═══ At a Glance — full-width metric row ═══ */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
+        {[
+          { label: 'Active activities', value: `${activeActivities.length}`, trend: 'up' as const, change: 3 },
+          { label: 'Students to check on', value: `${studentsNeedingAttention.length}`, trend: studentsNeedingAttention.length > 0 ? 'down' as const : 'stable' as const, change: studentsNeedingAttention.length > 0 ? studentsNeedingAttention.length : 0 },
+          { label: 'Avg. class score', value: '84%', trend: 'up' as const, change: 2 },
+          { label: 'Sessions this week', value: '218', trend: 'up' as const, change: 34 },
+        ].map((stat, i) => {
+          const TrendIcon = stat.trend === 'up' ? IconTrendingUp : stat.trend === 'down' ? IconTrendingDown : IconMinus
+          const trendColor = stat.trend === 'up' ? 'text-ui-green' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
+          return (
+            <Card key={i} className="p-4 gap-1 border-border/60 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
+              <span className="text-xs text-muted-foreground font-medium">{stat.label}</span>
+              <div className="flex items-end gap-2">
+                <span className="text-2xl font-semibold text-foreground">{stat.value}</span>
+                {stat.change !== 0 && (
+                  <span className={cn('flex items-center gap-0.5 text-xs font-semibold mb-1', trendColor)}>
+                    <TrendIcon className="size-3" stroke={1.75} />
+                    {stat.trend !== 'down' && '+'}{stat.trend === 'down' ? '' : ''}{stat.change}
+                  </span>
+                )}
+              </div>
+            </Card>
+          )
+        })}
+      </div>
+
       {/* ═══ Main 2-column digest ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
         {/* ── Left: Primary content ── */}
@@ -351,35 +378,6 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             </div>
           )}
 
-          {/* Quick stats — small metric cards */}
-          <div>
-            <SectionHeader label="At a glance" />
-            <div className="grid grid-cols-2 gap-2">
-              {[
-                { label: 'Active activities', value: `${activeActivities.length}`, trend: 'up' as const, change: 3 },
-                { label: 'Students to check on', value: `${studentsNeedingAttention.length}`, trend: studentsNeedingAttention.length > 0 ? 'down' as const : 'stable' as const, change: studentsNeedingAttention.length > 0 ? studentsNeedingAttention.length : 0 },
-                { label: 'Avg. class score', value: '84%', trend: 'up' as const, change: 2 },
-                { label: 'Sessions this week', value: '218', trend: 'up' as const, change: 34 },
-              ].map((stat, i) => {
-                const TrendIcon = stat.trend === 'up' ? IconTrendingUp : stat.trend === 'down' ? IconTrendingDown : IconMinus
-                const trendColor = stat.trend === 'up' ? 'text-ui-green' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
-                return (
-                  <Card key={i} className="p-3 gap-1 border-border/60">
-                    <span className="text-[11px] text-muted-foreground font-medium">{stat.label}</span>
-                    <div className="flex items-end gap-1.5">
-                      <span className="text-lg font-semibold text-foreground">{stat.value}</span>
-                      {stat.change !== 0 && (
-                        <span className={cn('flex items-center gap-0.5 text-[11px] font-semibold mb-0.5', trendColor)}>
-                          <TrendIcon className="size-2.5" stroke={1.75} />
-                          {stat.trend !== 'down' && '+'}{stat.trend === 'down' ? '' : ''}{stat.change}
-                        </span>
-                      )}
-                    </div>
-                  </Card>
-                )
-              })}
-            </div>
-          </div>
         </div>
       </div>
       </div>
