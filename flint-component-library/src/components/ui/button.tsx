@@ -9,7 +9,7 @@ const buttonVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-ui-orange-hover",
+        default: "bg-primary text-primary-foreground hover:bg-brand-dark-hover",
         destructive:
           "bg-destructive text-white hover:bg-ui-red-hover",
         outline:
@@ -19,8 +19,10 @@ const buttonVariants = cva(
         ghost:
           "bg-transparent hover:bg-secondary hover:text-secondary-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        brand:
+          "bg-[#CC3D2A] text-white hover:bg-brand-orange border-0",
         gradient:
-          "[background:var(--brand-gradient)] hover:[background:var(--brand-gradient-hover)] text-white hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] border-0",
+          "[background:var(--brand-gradient)] hover:[background:var(--brand-gradient-hover)] text-white hover:shadow-lg hover:scale-[1.02] active:scale-[0.98] border-0 px-5",
       },
       size: {
         default: "h-9 px-4 py-2 has-[>svg]:px-3",
