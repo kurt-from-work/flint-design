@@ -86,18 +86,18 @@
   --brand-white: #FFFFFF;
   --brand-pale-cream: #FFFAF5;
   --warm-cream: #FFF0E0;
-  --brand-brown: #544D6B;
+  --brand-brown: #5A5347;
   --brand-deep-brown: #24100F;
 
   /* ── UI Gray (warm→cool bridge) ── */
-  --ui-gray-50:  #FAF7F4;
-  --ui-gray-100: #F0EBE5;
-  --ui-gray-200: #DDD6CE;
-  --ui-gray-300: #B8B0C0;
-  --ui-gray-400: #9490A8;
-  --ui-gray-500: #706B88;
-  --ui-gray-600: #4A4568;
-  --ui-gray-700: #2D2850;
+  --ui-gray-50:  #FAF8F5;
+  --ui-gray-100: #F1ECE6;
+  --ui-gray-200: #DFD9D1;
+  --ui-gray-300: #C0B9AE;
+  --ui-gray-400: #9B9488;
+  --ui-gray-500: #756F63;
+  --ui-gray-600: #524C42;
+  --ui-gray-700: #342F28;
 
   /* ── Learning Pastels ── */
   --learning-peach: #F9D5E5;
@@ -143,7 +143,7 @@
   --accent-foreground: #FFFCF9;
   --destructive: var(--ui-red);
   --destructive-foreground: #FFFCF9;
-  --border: rgba(45, 40, 80, 0.08);
+  --border: rgba(60, 50, 38, 0.10);
   --input: transparent;
   --input-border: var(--dark-cream);
   --input-background: var(--brand-white);
@@ -224,14 +224,14 @@
   --ui-green-900: #6EE7B7;
 
   /* ── UI Gray (dark mode) ── */
-  --ui-gray-50:  #1E1B18;
-  --ui-gray-100: #2A2722;
-  --ui-gray-200: #3D3830;
-  --ui-gray-300: #504A40;
-  --ui-gray-400: #908A7D;
-  --ui-gray-500: #B9B3A6;
-  --ui-gray-600: #D5D0C5;
-  --ui-gray-700: #E8E4DC;
+  --ui-gray-50:  #1E1C18;
+  --ui-gray-100: #2B2822;
+  --ui-gray-200: #3E3A32;
+  --ui-gray-300: #524D44;
+  --ui-gray-400: #928C80;
+  --ui-gray-500: #BBB5A8;
+  --ui-gray-600: #D7D2C7;
+  --ui-gray-700: #EAE5DD;
 
   /* ── Learning Pastels (dark mode) ── */
   --learning-peach: #3D2A1A;
