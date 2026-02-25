@@ -56,6 +56,13 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /flint-design/brand-update
 
       # ── Build Beacon ──
+      - name: Setup Beacon symlinks
+        run: |
+          rm -f flint-beacon/src/components/ui flint-beacon/src/hooks flint-beacon/src/lib
+          ln -s ../../flint-component-library/src/components/ui flint-beacon/src/components/ui
+          ln -s ../../flint-component-library/src/hooks flint-beacon/src/hooks
+          ln -s ../../flint-component-library/src/lib flint-beacon/src/lib
+
       - name: Install Beacon dependencies
         working-directory: flint-beacon
         run: npm ci
