@@ -70,11 +70,11 @@
   --ui-red-hover: #E11D48;
   --ui-red-900: #881337;
 
-  /* ── UI Secondary — Blue (4-step scale, #008CFF = step 3) ── */
-  --ui-blue-100: #DDEFFD;
-  --ui-blue: #008CFF;
-  --ui-blue-hover: #7BBEF4;
-  --ui-blue-900: #0D61A5;
+  /* ── UI Secondary — Blue (4-step scale, #5658F1 base) ── */
+  --ui-blue-100: #E0E0FC;
+  --ui-blue: #5658F1;
+  --ui-blue-hover: #8384F5;
+  --ui-blue-900: #3638C1;
 
   /* ── UI Secondary — Green ── */
   --ui-green-100: #D1FAE5;
@@ -211,11 +211,11 @@
   --ui-red-hover: #FB7185;
   --ui-red-900: #FDA4AF;
 
-  /* ── UI Blue (dark mode — sky blue, WCAG AA on dark bg) ── */
-  --ui-blue-100: #002B4D;
-  --ui-blue: #4DA6FF;
-  --ui-blue-hover: #80C2FF;
-  --ui-blue-900: #B3DBFF;
+  /* ── UI Blue (dark mode — indigo, WCAG AA on dark bg) ── */
+  --ui-blue-100: #1E1F5A;
+  --ui-blue: #7E80F5;
+  --ui-blue-hover: #A5A6F8;
+  --ui-blue-900: #C8C9FB;
 
   /* ── UI Green (dark mode) ── */
   --ui-green-100: #052E16;

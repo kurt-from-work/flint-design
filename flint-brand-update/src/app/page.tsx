@@ -33,7 +33,6 @@ import { mockClasses } from '@/common/constants'
 import {
   teacherInsights,
   adminInsights,
-  adminMetrics,
   recentItems,
   adminRecentActivity,
   beaconActivities,
@@ -153,33 +152,6 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] chatbox-glow" />
           </div>
         </div>
-      {/* ═══ At a Glance — full-width metric row ═══ */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-        {[
-          { label: 'Active activities', value: `${activeActivities.length}`, trend: 'up' as const, change: 3 },
-          { label: 'Students to check on', value: `${studentsNeedingAttention.length}`, trend: studentsNeedingAttention.length > 0 ? 'down' as const : 'stable' as const, change: studentsNeedingAttention.length > 0 ? studentsNeedingAttention.length : 0 },
-          { label: 'Avg. class score', value: '84%', trend: 'up' as const, change: 2 },
-          { label: 'Sessions this week', value: '218', trend: 'up' as const, change: 34 },
-        ].map((stat, i) => {
-          const TrendIcon = stat.trend === 'up' ? IconTrendingUp : stat.trend === 'down' ? IconTrendingDown : IconMinus
-          const trendColor = stat.trend === 'up' ? 'text-ui-green' : stat.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
-          return (
-            <Card key={i} className="p-4 gap-1 border-border cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
-              <span className="text-xs text-muted-foreground font-medium">{stat.label}</span>
-              <div className="flex items-end gap-2">
-                <span className="text-2xl font-semibold text-foreground">{stat.value}</span>
-                {stat.change !== 0 && (
-                  <span className={cn('flex items-center gap-0.5 text-xs font-semibold mb-1', trendColor)}>
-                    <TrendIcon className="size-3" stroke={1.75} />
-                    {stat.trend !== 'down' && '+'}{stat.trend === 'down' ? '' : ''}{stat.change}
-                  </span>
-                )}
-              </div>
-            </Card>
-          )
-        })}
-      </div>
-
       {/* ═══ Main 2-column digest ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
         {/* ── Left: Primary content ── */}
@@ -402,30 +374,6 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
             <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="shadow-[0_1px_12px_rgba(240,80,35,0.14),0_1px_8px_rgba(99,102,241,0.10)] chatbox-glow" />
           </div>
         </div>
-      {/* ═══ Key metrics row ═══ */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mb-8">
-        {adminMetrics.slice(0, 4).map((metric, i) => {
-          const TrendIcon = metric.trend === 'up' ? IconTrendingUp : metric.trend === 'down' ? IconTrendingDown : IconMinus
-          const trendColor = metric.trend === 'up' ? 'text-ui-green' : metric.trend === 'down' ? 'text-destructive' : 'text-muted-foreground'
-          return (
-            <Link key={i} href="/analytics" className="no-underline">
-            <Card className="p-4 gap-1 border-border cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)] h-full">
-              <span className="text-xs text-muted-foreground font-medium">{metric.label}</span>
-              <div className="flex items-end gap-2">
-                <span className="text-2xl font-semibold text-foreground">{metric.value}{metric.unit || ''}</span>
-                {metric.change !== undefined && (
-                  <span className={cn('flex items-center gap-0.5 text-xs font-semibold mb-1', trendColor)}>
-                    <TrendIcon className="size-3" stroke={1.75} />
-                    {metric.change >= 0 ? '+' : ''}{metric.change}
-                  </span>
-                )}
-              </div>
-            </Card>
-            </Link>
-          )
-        })}
-      </div>
-
       {/* ═══ 2-column layout ═══ */}
       <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
         {/* Left: Insights + recent */}
@@ -746,17 +694,6 @@ function SectionHeader({ label, seeAllHref }: { label: string; seeAllHref?: stri
           See all
         </Link>
       )}
-    </div>
-  )
-}
-
-function StatRow({ label, value, warn }: { label: string; value: string; warn?: boolean }) {
-  return (
-    <div className="flex items-center justify-between">
-      <span className="text-[13px] text-muted-foreground">{label}</span>
-      <span className={cn('text-sm font-semibold', warn ? 'text-destructive' : 'text-foreground')}>
-        {value}
-      </span>
     </div>
   )
 }

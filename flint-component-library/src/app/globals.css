@@ -70,11 +70,11 @@
   --ui-red-hover: #E11D48;
   --ui-red-900: #881337;
 
-  /* ── UI Secondary — Blue (4-step scale, #008CFF = step 3) ── */
-  --ui-blue-100: #DDEFFD;
-  --ui-blue: #008CFF;
-  --ui-blue-hover: #7BBEF4;
-  --ui-blue-900: #0D61A5;
+  /* ── UI Secondary — Blue (4-step scale, #5658F1 base) ── */
+  --ui-blue-100: #E0E0FC;
+  --ui-blue: #5658F1;
+  --ui-blue-hover: #8384F5;
+  --ui-blue-900: #3638C1;
 
   /* ── UI Secondary — Green ── */
   --ui-green-100: #D1FAE5;
@@ -116,17 +116,6 @@
   --ui-violet: #6366F1;
   --ui-violet-100: rgba(99, 102, 241, 0.1);
   --ui-violet-hover: #818CF8;
-
-  /* ── Accent Colors (marketing identity) ── */
-  --ui-magenta-100: #F5E6F4;
-  --ui-magenta: #551451;
-  --ui-magenta-hover: #7A1D74;
-  --ui-magenta-900: #2E0A2C;
-
-  --ui-gold-100: #FFF8E1;
-  --ui-gold: #FDB500;
-  --ui-gold-hover: #FFC933;
-  --ui-gold-900: #8D6400;
 
   /* ── Brand Gradient (orange → red → indigo) ── */
   --brand-gradient: linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%);
@@ -216,11 +205,11 @@
   --ui-red-hover: #FB7185;
   --ui-red-900: #FDA4AF;
 
-  /* ── UI Blue (dark mode — sky blue, WCAG AA on dark bg) ── */
-  --ui-blue-100: #002B4D;
-  --ui-blue: #4DA6FF;
-  --ui-blue-hover: #80C2FF;
-  --ui-blue-900: #B3DBFF;
+  /* ── UI Blue (dark mode — indigo, WCAG AA on dark bg) ── */
+  --ui-blue-100: #1E1F5A;
+  --ui-blue: #7E80F5;
+  --ui-blue-hover: #A5A6F8;
+  --ui-blue-900: #C8C9FB;
 
   /* ── UI Green (dark mode) ── */
   --ui-green-100: #052E16;
@@ -255,17 +244,6 @@
   --ui-violet: #a78bfa;
   --ui-violet-100: rgba(167, 139, 250, 0.12);
   --ui-violet-hover: #c4b5fd;
-
-  /* ── Accent Colors (dark mode) ── */
-  --ui-magenta-100: #3D1A3A;
-  --ui-magenta: #C470B0;
-  --ui-magenta-hover: #D97FB8;
-  --ui-magenta-900: #E8A0CF;
-
-  --ui-gold-100: #3D3000;
-  --ui-gold: #F7C948;
-  --ui-gold-hover: #FFD54F;
-  --ui-gold-900: #FFE082;
 
   /* ── Charts ── */
   --chart-1: var(--ui-blue-hover);
@@ -387,17 +365,6 @@
   --color-ui-violet: var(--ui-violet);
   --color-ui-violet-100: var(--ui-violet-100);
   --color-ui-violet-hover: var(--ui-violet-hover);
-
-  /* Accent Colors */
-  --color-ui-magenta-100: var(--ui-magenta-100);
-  --color-ui-magenta: var(--ui-magenta);
-  --color-ui-magenta-hover: var(--ui-magenta-hover);
-  --color-ui-magenta-900: var(--ui-magenta-900);
-
-  --color-ui-gold-100: var(--ui-gold-100);
-  --color-ui-gold: var(--ui-gold);
-  --color-ui-gold-hover: var(--ui-gold-hover);
-  --color-ui-gold-900: var(--ui-gold-900);
 
   /* Font family utilities */
   --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;

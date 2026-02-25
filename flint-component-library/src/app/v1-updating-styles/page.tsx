@@ -45,7 +45,7 @@ export default function V1UpdatingStylesPage() {
             <div className="space-y-3">
               <h4 className="font-semibold text-base">Color System</h4>
               <ul className="list-disc list-inside space-y-1.5 text-muted-foreground">
-                <li>Primary blue (#228be6) → indigo (#5558E6)</li>
+                <li>Primary blue (#228be6) → indigo (#5658F1)</li>
                 <li>Brand orange (#fd500b) → warm orange (#D4431A)</li>
                 <li>Cool gray scale → warm-toned grays</li>
                 <li>White backgrounds → warm cream surfaces</li>

@@ -143,31 +143,31 @@ export default function ColorRemappingPage() {
       {/* ═══ Flint Gray (Mantine) → UI Gray (Brand Update) ═══ */}
       <SectionTable
         title="Flint Gray Scale"
-        description="Mantine's custom 'flint' gray is a cool neutral. The brand update shifts to warm-toned grays that pair with cream/peach surfaces."
+        description="Mantine's custom 'flint' gray is a cool neutral. The brand update shifts to warm French grays that pair with cream/peach surfaces."
         rows={[
-          { token: "flint-0", current: "#f5f5f5", updated: "#FAF7F4", notes: "Maps to --ui-gray-50 (warm→cool bridge)" },
-          { token: "flint-1", current: "#e8e8e8", updated: "#F0EBE5", notes: "Maps to --ui-gray-100" },
-          { token: "flint-2", current: "#cecece", updated: "#DDD6CE", notes: "Maps to --ui-gray-200" },
-          { token: "flint-3", current: "#b3b3b3", updated: "#B8B0C0", notes: "Maps to --ui-gray-300 (cool tint)" },
-          { token: "flint-4", current: "#9b9b9b", updated: "#9490A8", notes: "Maps to --ui-gray-400 (cool tint)" },
-          { token: "flint-5", current: "#8d8d8d", updated: "#9490A8", notes: "Collapsed into 400" },
-          { token: "flint-6 (filled)", current: "#858585", updated: "#706B88", notes: "Maps to --ui-gray-500" },
-          { token: "flint-7", current: "#737373", updated: "#4A4568", notes: "Maps to --ui-gray-600" },
-          { token: "flint-8", current: "#666666", updated: "#2D2850", notes: "Maps to --ui-gray-700" },
-          { token: "flint-9", current: "#595855", updated: "#2D2850", notes: "Collapsed into 700" },
+          { token: "flint-0", current: "#f5f5f5", updated: "#FAF8F5", notes: "Maps to --ui-gray-50 (warm French gray)" },
+          { token: "flint-1", current: "#e8e8e8", updated: "#F1ECE6", notes: "Maps to --ui-gray-100" },
+          { token: "flint-2", current: "#cecece", updated: "#DFD9D1", notes: "Maps to --ui-gray-200" },
+          { token: "flint-3", current: "#b3b3b3", updated: "#C0B9AE", notes: "Maps to --ui-gray-300" },
+          { token: "flint-4", current: "#9b9b9b", updated: "#9B9488", notes: "Maps to --ui-gray-400" },
+          { token: "flint-5", current: "#8d8d8d", updated: "#9B9488", notes: "Collapsed into 400" },
+          { token: "flint-6 (filled)", current: "#858585", updated: "#756F63", notes: "Maps to --ui-gray-500" },
+          { token: "flint-7", current: "#737373", updated: "#524C42", notes: "Maps to --ui-gray-600" },
+          { token: "flint-8", current: "#666666", updated: "#342F28", notes: "Maps to --ui-gray-700" },
+          { token: "flint-9", current: "#595855", updated: "#342F28", notes: "Collapsed into 700" },
         ]}
       />
 
       {/* ═══ Mantine Primary Blue → UI Blue/Indigo ═══ */}
       <SectionTable
         title="Mantine Blue → Indigo"
-        description="The live app uses Mantine's default blue (#228be6) for primary actions, links, and focused states. The brand update shifts to indigo for a richer, more distinctive accent."
+        description="The live app uses Mantine's default blue (#228be6) for primary actions, links, and focused states. The brand update shifts to indigo (#5658F1) for a richer, more distinctive accent."
         rows={[
-          { token: "blue-0 (light bg)", current: "#e7f5ff", updated: "#E8EEFF", notes: "Sky tint → indigo tint (--ui-blue-100)" },
-          { token: "blue-1", current: "#d0ebff", updated: "#E8EEFF", notes: "Collapsed" },
-          { token: "blue-6 (filled)", current: "#228be6", updated: "#5558E6", notes: "Primary blue → indigo (--ui-blue)" },
-          { token: "blue-7 (filled-hover)", current: "#1c7ed6", updated: "#818CF8", notes: "Maps to --ui-blue-hover" },
-          { token: "blue-9", current: "#1864ab", updated: "#3730A3", notes: "Maps to --ui-blue-900" },
+          { token: "blue-0 (light bg)", current: "#e7f5ff", updated: "#E0E0FC", notes: "Sky tint → indigo tint (--ui-blue-100)" },
+          { token: "blue-1", current: "#d0ebff", updated: "#E0E0FC", notes: "Collapsed" },
+          { token: "blue-6 (filled)", current: "#228be6", updated: "#5658F1", notes: "Primary blue → indigo (--ui-blue)" },
+          { token: "blue-7 (filled-hover)", current: "#1c7ed6", updated: "#8384F5", notes: "Maps to --ui-blue-hover" },
+          { token: "blue-9", current: "#1864ab", updated: "#3638C1", notes: "Maps to --ui-blue-900" },
         ]}
       />
 
@@ -183,7 +183,7 @@ export default function ColorRemappingPage() {
           { token: "green-6 (success)", current: "#40c057", updated: "#047857", notes: "Maps to --ui-green (deeper)" },
           { token: "green-7 (success hover)", current: "#37b24d", updated: "#10B981", notes: "Maps to --ui-green-hover" },
           { token: "green-1 (success bg)", current: "#d3f9d8", updated: "#D1FAE5", notes: "Maps to --ui-green-100" },
-          { token: "green-9 (success dark)", current: "#2b8a3e", updated: "#064E3B", notes: "Maps to --ui-green-900" },
+          { token: "green-9 (success dark)", current: "#2b8a3e", updated: "#016450", notes: "Maps to --ui-green-900" },
           { token: "yellow-6 (warning)", current: "#fab005", updated: "#F2C94C", notes: "Maps to --sparky (dual-purpose)" },
         ]}
       />
@@ -202,9 +202,9 @@ export default function ColorRemappingPage() {
           { token: "Science bg", current: "rgba(248,247,234,1)", updated: "#DCEDC8", notes: "Maps to --learning-green" },
           { token: "Science icon", current: "#D1C876", updated: "#047857", notes: "Maps to --ui-green" },
           { token: "Comp Sci bg", current: "rgba(243,247,239,1)", updated: "#E0F7F7", notes: "Maps to --learning-blue" },
-          { token: "Comp Sci icon", current: "#AFCB93", updated: "#6366F1", notes: "Maps to --ui-blue (indigo)" },
+          { token: "Comp Sci icon", current: "#AFCB93", updated: "#5658F1", notes: "Maps to --ui-blue (indigo)" },
           { token: "World Lang bg", current: "rgba(239,244,246,1)", updated: "#E0F7F7", notes: "Maps to --learning-blue" },
-          { token: "World Lang icon", current: "#93B5C1", updated: "#6366F1", notes: "Maps to --ui-blue (indigo)" },
+          { token: "World Lang icon", current: "#93B5C1", updated: "#5658F1", notes: "Maps to --ui-blue (indigo)" },
           { token: "Arts bg", current: "rgba(242,237,245,1)", updated: "#E8EEFF", notes: "Maps to --learning-lavender" },
           { token: "Arts icon", current: "#A784BB", updated: "#6366F1", notes: "Maps to --ui-violet" },
           { token: "Phys Ed bg", current: "rgba(251,228,226,1)", updated: "#F2B8D6", notes: "Maps to --learning-mauve" },
@@ -234,11 +234,11 @@ export default function ColorRemappingPage() {
         description="The live app uses Mantine's default dark (#212529 / gray-9) and gray-6 for muted text. The brand update uses a warm near-black and warm brown."
         rows={[
           { token: "body text (dark)", current: "#212529", updated: "#160D0E", notes: "Maps to --foreground (warm near-black)" },
-          { token: "muted text", current: "#868e96", updated: "#544D6B", notes: "Maps to --muted-foreground (--brand-brown)" },
-          { token: "placeholder text", current: "#adb5bd", updated: "#9490A8", notes: "Maps to --ui-gray-400" },
+          { token: "muted text", current: "#868e96", updated: "#5A5347", notes: "Maps to --muted-foreground (--brand-brown)" },
+          { token: "placeholder text", current: "#adb5bd", updated: "#9B9488", notes: "Maps to --ui-gray-400" },
           { token: "label text", current: "#212529", updated: "#160D0E", notes: "Same as foreground" },
-          { token: "link / accent text", current: "#228be6", updated: "#5558E6", notes: "Blue → indigo (--ui-blue)" },
-          { token: "link hover text", current: "#1c7ed6", updated: "#818CF8", notes: "Maps to --ui-blue-hover" },
+          { token: "link / accent text", current: "#228be6", updated: "#5658F1", notes: "Blue → indigo (--ui-blue)" },
+          { token: "link hover text", current: "#1c7ed6", updated: "#8384F5", notes: "Maps to --ui-blue-hover" },
           { token: "error text", current: "#fa5252", updated: "#BE123C", notes: "Maps to --ui-red" },
           { token: "success text", current: "#40c057", updated: "#047857", notes: "Maps to --ui-green" },
         ]}
@@ -249,12 +249,12 @@ export default function ColorRemappingPage() {
         title="Borders & Shadows"
         description="The live app uses Mantine's default border (#dee2e6 / gray-3). The brand update uses a warmer, subtler border."
         rows={[
-          { token: "default border", current: "#dee2e6", updated: "rgba(45, 40, 80, 0.08)", notes: "Maps to --border (cool-tinted subtle)" },
+          { token: "default border", current: "#dee2e6", updated: "rgba(60, 50, 38, 0.10)", notes: "Maps to --border (warm-tinted subtle)" },
           { token: "input border", current: "#ced4da", updated: "var(--dark-cream)", notes: "Maps to --input-border (#F5D5B8)" },
-          { token: "divider", current: "#dee2e6", updated: "rgba(45, 40, 80, 0.08)", notes: "Same as --border" },
+          { token: "divider", current: "#dee2e6", updated: "rgba(60, 50, 38, 0.10)", notes: "Same as --border" },
           { token: "card shadow", current: "0 1px 3px rgba(0,0,0,.05)", updated: "0 1px 3px rgba(0,0,0,.04)", notes: "Subtler" },
           { token: "category icon shadow", current: "multi-layer subtle", updated: "0 1px 2px rgba(0,0,0,.06)", notes: "Simplified" },
-          { token: "focus ring", current: "#228be6 (blue outline)", updated: "#5558E6 (indigo ring)", notes: "Matches accent shift" },
+          { token: "focus ring", current: "#228be6 (blue outline)", updated: "#5658F1 (indigo ring)", notes: "Matches accent shift" },
         ]}
       />
 
@@ -295,7 +295,7 @@ export default function ColorRemappingPage() {
           { token: "dark muted text", current: "#909296", updated: "#C8B8A9", notes: "Cool gray → warm muted" },
           { token: "dark border", current: "#373a40", updated: "rgba(255,255,255,.08)", notes: "Subtler, warm" },
           { token: "dark orange (primary)", current: "#fd500b", updated: "#DD5A35", notes: "Lighter for AA contrast" },
-          { token: "dark blue (accent)", current: "#228be6", updated: "#3D8CB7", notes: "Lightened for readability" },
+          { token: "dark blue (accent)", current: "#228be6", updated: "#7E80F5", notes: "Indigo lightened for AA contrast (--ui-blue dark)" },
           { token: "dark secondary", current: "#2c2e33", updated: "#3D2420", notes: "Cool → deep warm brown" },
           { token: "dark muted bg", current: "#25262b", updated: "#331C18", notes: "Cool → warm muted" },
         ]}

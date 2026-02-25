@@ -28,21 +28,21 @@ const uiCream = [
 ];
 
 const uiBrown = [
-  { name: "Muted Gray", var: "brand-brown", hex: "#6B6580" },
-  { name: "Dark Hover", var: "brand-dark-hover", hex: "#370D0E" },
+  { name: "Muted Brown", var: "brand-brown", hex: "#5A5347" },
+  { name: "Dark Hover", var: "brand-dark-hover", hex: "#4A2426" },
   { name: "Deep Brown", var: "brand-deep-brown", hex: "#24100F" },
   { name: "Dark Accent", var: "dark-accent", hex: "#1E0A0A" },
 ];
 
 const uiGray = [
-  { name: "Gray 50", var: "ui-gray-50", hex: "#FAF7F4" },
-  { name: "Gray 100", var: "ui-gray-100", hex: "#F0EBE5" },
-  { name: "Gray 200", var: "ui-gray-200", hex: "#DDD6CE" },
-  { name: "Gray 300", var: "ui-gray-300", hex: "#B8B0C0" },
-  { name: "Gray 400", var: "ui-gray-400", hex: "#9490A8" },
-  { name: "Gray 500", var: "ui-gray-500", hex: "#706B88" },
-  { name: "Gray 600", var: "ui-gray-600", hex: "#4A4568" },
-  { name: "Gray 700", var: "ui-gray-700", hex: "#2D2850" },
+  { name: "Gray 50", var: "ui-gray-50", hex: "#FAF8F5" },
+  { name: "Gray 100", var: "ui-gray-100", hex: "#F1ECE6" },
+  { name: "Gray 200", var: "ui-gray-200", hex: "#DFD9D1" },
+  { name: "Gray 300", var: "ui-gray-300", hex: "#C0B9AE" },
+  { name: "Gray 400", var: "ui-gray-400", hex: "#9B9488" },
+  { name: "Gray 500", var: "ui-gray-500", hex: "#756F63" },
+  { name: "Gray 600", var: "ui-gray-600", hex: "#524C42" },
+  { name: "Gray 700", var: "ui-gray-700", hex: "#342F28" },
 ];
 
 const uiRed = [
@@ -53,31 +53,17 @@ const uiRed = [
 ];
 
 const uiBlue = [
-  { name: "Indigo 100", var: "ui-blue-100", hex: "#E8EEFF" },
-  { name: "Indigo Hover", var: "ui-blue-hover", hex: "#818CF8" },
-  { name: "Indigo 500", var: "ui-blue", hex: "#6366F1" },
-  { name: "Indigo 900", var: "ui-blue-900", hex: "#3730A3" },
+  { name: "Indigo 100", var: "ui-blue-100", hex: "#E0E0FC" },
+  { name: "Indigo Hover", var: "ui-blue-hover", hex: "#8384F5" },
+  { name: "Indigo 500", var: "ui-blue", hex: "#5658F1" },
+  { name: "Indigo 900", var: "ui-blue-900", hex: "#3638C1" },
 ];
 
 const uiGreen = [
   { name: "Green 100", var: "ui-green-100", hex: "#D1FAE5" },
   { name: "Green Hover", var: "ui-green-hover", hex: "#10B981" },
   { name: "Green 500", var: "ui-green", hex: "#047857" },
-  { name: "Green 900", var: "ui-green-900", hex: "#064E3B" },
-];
-
-const uiMagenta = [
-  { name: "Magenta 100", var: "ui-magenta-100", hex: "#F5E6F4" },
-  { name: "Magenta Hover", var: "ui-magenta-hover", hex: "#7A1D74" },
-  { name: "Magenta 500", var: "ui-magenta", hex: "#551451" },
-  { name: "Magenta 900", var: "ui-magenta-900", hex: "#2E0A2C" },
-];
-
-const uiGold = [
-  { name: "Gold 100", var: "ui-gold-100", hex: "#FFF8E1" },
-  { name: "Gold Hover", var: "ui-gold-hover", hex: "#FFC933" },
-  { name: "Gold 500", var: "ui-gold", hex: "#FDB500" },
-  { name: "Gold 900", var: "ui-gold-900", hex: "#8D6400" },
+  { name: "Green 900", var: "ui-green-900", hex: "#016450" },
 ];
 
 const learningPastels = [
@@ -120,7 +106,7 @@ const themePairings = [
   {
     token: "card",
     light: { label: "White", hex: "#FFFFFF", var: "brand-white" },
-    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
   },
   {
     token: "card-foreground",
@@ -130,7 +116,7 @@ const themePairings = [
   {
     token: "popover",
     light: { label: "Warm White", hex: "#FFFCF9", var: "" },
-    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
   },
   {
     token: "popover-foreground",
@@ -139,13 +125,13 @@ const themePairings = [
   },
   {
     token: "primary",
-    light: { label: "Orange 500", hex: "#D4431A", var: "ui-orange" },
-    dark: { label: "Orange 500", hex: "#D4431A", var: "ui-orange" },
+    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
   },
   {
     token: "primary-foreground",
     light: { label: "Warm White", hex: "#FFFCF9", var: "" },
-    dark: { label: "Warm White", hex: "#FFFCF9", var: "" },
+    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
   },
   {
     token: "secondary",
@@ -164,13 +150,13 @@ const themePairings = [
   },
   {
     token: "muted-foreground",
-    light: { label: "Muted Gray", hex: "#6B6580", var: "brand-brown" },
+    light: { label: "Muted Brown", hex: "#5A5347", var: "brand-brown" },
     dark: { label: "Warm Gray", hex: "#C8B8A9", var: "" },
   },
   {
     token: "accent",
-    light: { label: "Indigo 500", hex: "#6366F1", var: "ui-blue" },
-    dark: { label: "Indigo 500", hex: "#6366F1", var: "ui-blue" },
+    light: { label: "Indigo 500", hex: "#5658F1", var: "ui-blue" },
+    dark: { label: "Indigo 500", hex: "#5658F1", var: "ui-blue" },
   },
   {
     token: "destructive",
@@ -179,7 +165,7 @@ const themePairings = [
   },
   {
     token: "border",
-    light: { label: "Indigo 8%", hex: "rgba(45,40,80,0.08)", var: "" },
+    light: { label: "Warm 10%", hex: "rgba(60,50,38,0.10)", var: "" },
     dark: { label: "White 10%", hex: "rgba(255,255,255,0.1)", var: "" },
   },
   {
@@ -190,7 +176,7 @@ const themePairings = [
   {
     token: "sidebar-accent",
     light: { label: "Dark Cream", hex: "#F5D5B8", var: "dark-cream" },
-    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
   },
 ];
 
@@ -202,8 +188,6 @@ const colorRoles = [
   { scale: "Red", role: "Destructive", usage: "Error states, destructive actions, validation messages, and danger alerts." },
   { scale: "Indigo", role: "Support", usage: "Informational elements, accent highlights, focus rings, and secondary actions." },
   { scale: "Green", role: "Success", usage: "Success states, positive feedback, completion indicators, and progress markers." },
-  { scale: "Magenta", role: "Accent", usage: "Marketing identity, premium features, and brand-forward moments. Drawn from the marketing homepage's deep purple." },
-  { scale: "Gold", role: "Accent", usage: "Celebratory and achievement moments, badges, premium indicators. Drawn from the marketing site's gold accent." },
 ];
 
 const tokenNaming = [
@@ -214,8 +198,6 @@ const tokenNaming = [
   { prefix: "--background", layer: "Semantic", example: "--card", purpose: "Theme-aware surface tokens. Swap automatically between light and dark." },
   { prefix: "--primary", layer: "Semantic", example: "--primary-foreground", purpose: "Theme-aware interactive tokens for buttons, links, and actions." },
   { prefix: "--sidebar-*", layer: "Semantic", example: "--sidebar-accent", purpose: "Dedicated sidebar navigation tokens with their own visual identity." },
-  { prefix: "--ui-magenta-*", layer: "Global", example: "--ui-magenta", purpose: "Deep magenta-purple accent from marketing identity. Use for brand moments." },
-  { prefix: "--ui-gold-*", layer: "Global", example: "--ui-gold", purpose: "Gold accent for achievements, premium indicators, and celebratory UI." },
 ];
 
 /* ── Helper Components ── */
@@ -322,8 +304,6 @@ export default function ColorPage() {
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-red)" }} />
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-blue)" }} />
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-green)" }} />
-              <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-magenta)" }} />
-              <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-gold)" }} />
             </div>
             <h3 className="text-sm font-semibold mb-1">UI Scales</h3>
             <p className="text-xs text-muted-foreground">
@@ -432,8 +412,6 @@ export default function ColorPage() {
           <ColorScaleRow colors={uiRed} label="Red (Destructive)" />
           <ColorScaleRow colors={uiBlue} label="Indigo (Support)" />
           <ColorScaleRow colors={uiGreen} label="Green (Success)" />
-          <ColorScaleRow colors={uiMagenta} label="Magenta (Accent)" />
-          <ColorScaleRow colors={uiGold} label="Gold (Accent)" />
         </div>
       </ShowcaseSection>
 
