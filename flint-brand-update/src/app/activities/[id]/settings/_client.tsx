@@ -167,7 +167,7 @@ export default function ActivityBuilderPage() {
         </div>
         <div className="flex-1 flex flex-col items-center justify-center px-8">
           <Image
-            src="/images/sparky.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
             alt="Sparky"
             width={48}
             height={48}

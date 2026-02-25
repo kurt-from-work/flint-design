@@ -155,7 +155,7 @@ export function TopBar() {
             className="h-8 gap-1.5 text-xs font-medium"
           >
             <Image
-              src="/images/sparky.png"
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
               alt=""
               width={16}
               height={16}

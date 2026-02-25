@@ -36,7 +36,7 @@ export default function MyChatsPage() {
       <div className="px-6 py-6">
         <div className="flex items-start gap-3">
           <Image
-            src="/images/sparky.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
             alt="Sparky"
             width={36}
             height={36}

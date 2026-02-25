@@ -42,7 +42,7 @@ export function ChatMessage({
         {role === 'assistant' ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img
-            src="/images/sparky.png"
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
             alt="Sparky"
             className="w-8 h-8 rounded-full object-cover"
           />
