@@ -523,6 +523,18 @@
   pointer-events: none;
 }
 
+/* Opaque background layer — sits above ::before (glow) but below content,
+   so the glow only peeks out around the edges as an aura */
+.chatbox-glow::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--chatbox-background);
+  z-index: -1;
+  pointer-events: none;
+}
+
 .chatbox-glow:focus-within::before {
   opacity: 1;
   animation:
