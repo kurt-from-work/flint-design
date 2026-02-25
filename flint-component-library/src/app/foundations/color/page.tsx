@@ -7,42 +7,42 @@ import { Braces } from "lucide-react";
 /* ── Data ── */
 
 const brandColors = [
-  { name: "Brand Orange", var: "brand-orange", hex: "#F05023" },
-  { name: "Brand Cream", var: "brand-cream", hex: "#FAF0E1" },
+  { name: "Brand Orange", var: "brand-orange", hex: "#E84530" },
+  { name: "Brand Cream", var: "brand-cream", hex: "#FFF8F0" },
   { name: "Brand White", var: "brand-white", hex: "#FFFFFF" },
   { name: "Brand Dark", var: "brand-dark", hex: "#160D0E" },
 ];
 
 const uiOrange = [
-  { name: "Orange 100", var: "ui-orange-100", hex: "#FED7AA" },
-  { name: "Orange Hover", var: "ui-orange-hover", hex: "#F05023" },
-  { name: "Orange 500", var: "ui-orange", hex: "#D8441A" },
+  { name: "Orange 100", var: "ui-orange-100", hex: "#FBDABB" },
+  { name: "Orange Hover", var: "ui-orange-hover", hex: "#E84530" },
+  { name: "Orange 500", var: "ui-orange", hex: "#D4431A" },
   { name: "Orange 900", var: "ui-orange-900", hex: "#7C2D12" },
 ];
 
 const uiCream = [
-  { name: "Pale Cream", var: "brand-pale-cream", hex: "#FFF8EC" },
-  { name: "Cream", var: "brand-cream", hex: "#FAF0E1" },
-  { name: "Warm Cream", var: "warm-cream", hex: "#F2E5D3" },
-  { name: "Dark Cream", var: "dark-cream", hex: "#EADECD" },
+  { name: "Pale Cream", var: "brand-pale-cream", hex: "#FFFAF5" },
+  { name: "Cream", var: "brand-cream", hex: "#FFF8F0" },
+  { name: "Warm Cream", var: "warm-cream", hex: "#FFF0E0" },
+  { name: "Dark Cream", var: "dark-cream", hex: "#F5D5B8" },
 ];
 
 const uiBrown = [
-  { name: "Brown", var: "brand-brown", hex: "#5C3330" },
+  { name: "Muted Gray", var: "brand-brown", hex: "#6B6580" },
   { name: "Dark Hover", var: "brand-dark-hover", hex: "#370D0E" },
   { name: "Deep Brown", var: "brand-deep-brown", hex: "#24100F" },
   { name: "Dark Accent", var: "dark-accent", hex: "#1E0A0A" },
 ];
 
 const uiGray = [
-  { name: "Gray 50", var: "ui-gray-50", hex: "#F5F3EE" },
-  { name: "Gray 100", var: "ui-gray-100", hex: "#E8E4DC" },
-  { name: "Gray 200", var: "ui-gray-200", hex: "#D5D0C5" },
-  { name: "Gray 300", var: "ui-gray-300", hex: "#B9B3A6" },
-  { name: "Gray 400", var: "ui-gray-400", hex: "#908A7D" },
-  { name: "Gray 500", var: "ui-gray-500", hex: "#6B665C" },
-  { name: "Gray 600", var: "ui-gray-600", hex: "#49453E" },
-  { name: "Gray 700", var: "ui-gray-700", hex: "#2A2722" },
+  { name: "Gray 50", var: "ui-gray-50", hex: "#FAF7F4" },
+  { name: "Gray 100", var: "ui-gray-100", hex: "#F0EBE5" },
+  { name: "Gray 200", var: "ui-gray-200", hex: "#DDD6CE" },
+  { name: "Gray 300", var: "ui-gray-300", hex: "#B8B0C0" },
+  { name: "Gray 400", var: "ui-gray-400", hex: "#9490A8" },
+  { name: "Gray 500", var: "ui-gray-500", hex: "#706B88" },
+  { name: "Gray 600", var: "ui-gray-600", hex: "#4A4568" },
+  { name: "Gray 700", var: "ui-gray-700", hex: "#2D2850" },
 ];
 
 const uiRed = [
@@ -53,10 +53,10 @@ const uiRed = [
 ];
 
 const uiBlue = [
-  { name: "Blue 100", var: "ui-blue-100", hex: "#BAE6FD" },
-  { name: "Blue Hover", var: "ui-blue-hover", hex: "#0EA5E9" },
-  { name: "Blue 500", var: "ui-blue", hex: "#0369A1" },
-  { name: "Blue 900", var: "ui-blue-900", hex: "#0C4A6E" },
+  { name: "Indigo 100", var: "ui-blue-100", hex: "#E8EEFF" },
+  { name: "Indigo Hover", var: "ui-blue-hover", hex: "#818CF8" },
+  { name: "Indigo 500", var: "ui-blue", hex: "#6366F1" },
+  { name: "Indigo 900", var: "ui-blue-900", hex: "#3730A3" },
 ];
 
 const uiGreen = [
@@ -66,13 +66,27 @@ const uiGreen = [
   { name: "Green 900", var: "ui-green-900", hex: "#064E3B" },
 ];
 
+const uiMagenta = [
+  { name: "Magenta 100", var: "ui-magenta-100", hex: "#F5E6F4" },
+  { name: "Magenta Hover", var: "ui-magenta-hover", hex: "#7A1D74" },
+  { name: "Magenta 500", var: "ui-magenta", hex: "#551451" },
+  { name: "Magenta 900", var: "ui-magenta-900", hex: "#2E0A2C" },
+];
+
+const uiGold = [
+  { name: "Gold 100", var: "ui-gold-100", hex: "#FFF8E1" },
+  { name: "Gold Hover", var: "ui-gold-hover", hex: "#FFC933" },
+  { name: "Gold 500", var: "ui-gold", hex: "#FDB500" },
+  { name: "Gold 900", var: "ui-gold-900", hex: "#8D6400" },
+];
+
 const learningPastels = [
-  { name: "Peach", var: "learning-peach", hex: "#F5CBA7", usage: "Warm highlight for creative and arts-related content" },
-  { name: "Blue", var: "learning-blue", hex: "#DAE6F2", usage: "STEM and science subject indicators" },
-  { name: "Green", var: "learning-green", hex: "#C5E0B4", usage: "Nature, environment, and health topics" },
-  { name: "Mauve", var: "learning-mauve", hex: "#D4A5B9", usage: "Humanities, social studies, and literature" },
-  { name: "Lavender", var: "learning-lavender", hex: "#C9C0E8", usage: "Language arts, writing, and communication" },
-  { name: "Buttercup", var: "learning-buttercup", hex: "#F2DE8C", usage: "Mathematics, logic, and problem-solving" },
+  { name: "Pink", var: "learning-peach", hex: "#F9D5E5", usage: "Warm highlight for creative and arts-related content" },
+  { name: "Mint", var: "learning-blue", hex: "#E0F7F7", usage: "STEM and science subject indicators" },
+  { name: "Sage", var: "learning-green", hex: "#DCEDC8", usage: "Nature, environment, and health topics" },
+  { name: "Rose", var: "learning-mauve", hex: "#F2B8D6", usage: "Humanities, social studies, and literature" },
+  { name: "Lavender", var: "learning-lavender", hex: "#E8EEFF", usage: "Language arts, writing, and communication" },
+  { name: "Teal Tint", var: "learning-buttercup", hex: "#D4F5F5", usage: "Mathematics, logic, and problem-solving" },
 ];
 
 const semanticTokens = [
@@ -92,14 +106,104 @@ const sidebarColors = [
   { name: "Sidebar Accent", var: "sidebar-accent", fg: "sidebar-accent-foreground" },
 ];
 
+const themePairings = [
+  {
+    token: "background",
+    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
+    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+  },
+  {
+    token: "foreground",
+    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+  },
+  {
+    token: "card",
+    light: { label: "White", hex: "#FFFFFF", var: "brand-white" },
+    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+  },
+  {
+    token: "card-foreground",
+    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+  },
+  {
+    token: "popover",
+    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
+    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+  },
+  {
+    token: "popover-foreground",
+    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+  },
+  {
+    token: "primary",
+    light: { label: "Orange 500", hex: "#D4431A", var: "ui-orange" },
+    dark: { label: "Orange 500", hex: "#D4431A", var: "ui-orange" },
+  },
+  {
+    token: "primary-foreground",
+    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
+    dark: { label: "Warm White", hex: "#FFFCF9", var: "" },
+  },
+  {
+    token: "secondary",
+    light: { label: "Warm Cream", hex: "#FFF0E0", var: "warm-cream" },
+    dark: { label: "Brown", hex: "#3D2420", var: "" },
+  },
+  {
+    token: "secondary-foreground",
+    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+  },
+  {
+    token: "muted",
+    light: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    dark: { label: "Brown", hex: "#331C18", var: "" },
+  },
+  {
+    token: "muted-foreground",
+    light: { label: "Muted Gray", hex: "#6B6580", var: "brand-brown" },
+    dark: { label: "Warm Gray", hex: "#C8B8A9", var: "" },
+  },
+  {
+    token: "accent",
+    light: { label: "Indigo 500", hex: "#6366F1", var: "ui-blue" },
+    dark: { label: "Indigo 500", hex: "#6366F1", var: "ui-blue" },
+  },
+  {
+    token: "destructive",
+    light: { label: "Red 500", hex: "#BE123C", var: "ui-red" },
+    dark: { label: "Red 500", hex: "#BE123C", var: "ui-red" },
+  },
+  {
+    token: "border",
+    light: { label: "Indigo 8%", hex: "rgba(45,40,80,0.08)", var: "" },
+    dark: { label: "White 10%", hex: "rgba(255,255,255,0.1)", var: "" },
+  },
+  {
+    token: "sidebar",
+    light: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+  },
+  {
+    token: "sidebar-accent",
+    light: { label: "Dark Cream", hex: "#F5D5B8", var: "dark-cream" },
+    dark: { label: "Deep Brown", hex: "#24100F", var: "brand-deep-brown" },
+  },
+];
+
 const colorRoles = [
   { scale: "Orange", role: "Primary", usage: "Primary actions, buttons, links, and interactive elements. The main call-to-action color across the interface." },
   { scale: "Cream", role: "Light Tones", usage: "Light backgrounds, card surfaces, input fields, and content areas in light mode." },
   { scale: "Brown", role: "Dark Tones", usage: "Dark surfaces, card backgrounds in dark mode, borders, and secondary text on light backgrounds." },
   { scale: "Gray", role: "Text", usage: "Body text, icons, dividers, placeholder text, and muted secondary content." },
   { scale: "Red", role: "Destructive", usage: "Error states, destructive actions, validation messages, and danger alerts." },
-  { scale: "Blue", role: "Support", usage: "Informational elements, accent highlights, focus rings, and secondary actions." },
+  { scale: "Indigo", role: "Support", usage: "Informational elements, accent highlights, focus rings, and secondary actions." },
   { scale: "Green", role: "Success", usage: "Success states, positive feedback, completion indicators, and progress markers." },
+  { scale: "Magenta", role: "Accent", usage: "Marketing identity, premium features, and brand-forward moments. Drawn from the marketing homepage's deep purple." },
+  { scale: "Gold", role: "Accent", usage: "Celebratory and achievement moments, badges, premium indicators. Drawn from the marketing site's gold accent." },
 ];
 
 const tokenNaming = [
@@ -110,6 +214,8 @@ const tokenNaming = [
   { prefix: "--background", layer: "Semantic", example: "--card", purpose: "Theme-aware surface tokens. Swap automatically between light and dark." },
   { prefix: "--primary", layer: "Semantic", example: "--primary-foreground", purpose: "Theme-aware interactive tokens for buttons, links, and actions." },
   { prefix: "--sidebar-*", layer: "Semantic", example: "--sidebar-accent", purpose: "Dedicated sidebar navigation tokens with their own visual identity." },
+  { prefix: "--ui-magenta-*", layer: "Global", example: "--ui-magenta", purpose: "Deep magenta-purple accent from marketing identity. Use for brand moments." },
+  { prefix: "--ui-gold-*", layer: "Global", example: "--ui-gold", purpose: "Gold accent for achievements, premium indicators, and celebratory UI." },
 ];
 
 /* ── Helper Components ── */
@@ -124,6 +230,7 @@ function ColorSwatch({ name, cssVar, hex }: { name: string; cssVar: string; hex:
       <div>
         <p className="text-sm font-medium">{name}</p>
         <p className="text-xs text-muted-foreground font-mono">{hex}</p>
+        <p className="text-[10px] text-muted-foreground/70 font-mono">--{cssVar}</p>
       </div>
     </div>
   );
@@ -141,6 +248,7 @@ function ColorScaleRow({ colors: scaleColors, label }: { colors: typeof uiOrange
               style={{ backgroundColor: `var(--${c.var})` }}
             />
             <p className="text-[10px] text-muted-foreground font-mono mt-1 text-center">{c.hex}</p>
+            <p className="text-[9px] text-muted-foreground/70 font-mono text-center">--{c.var}</p>
           </div>
         ))}
       </div>
@@ -214,6 +322,8 @@ export default function ColorPage() {
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-red)" }} />
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-blue)" }} />
               <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-green)" }} />
+              <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-magenta)" }} />
+              <div className="h-3 w-3 rounded-full" style={{ backgroundColor: "var(--ui-gold)" }} />
             </div>
             <h3 className="text-sm font-semibold mb-1">UI Scales</h3>
             <p className="text-xs text-muted-foreground">
@@ -226,9 +336,9 @@ export default function ColorPage() {
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mb-3" aria-hidden="true">
               <defs>
                 <linearGradient id="brand-gradient-icon" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stopColor="#F05023" />
-                  <stop offset="70%" stopColor="#E11D48" />
-                  <stop offset="100%" stopColor="#9828D9" />
+                  <stop offset="0%" stopColor="#E84530" />
+                  <stop offset="50%" stopColor="#E11D48" />
+                  <stop offset="100%" stopColor="#6366F1" />
                 </linearGradient>
               </defs>
               <path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1" stroke="url(#brand-gradient-icon)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
@@ -257,22 +367,22 @@ export default function ColorPage() {
         <div className="space-y-3">
           <p className="text-sm font-medium">Brand Gradient</p>
           <p className="text-xs text-muted-foreground mb-2">
-            The signature 3-stage gradient flows from orange through red to purple.
+            The signature 3-stage gradient flows from orange through red to indigo.
             Use it for hero banners, featured content, and brand moments.
           </p>
           <div
             className="h-16 w-full rounded-lg"
-            style={{ background: "linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%)" }}
+            style={{ background: "linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%)" }}
           />
           <p className="text-[10px] text-muted-foreground font-mono">
-            Default: 135deg · #F05023 (0%) &rarr; #E11D48 (70%) &rarr; #9828D9 (100%)
+            Default: 135deg · #E84530 (0%) &rarr; #E11D48 (50%) &rarr; #6366F1 (100%)
           </p>
           <div
             className="h-16 w-full rounded-lg"
-            style={{ background: "linear-gradient(135deg, #F97316 0%, #F43F5E 70%, #A855F7 100%)" }}
+            style={{ background: "linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%)" }}
           />
           <p className="text-[10px] text-muted-foreground font-mono">
-            Hover: 135deg · #F97316 (0%) &rarr; #F43F5E (70%) &rarr; #A855F7 (100%)
+            Hover: 135deg · #F97316 (0%) &rarr; #F43F5E (50%) &rarr; #818CF8 (100%)
           </p>
         </div>
       </ShowcaseSection>
@@ -320,8 +430,10 @@ export default function ColorPage() {
           <ColorScaleRow colors={uiBrown} label="Brown (Dark Tones)" />
           <ColorScaleRow colors={uiGray} label="Gray (Text)" />
           <ColorScaleRow colors={uiRed} label="Red (Destructive)" />
-          <ColorScaleRow colors={uiBlue} label="Blue (Support)" />
+          <ColorScaleRow colors={uiBlue} label="Indigo (Support)" />
           <ColorScaleRow colors={uiGreen} label="Green (Success)" />
+          <ColorScaleRow colors={uiMagenta} label="Magenta (Accent)" />
+          <ColorScaleRow colors={uiGold} label="Gold (Accent)" />
         </div>
       </ShowcaseSection>
 
@@ -340,6 +452,7 @@ export default function ColorPage() {
               <div>
                 <p className="text-sm font-medium">{c.name}</p>
                 <p className="text-xs text-muted-foreground font-mono">{c.hex}</p>
+                <p className="text-[10px] text-muted-foreground/70 font-mono">--{c.var}</p>
                 <p className="text-xs text-muted-foreground mt-1">{c.usage}</p>
               </div>
             </div>
@@ -373,6 +486,71 @@ export default function ColorPage() {
           {sidebarColors.map((c) => (
             <PairedSwatch key={c.var} name={c.name} bg={c.var} fg={c.fg} />
           ))}
+        </div>
+      </ShowcaseSection>
+
+      {/* Light ↔ Dark Mode Pairings */}
+      <ShowcaseSection
+        title="Light ↔ Dark Mode Pairings"
+        description="A visual mapping of how each semantic token translates between light and dark themes. Tokens marked as unchanged use the same color in both modes. Use this reference when building theme-aware components."
+      >
+        <div className="space-y-1">
+          {/* Header */}
+          <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 pb-2 border-b border-border mb-2">
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Light Mode</div>
+            <div className="w-8" />
+            <div className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Dark Mode</div>
+          </div>
+
+          {themePairings.map((pair) => {
+            const isSame = pair.light.hex === pair.dark.hex;
+            return (
+              <div key={pair.token} className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 py-2 border-b border-border/50">
+                {/* Light */}
+                <div className="flex items-center gap-3">
+                  <div
+                    className="h-8 w-8 rounded-md border border-border shrink-0"
+                    style={{ backgroundColor: pair.light.hex.startsWith("rgba") ? pair.light.hex : pair.light.hex }}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium truncate">{pair.light.label}</p>
+                    <p className="text-[10px] text-muted-foreground font-mono truncate">{pair.light.hex}</p>
+                  </div>
+                </div>
+
+                {/* Arrow + Token Name */}
+                <div className="flex flex-col items-center gap-0.5 w-24">
+                  <span className="text-[10px] font-mono text-muted-foreground leading-tight text-center">--{pair.token}</span>
+                  <span className={`text-xs ${isSame ? "text-muted-foreground/50" : "text-primary"}`}>
+                    {isSame ? "=" : "→"}
+                  </span>
+                </div>
+
+                {/* Dark */}
+                <div className="flex items-center gap-3">
+                  <div
+                    className="h-8 w-8 rounded-md border border-border shrink-0"
+                    style={{ backgroundColor: pair.dark.hex.startsWith("rgba") ? pair.dark.hex : pair.dark.hex }}
+                  />
+                  <div className="min-w-0">
+                    <p className="text-xs font-medium truncate">{pair.dark.label}</p>
+                    <p className="text-[10px] text-muted-foreground font-mono truncate">{pair.dark.hex}</p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        <div className="mt-6 flex items-center gap-4 text-xs text-muted-foreground">
+          <div className="flex items-center gap-1.5">
+            <span className="text-primary font-medium">→</span>
+            <span>Value changes between themes</span>
+          </div>
+          <div className="flex items-center gap-1.5">
+            <span className="text-muted-foreground/50 font-medium">=</span>
+            <span>Same value in both themes</span>
+          </div>
         </div>
       </ShowcaseSection>
 

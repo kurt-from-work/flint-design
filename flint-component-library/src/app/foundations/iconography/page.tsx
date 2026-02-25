@@ -358,7 +358,7 @@ export default function IconographyPage() {
           Iconography
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl">
-          Flint uses <strong>Lucide React</strong> for interface icons and{" "}
+          Flint uses <strong>Tabler Icons</strong> for interface icons and{" "}
           <strong>native emoji</strong> for content identifiers. Together they
           provide a consistent, lightweight visual language across the
           application — icons for UI actions, emoji for educational content.
@@ -370,7 +370,7 @@ export default function IconographyPage() {
         <h2 className="text-lg font-semibold mb-3">Two icon systems, one purpose</h2>
         <p className="text-sm text-muted-foreground mb-4 max-w-2xl">
           Flint intentionally separates structural icons from content icons.
-          Lucide handles the chrome — navigation, actions, controls, and status.
+          Tabler handles the chrome — navigation, actions, controls, and status.
           Emoji handle the content — subjects, activity types, and chat prompts.
           This lets the UI feel clean and systematic while the content layer
           stays colorful and expressive.
@@ -379,21 +379,23 @@ export default function IconographyPage() {
           <div className="rounded-lg border border-border bg-card p-5">
             <div className="flex items-center gap-2 mb-3">
               <Sparkles size={18} className="text-primary" />
-              <h3 className="text-sm font-semibold">Lucide React</h3>
+              <h3 className="text-sm font-semibold">Tabler Icons</h3>
             </div>
             <p className="text-xs text-muted-foreground mb-2">
-              Open-source icon library with 1,400+ icons. Stroke-based, 24×24 default
-              viewbox, consistent 2px stroke width. Tree-shakeable — only imported icons
+              Open-source icon library with 5,700+ icons. Stroke-based, 24×24 default
+              viewbox. Default stroke width is 2px but Flint uses{" "}
+              <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">stroke={"{1.75}"}</code>{" "}
+              for a slightly lighter feel. Tree-shakeable — only imported icons
               are bundled.
             </p>
             <p className="text-xs">
               <span className="font-medium">Install: </span>
-              <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">npm i lucide-react</code>
+              <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">npm i @tabler/icons-react</code>
             </p>
             <p className="text-xs mt-1">
               <span className="font-medium">Browse: </span>
-              <a href="https://lucide.dev/icons" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-mono text-[11px]">
-                lucide.dev/icons
+              <a href="https://tabler.io/icons" target="_blank" rel="noopener noreferrer" className="text-primary hover:underline font-mono text-[11px]">
+                tabler.io/icons
               </a>
             </p>
           </div>
@@ -423,7 +425,7 @@ export default function IconographyPage() {
       {/* Icon Sizing & Style */}
       <ShowcaseSection
         title="Icon Sizing & Style"
-        description="Lucide icons follow a consistent sizing convention across the interface. All icons use the same stroke-based style with rounded caps."
+        description="Tabler icons follow a consistent sizing convention across the interface. All icons use the same stroke-based style with rounded joins. Flint's standard stroke weight is 1.75."
       >
         <div className="space-y-4">
           <div className="overflow-x-auto">
@@ -468,7 +470,7 @@ export default function IconographyPage() {
         </div>
       </ShowcaseSection>
 
-      {/* Lucide Icon Inventory */}
+      {/* Tabler Icon Inventory */}
       {iconCategories.map((category) => (
         <ShowcaseSection
           key={category.title}
@@ -539,25 +541,29 @@ export default function IconographyPage() {
       {/* Usage in Code */}
       <ShowcaseSection
         title="Using Icons in Code"
-        description="How to import and use Lucide icons and emoji in Flint components."
+        description="How to import and use Tabler icons and emoji in Flint components."
       >
         <div className="space-y-6">
           <div>
-            <h3 className="text-sm font-semibold mb-1">Lucide React import</h3>
+            <h3 className="text-sm font-semibold mb-1">Tabler Icons import</h3>
             <p className="text-xs text-muted-foreground mb-3">
-              Import individual icons by name. Only imported icons are included in the bundle (tree-shaking).
+              Import individual icons by name — all Tabler icons use the{" "}
+              <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">Icon</code> prefix.
+              Only imported icons are included in the bundle (tree-shaking).
             </p>
             <div className="bg-muted/50 rounded-md p-3 font-mono text-xs text-muted-foreground space-y-1 overflow-x-auto">
-              <p>{"import { Sparkles, Plus, Search } from \"lucide-react\";"}</p>
+              <p>{"import { IconSparkles, IconPlus, IconSearch } from \"@tabler/icons-react\";"}</p>
               <p></p>
-              <p><span className="text-foreground/50">{"// Default size (24px)"}</span></p>
-              <p>{"<Sparkles />"}</p>
+              <p><span className="text-foreground/50">{"// Flint standard — size + stroke weight"}</span></p>
+              <p>{"<IconSparkles className=\"size-4\" stroke={1.75} />"}</p>
               <p></p>
-              <p><span className="text-foreground/50">{"// Custom size + color"}</span></p>
-              <p>{"<Sparkles size={16} className=\"text-primary\" />"}</p>
+              <p><span className="text-foreground/50">{"// With color"}</span></p>
+              <p>{"<IconSparkles className=\"size-4 text-primary\" stroke={1.75} />"}</p>
               <p></p>
-              <p><span className="text-foreground/50">{"// Stroke width (default: 2)"}</span></p>
-              <p>{"<Sparkles size={16} strokeWidth={1.5} />"}</p>
+              <p><span className="text-foreground/50">{"// Stroke weight convention:"}</span></p>
+              <p><span className="text-foreground/50">{"//   1.75 → standard UI (Flint default)"}</span></p>
+              <p><span className="text-foreground/50">{"//   2    → emphasis / selection indicators"}</span></p>
+              <p><span className="text-foreground/50">{"//   1.5  → dense / small contexts (12–14px)"}</span></p>
             </div>
           </div>
 
@@ -587,9 +593,9 @@ export default function IconographyPage() {
       >
         <div className="space-y-4 text-sm">
           <div>
-            <h3 className="font-semibold mb-1">Lucide for UI, emoji for content</h3>
+            <h3 className="font-semibold mb-1">Tabler for UI, emoji for content</h3>
             <p className="text-muted-foreground">
-              Use Lucide icons for navigation, actions, controls, and status indicators.
+              Use Tabler icons for navigation, actions, controls, and status indicators.
               Use emoji for subject identifiers, activity types, and category labels.
               Never mix the two in the same role.
             </p>
@@ -613,8 +619,12 @@ export default function IconographyPage() {
           <div>
             <h3 className="font-semibold mb-1">Match stroke to context</h3>
             <p className="text-muted-foreground">
-              Use the default 2px stroke width for standard UI. Drop to 1.5px only
-              for dense, small contexts (12–14px icons). Never mix stroke widths
+              Flint uses <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">stroke={"{1.75}"}</code>{" "}
+              as the standard weight — slightly lighter than Tabler&apos;s default of 2.
+              Use <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">stroke={"{2}"}</code>{" "}
+              for emphasis (e.g. selection checkmarks). Drop to{" "}
+              <code className="font-mono text-[11px] bg-muted px-1 py-0.5 rounded">stroke={"{1.5}"}</code>{" "}
+              only for dense, small contexts (12–14px icons). Never mix stroke widths
               within the same component or toolbar.
             </p>
           </div>

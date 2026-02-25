@@ -25,7 +25,7 @@ const foundationPages: {
   { name: "Typography", description: "Fonts, type scale, and weights", href: "/foundations/typography", icon: Type, color: "text-[#5C3330] dark:text-[#D4A5B9]" },
   { name: "Spacing", description: "4px grid, scale, and layout patterns", href: "/foundations/spacing", icon: Ruler, color: "text-[#0369A1] dark:text-[#38BDF8]" },
   { name: "Border & Radius", description: "Corner rounding and border tokens", href: "/foundations/radius", icon: RectangleHorizontal, color: "text-[#6B665C] dark:text-[#B9B3A6]" },
-  { name: "Iconography", description: "Lucide icons and emoji system", href: "/foundations/iconography", icon: Shapes, color: "text-[#9828D9] dark:text-[#C084FC]" },
+  { name: "Iconography", description: "Tabler icons and emoji system", href: "/foundations/iconography", icon: Shapes, color: "text-[#9828D9] dark:text-[#C084FC]" },
   { name: "Accessibility", description: "Building for inclusive design", href: "/foundations/accessibility", icon: Accessibility, color: "text-[#047857] dark:text-[#34D399]" },
   { name: "Tokens", description: "Token architecture and naming", href: "/foundations/tokens", icon: Braces, color: "text-[#BE123C] dark:text-[#FB7185]" },
 ];
@@ -130,7 +130,7 @@ export default function Home() {
               <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Tailwind CSS v4</Badge>
               <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">shadcn/ui</Badge>
               <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Radix Primitives</Badge>
-              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Lucide Icons</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Tabler Icons</Badge>
             </div>
           </div>
         </div>

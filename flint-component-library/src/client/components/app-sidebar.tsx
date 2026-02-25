@@ -27,6 +27,8 @@ import {
   Activity,
   Terminal,
   Pencil,
+  ArrowRightLeft,
+  Component,
 } from "lucide-react";
 import { Switch } from "@/components/ui/switch";
 import { Label } from "@/components/ui/label";
@@ -42,6 +44,7 @@ type NavItem = {
   href: string;
   icon: LucideIcon;
   wip?: boolean;
+  exact?: boolean;
 };
 
 type NavSection = {
@@ -81,6 +84,17 @@ const navSections: NavSection[] = [
       { label: "Status & Loading", href: "/status", icon: Activity },
       { label: "Data Display", href: "/data-display", icon: Table2 },
       { label: "Text & Code", href: "/text-code", icon: Terminal },
+    ],
+  },
+  {
+    title: "V1: Updating Styles",
+    items: [
+      { label: "Overview", href: "/v1-updating-styles", icon: ArrowRightLeft, exact: true },
+      { label: "Color Remapping", href: "/v1-updating-styles/color-remapping", icon: Palette },
+      { label: "Component Remapping", href: "/v1-updating-styles/component-remapping", icon: Component, exact: true },
+      { label: "Primitives", href: "/v1-updating-styles/component-remapping/primitives", icon: Shapes },
+      { label: "Components", href: "/v1-updating-styles/component-remapping/components", icon: MousePointerClick },
+      { label: "Patterns", href: "/v1-updating-styles/component-remapping/patterns", icon: Layers },
     ],
   },
 ];
@@ -123,7 +137,9 @@ function SidebarContent({
             {section.items.map((item) => {
               const active = item.href === "/"
                 ? pathname === "/"
-                : pathname.startsWith(item.href);
+                : item.exact
+                  ? pathname === item.href
+                  : pathname.startsWith(item.href);
               const Icon = item.icon;
 
               if (item.wip) {

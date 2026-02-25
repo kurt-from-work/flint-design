@@ -1,10 +1,11 @@
-name: Deploy Component Library to GitHub Pages
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: ["main"]
     paths:
       - "flint-component-library/**"
+      - "flint-brand-update/**"
   workflow_dispatch:
 
 permissions:
@@ -19,9 +20,6 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: flint-component-library
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -33,18 +31,41 @@ jobs:
           cache: "npm"
           cache-dependency-path: flint-component-library/package-lock.json
 
-      - name: Install dependencies
+      # ── Build Component Library ──
+      - name: Install CL dependencies
+        working-directory: flint-component-library
         run: npm ci
 
-      - name: Build
+      - name: Build Component Library
+        working-directory: flint-component-library
         run: npm run build
         env:
           NEXT_PUBLIC_BASE_PATH: /flint-design
 
+      # ── Build Brand Update ──
+      - name: Install Brand Update dependencies
+        working-directory: flint-brand-update
+        run: npm ci
+
+      - name: Build Brand Update
+        working-directory: flint-brand-update
+        run: npx next build --webpack
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_BASE_PATH: /flint-design/brand-update
+
+      # ── Merge outputs ──
+      - name: Merge static outputs
+        run: |
+          mkdir -p combined-out
+          cp -r flint-component-library/out/* combined-out/
+          mkdir -p combined-out/brand-update
+          cp -r flint-brand-update/out/* combined-out/brand-update/
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./flint-component-library/out
+          path: ./combined-out
 
   deploy:
     environment:

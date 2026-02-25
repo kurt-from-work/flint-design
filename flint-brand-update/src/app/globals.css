@@ -1,0 +1,493 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ─── GT Super Display Font ─── */
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Regular-Italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GT Super Display';
+  src: url('/fonts/GT Super/GT-Super-Display-Bold-Italic.woff2') format('woff2');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* ─── Flint Design System (synced with component library) ─── */
+
+:root {
+  --font-size: 16px;
+
+  /* ── Font families ── */
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
+
+  /* ── Brand Core (immutable brand marks) ── */
+  --brand-orange: #E84530;
+  --brand-cream: #FFF8F0;
+  --brand-dark: #160D0E;
+  --brand-dark-hover: #370D0E;
+  --dark-accent: #1E0A0A;
+  --dark-cream: #F5D5B8;
+
+  /* ── UI Primary — Orange ── */
+  --ui-orange-100: #FBDABB;
+  --ui-orange: #D4431A;
+  --ui-orange-hover: #E84530;
+  --ui-orange-900: #7C2D12;
+
+  /* ── UI Secondary — Red ── */
+  --ui-red-100: #FECDD3;
+  --ui-red: #BE123C;
+  --ui-red-hover: #E11D48;
+  --ui-red-900: #881337;
+
+  /* ── UI Secondary — Blue (4-step scale, #008CFF = step 3) ── */
+  --ui-blue-100: #DDEFFD;
+  --ui-blue: #008CFF;
+  --ui-blue-hover: #7BBEF4;
+  --ui-blue-900: #0D61A5;
+
+  /* ── UI Secondary — Green ── */
+  --ui-green-100: #D1FAE5;
+  --ui-green: #047857;
+  --ui-green-hover: #10B981;
+  --ui-green-900: #016450;
+
+  /* ── Neutrals ── */
+  --brand-white: #FFFFFF;
+  --brand-pale-cream: #FFFAF5;
+  --warm-cream: #FFF0E0;
+  --brand-brown: #544D6B;
+  --brand-deep-brown: #24100F;
+
+  /* ── UI Gray (warm→cool bridge) ── */
+  --ui-gray-50:  #FAF7F4;
+  --ui-gray-100: #F0EBE5;
+  --ui-gray-200: #DDD6CE;
+  --ui-gray-300: #B8B0C0;
+  --ui-gray-400: #9490A8;
+  --ui-gray-500: #706B88;
+  --ui-gray-600: #4A4568;
+  --ui-gray-700: #2D2850;
+
+  /* ── Learning Pastels ── */
+  --learning-peach: #F9D5E5;
+  --learning-blue: #E0F7F7;
+  --learning-green: #DCEDC8;
+  --learning-mauve: #F2B8D6;
+  --learning-lavender: #E8EEFF;
+  --learning-buttercup: #D4F5F5;
+
+  /* ── Sparky AI Identity (used) ── */
+  --sparky: #F2C94C;
+  --sparky-100: rgba(242, 201, 76, 0.15);
+
+  /* ── UI Violet (used) ── */
+  --ui-violet: #6366F1;
+
+  /* ── UI Magenta (used) ── */
+  --ui-magenta: #551451;
+
+  /* ── UI Gold (used) ── */
+  --ui-gold: #FDB500;
+  --ui-gold-900: #8D6400;
+
+  /* ── Brand Gradient (orange → red → indigo) ── */
+  --brand-gradient: linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%);
+
+  /* ── Semantic Tokens ── */
+  --background: #FFFCF9;
+  --foreground: var(--brand-dark);
+  --card: #FFFFFF;
+  --card-foreground: var(--brand-dark);
+  --popover: #FFFCF9;
+  --popover-foreground: var(--brand-dark);
+  --primary: var(--brand-dark);
+  --primary-foreground: #FFFCF9;
+  --secondary: #FFF0E0;
+  --secondary-hover: #FFF5EA;
+  --secondary-foreground: var(--brand-dark);
+  --muted: #FFF8F0;
+  --muted-foreground: var(--brand-brown);
+  --accent: var(--ui-blue);
+  --accent-foreground: #FFFCF9;
+  --destructive: var(--ui-red);
+  --destructive-foreground: #FFFCF9;
+  --border: rgba(45, 40, 80, 0.08);
+  --input: transparent;
+  --input-border: var(--dark-cream);
+  --input-background: var(--brand-white);
+  --chatbox-background: var(--brand-white);
+  --input-focus: var(--ui-blue);
+  --switch-background: var(--ui-gray-100);
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--ui-blue);
+  --chart-1: var(--ui-blue);
+  --chart-2: var(--ui-green);
+  --chart-3: var(--ui-red);
+  --chart-4: var(--brand-brown);
+  --chart-5: var(--ui-blue-hover);
+  --radius: 0.5rem;
+  --sidebar: var(--brand-cream);
+  --sidebar-foreground: var(--brand-dark);
+  --sidebar-primary: var(--brand-dark);
+  --sidebar-primary-foreground: #FFFCF9;
+  --sidebar-accent: var(--dark-cream);
+  --sidebar-accent-foreground: var(--brand-dark);
+  --sidebar-border: var(--dark-cream);
+  --sidebar-ring: var(--ui-blue);
+}
+
+.dark {
+  /* ── Semantic Surfaces ── */
+  --background: var(--brand-dark);
+  --foreground: var(--brand-cream);
+  --card: #2E1614;
+  --card-foreground: var(--brand-cream);
+  --popover: #2E1614;
+  --popover-foreground: var(--brand-cream);
+  --primary: var(--brand-cream);
+  --primary-foreground: var(--brand-dark);
+  --secondary: #3D2420;
+  --secondary-hover: #4A2E28;
+  --secondary-foreground: var(--brand-cream);
+  --muted: #331C18;
+  --muted-foreground: #C8B8A9;
+  --accent: var(--ui-blue);
+  --accent-foreground: #FFFEFB;
+  --destructive: var(--ui-red);
+  --destructive-foreground: #FFFEFB;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: transparent;
+  --input-border: rgba(255, 255, 255, 0.15);
+  --input-background: #331C18;
+  --chatbox-background: #150C0D;
+  --input-focus: var(--ui-blue);
+  --switch-background: #321314;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: var(--ui-blue);
+
+  /* ── UI Orange (dark mode) ── */
+  --ui-orange-100: #3D1A0A;
+  --ui-orange: #DD5A35;
+  --ui-orange-hover: #F97316;
+  --ui-orange-900: #FDBA74;
+
+  /* ── UI Red (dark mode) ── */
+  --ui-red-100: #3B0A1A;
+  --ui-red: #D35D7A;
+  --ui-red-hover: #FB7185;
+  --ui-red-900: #FDA4AF;
+
+  /* ── UI Blue (dark mode — sky blue, WCAG AA on dark bg) ── */
+  --ui-blue-100: #002B4D;
+  --ui-blue: #4DA6FF;
+  --ui-blue-hover: #80C2FF;
+  --ui-blue-900: #B3DBFF;
+
+  /* ── UI Green (dark mode) ── */
+  --ui-green-100: #052E16;
+  --ui-green: #359378;
+  --ui-green-hover: #34D399;
+  --ui-green-900: #6EE7B7;
+
+  /* ── UI Gray (dark mode) ── */
+  --ui-gray-50:  #1E1B18;
+  --ui-gray-100: #2A2722;
+  --ui-gray-200: #3D3830;
+  --ui-gray-300: #504A40;
+  --ui-gray-400: #908A7D;
+  --ui-gray-500: #B9B3A6;
+  --ui-gray-600: #D5D0C5;
+  --ui-gray-700: #E8E4DC;
+
+  /* ── Learning Pastels (dark mode) ── */
+  --learning-peach: #3D2A1A;
+  --learning-blue: #1A2A3D;
+  --learning-green: #1A2E1A;
+  --learning-mauve: #3D1A30;
+  --learning-lavender: #2A1E3D;
+  --learning-buttercup: #3D351A;
+
+  /* ── Sparky AI (dark mode, used) ── */
+  --sparky: #F2C94C;
+  --sparky-100: rgba(242, 201, 76, 0.10);
+
+  /* ── UI Violet (dark mode, used) ── */
+  --ui-violet: #a78bfa;
+
+  /* ── UI Magenta (dark mode, used) ── */
+  --ui-magenta: #C470B0;
+
+  /* ── UI Gold (dark mode, used) ── */
+  --ui-gold: #F7C948;
+  --ui-gold-900: #FFE082;
+
+  /* ── Charts ── */
+  --chart-1: var(--ui-blue-hover);
+  --chart-2: var(--ui-green-hover);
+  --chart-3: var(--ui-red-hover);
+  --chart-4: var(--brand-cream);
+  --chart-5: var(--ui-orange);
+
+  /* ── Sidebar ── */
+  --sidebar: var(--brand-dark);
+  --sidebar-foreground: var(--brand-cream);
+  --sidebar-primary: var(--brand-cream);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: #2E1614;
+  --sidebar-accent-foreground: var(--brand-cream);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: var(--ui-blue);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-hover: var(--secondary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-border: var(--input-border);
+  --color-input-background: var(--input-background);
+  --color-chatbox-background: var(--chatbox-background);
+  --color-input-focus: var(--input-focus);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Brand core */
+  --color-brand-orange: var(--brand-orange);
+  --color-brand-cream: var(--brand-cream);
+  --color-brand-dark: var(--brand-dark);
+  --color-brand-white: var(--brand-white);
+  --color-brand-dark-hover: var(--brand-dark-hover);
+  --color-dark-accent: var(--dark-accent);
+  --color-dark-cream: var(--dark-cream);
+  --color-brand-pale-cream: var(--brand-pale-cream);
+  --color-brand-brown: var(--brand-brown);
+  --color-brand-deep-brown: var(--brand-deep-brown);
+
+  /* UI color scales */
+  --color-ui-orange-100: var(--ui-orange-100);
+  --color-ui-orange: var(--ui-orange);
+  --color-ui-orange-hover: var(--ui-orange-hover);
+  --color-ui-orange-900: var(--ui-orange-900);
+
+  --color-ui-red-100: var(--ui-red-100);
+  --color-ui-red: var(--ui-red);
+  --color-ui-red-hover: var(--ui-red-hover);
+  --color-ui-red-900: var(--ui-red-900);
+
+  --color-ui-blue-100: var(--ui-blue-100);
+  --color-ui-blue: var(--ui-blue);
+  --color-ui-blue-hover: var(--ui-blue-hover);
+  --color-ui-blue-900: var(--ui-blue-900);
+
+  --color-ui-green-100: var(--ui-green-100);
+  --color-ui-green: var(--ui-green);
+  --color-ui-green-hover: var(--ui-green-hover);
+  --color-ui-green-900: var(--ui-green-900);
+
+  --color-ui-gray-50:  var(--ui-gray-50);
+  --color-ui-gray-100: var(--ui-gray-100);
+  --color-ui-gray-200: var(--ui-gray-200);
+  --color-ui-gray-300: var(--ui-gray-300);
+  --color-ui-gray-400: var(--ui-gray-400);
+  --color-ui-gray-500: var(--ui-gray-500);
+  --color-ui-gray-600: var(--ui-gray-600);
+  --color-ui-gray-700: var(--ui-gray-700);
+
+  /* Learning pastels */
+  --color-learning-peach: var(--learning-peach);
+  --color-learning-blue: var(--learning-blue);
+  --color-learning-green: var(--learning-green);
+  --color-learning-mauve: var(--learning-mauve);
+  --color-learning-lavender: var(--learning-lavender);
+  --color-learning-buttercup: var(--learning-buttercup);
+
+  /* Sparky AI (used) */
+  --color-sparky: var(--sparky);
+  --color-sparky-100: var(--sparky-100);
+
+  /* UI Violet (used) */
+  --color-ui-violet: var(--ui-violet);
+
+  /* UI Magenta (used) */
+  --color-ui-magenta: var(--ui-magenta);
+
+  /* UI Gold (used) */
+  --color-ui-gold: var(--ui-gold);
+  --color-ui-gold-900: var(--ui-gold-900);
+
+  /* Font family utilities */
+  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
+  --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
+  --font-serif: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-mono: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace;
+}
+
+/* ── Lighter Shadows (30% lighter than Tailwind defaults) ── */
+@theme inline {
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.035);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.055), 0 2px 4px -2px rgba(0, 0, 0, 0.035);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.055), 0 4px 6px -4px rgba(0, 0, 0, 0.035);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.055), 0 8px 10px -6px rgba(0, 0, 0, 0.028);
+  --shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.14);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  html {
+    font-size: var(--font-size);
+  }
+
+  h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.2;
+  }
+
+  h2 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.3;
+  }
+
+  h3 {
+    font-size: var(--text-lg);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.4;
+  }
+
+  h4 {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  label {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-medium);
+    line-height: 1.5;
+  }
+
+  button:hover:not(:disabled) {
+    @apply cursor-pointer;
+  }
+
+  input {
+    font-size: var(--text-base);
+    font-weight: var(--font-weight-normal);
+    line-height: 1.5;
+  }
+}
+
+/* ── Dropdown menu: icons + carets turn white on highlight ── */
+[data-slot="dropdown-menu-item"][data-highlighted] svg,
+[data-slot="dropdown-menu-sub-trigger"][data-highlighted] svg,
+[data-slot="dropdown-menu-sub-trigger"][data-state="open"] svg,
+[data-slot="dropdown-menu-item"]:focus svg,
+[data-slot="dropdown-menu-sub-trigger"]:focus svg {
+  color: var(--accent-foreground) !important;
+}
+
+/* ── Brand Gradient Utilities ── */
+.bg-brand-gradient {
+  background: var(--brand-gradient) !important;
+}
+
+.bg-brand-gradient-hover:hover {
+  background: var(--brand-gradient-hover) !important;
+}
+
+/* ── Hide scrollbar for carousels ── */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.text-brand-gradient {
+  background: var(--brand-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}

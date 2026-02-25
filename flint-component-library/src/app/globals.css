@@ -51,17 +51,17 @@
   --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
 
   /* ── Brand Core (immutable brand marks) ── */
-  --brand-orange: #F05023;
-  --brand-cream: #FAF0E1;
+  --brand-orange: #E84530;
+  --brand-cream: #FFF8F0;
   --brand-dark: #160D0E;
   --brand-dark-hover: #370D0E;
   --dark-accent: #1E0A0A;
-  --dark-cream: #EADECD;
+  --dark-cream: #F5D5B8;
 
   /* ── UI Primary — Orange (muted for daily UI use) ── */
-  --ui-orange-100: #FED7AA;
-  --ui-orange: #D8441A;
-  --ui-orange-hover: #F05023;
+  --ui-orange-100: #FBDABB;
+  --ui-orange: #D4431A;
+  --ui-orange-hover: #E84530;
   --ui-orange-900: #7C2D12;
 
   /* ── UI Secondary — Red ── */
@@ -70,130 +70,219 @@
   --ui-red-hover: #E11D48;
   --ui-red-900: #881337;
 
-  /* ── UI Secondary — Blue ── */
-  --ui-blue-100: #BAE6FD;
-  --ui-blue: #0369A1;
-  --ui-blue-hover: #0EA5E9;
-  --ui-blue-900: #0C4A6E;
+  /* ── UI Secondary — Blue (4-step scale, #008CFF = step 3) ── */
+  --ui-blue-100: #DDEFFD;
+  --ui-blue: #008CFF;
+  --ui-blue-hover: #7BBEF4;
+  --ui-blue-900: #0D61A5;
 
   /* ── UI Secondary — Green ── */
   --ui-green-100: #D1FAE5;
   --ui-green: #047857;
   --ui-green-hover: #10B981;
-  --ui-green-900: #064E3B;
+  --ui-green-900: #016450;
 
   /* ── Neutrals ── */
   --brand-white: #FFFFFF;
-  --brand-pale-cream: #FFF8EC;
-  --warm-cream: #F2E5D3;
-  --brand-brown: #5C3330;
+  --brand-pale-cream: #FFFAF5;
+  --warm-cream: #FFF0E0;
+  --brand-brown: #544D6B;
   --brand-deep-brown: #24100F;
 
-  /* ── UI Gray (Yellow-tinted) ── */
-  --ui-gray-50:  #F5F3EE;
-  --ui-gray-100: #E8E4DC;
-  --ui-gray-200: #D5D0C5;
-  --ui-gray-300: #B9B3A6;
-  --ui-gray-400: #908A7D;
-  --ui-gray-500: #6B665C;
-  --ui-gray-600: #49453E;
-  --ui-gray-700: #2A2722;
+  /* ── UI Gray (warm→cool bridge) ── */
+  --ui-gray-50:  #FAF7F4;
+  --ui-gray-100: #F0EBE5;
+  --ui-gray-200: #DDD6CE;
+  --ui-gray-300: #B8B0C0;
+  --ui-gray-400: #9490A8;
+  --ui-gray-500: #706B88;
+  --ui-gray-600: #4A4568;
+  --ui-gray-700: #2D2850;
 
   /* ── Learning Pastels ── */
-  --learning-peach: #F5CBA7;
-  --learning-blue: #DAE6F2;
-  --learning-green: #C5E0B4;
-  --learning-mauve: #D4A5B9;
-  --learning-lavender: #C9C0E8;
-  --learning-buttercup: #F2DE8C;
+  --learning-peach: #F9D5E5;
+  --learning-blue: #E0F7F7;
+  --learning-green: #DCEDC8;
+  --learning-mauve: #F2B8D6;
+  --learning-lavender: #E8EEFF;
+  --learning-buttercup: #D4F5F5;
 
-  /* ── Brand Gradient (orange → red → purple) ── */
-  --brand-gradient: linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%);
-  --brand-gradient-hover: linear-gradient(135deg, #F97316 0%, #F43F5E 70%, #A855F7 100%);
+  /* ── Sparky AI Identity ── */
+  --sparky: #F2C94C;
+  --sparky-100: rgba(242, 201, 76, 0.15);
+  --sparky-border: rgba(242, 201, 76, 0.3);
+
+  /* ── UI Violet (student identity / accent) ── */
+  --ui-violet: #6366F1;
+  --ui-violet-100: rgba(99, 102, 241, 0.1);
+  --ui-violet-hover: #818CF8;
+
+  /* ── Accent Colors (marketing identity) ── */
+  --ui-magenta-100: #F5E6F4;
+  --ui-magenta: #551451;
+  --ui-magenta-hover: #7A1D74;
+  --ui-magenta-900: #2E0A2C;
+
+  --ui-gold-100: #FFF8E1;
+  --ui-gold: #FDB500;
+  --ui-gold-hover: #FFC933;
+  --ui-gold-900: #8D6400;
+
+  /* ── Brand Gradient (orange → red → indigo) ── */
+  --brand-gradient: linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%);
+  --brand-gradient-hover: linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%);
 
   /* ── Semantic Tokens ── */
-  --background: var(--brand-pale-cream);
+  --background: #FFFCF9;
   --foreground: var(--brand-dark);
-  --card: var(--brand-pale-cream);
+  --card: #FFFFFF;
   --card-foreground: var(--brand-dark);
-  --popover: #FFFFFF;
+  --popover: #FFFCF9;
   --popover-foreground: var(--brand-dark);
-  --primary: var(--ui-orange);
-  --primary-foreground: #FFFFFF;
-  --secondary: #F2E5D5;
-  --secondary-hover: #FBEFDF;
+  --primary: var(--brand-dark);
+  --primary-foreground: #FFFCF9;
+  --secondary: #FFF0E0;
+  --secondary-hover: #FFF5EA;
   --secondary-foreground: var(--brand-dark);
-  --muted: #F7EBDA;
+  --muted: #FFF8F0;
   --muted-foreground: var(--brand-brown);
   --accent: var(--ui-blue);
-  --accent-foreground: #FFFFFF;
+  --accent-foreground: #FFFCF9;
   --destructive: var(--ui-red);
-  --destructive-foreground: #FFFFFF;
-  --border: rgba(30, 10, 10, 0.1);
+  --destructive-foreground: #FFFCF9;
+  --border: rgba(45, 40, 80, 0.08);
   --input: transparent;
   --input-border: var(--dark-cream);
-  --input-background: var(--brand-cream);
+  --input-background: var(--brand-white);
   --input-focus: var(--ui-blue);
-  --switch-background: var(--ui-orange-100);
+  --switch-background: var(--ui-gray-100);
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: var(--ui-orange);
-  --chart-1: var(--ui-orange);
-  --chart-2: var(--ui-blue);
-  --chart-3: var(--ui-green);
-  --chart-4: var(--ui-red);
-  --chart-5: var(--brand-brown);
+  --ring: var(--ui-blue);
+  --chart-1: var(--ui-blue);
+  --chart-2: var(--ui-green);
+  --chart-3: var(--ui-red);
+  --chart-4: var(--brand-brown);
+  --chart-5: var(--ui-blue-hover);
   --radius: 0.5rem;
   --sidebar: var(--brand-cream);
   --sidebar-foreground: var(--brand-dark);
-  --sidebar-primary: var(--ui-orange);
-  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-primary: var(--brand-dark);
+  --sidebar-primary-foreground: #FFFCF9;
   --sidebar-accent: var(--dark-cream);
   --sidebar-accent-foreground: var(--brand-dark);
   --sidebar-border: var(--dark-cream);
-  --sidebar-ring: var(--ui-orange);
+  --sidebar-ring: var(--ui-blue);
 }
 
 .dark {
+  /* ── Semantic Surfaces ── */
   --background: var(--brand-dark);
   --foreground: var(--brand-cream);
-  --card: var(--brand-deep-brown);
+  --card: #2E1614;
   --card-foreground: var(--brand-cream);
-  --popover: var(--brand-deep-brown);
+  --popover: #2E1614;
   --popover-foreground: var(--brand-cream);
-  --primary: var(--ui-orange);
-  --primary-foreground: #FFFFFF;
-  --secondary: var(--brand-brown);
-  --secondary-hover: #7A4541;
+  --primary: var(--brand-cream);
+  --primary-foreground: var(--brand-dark);
+  --secondary: #3D2420;
+  --secondary-hover: #4A2E28;
   --secondary-foreground: var(--brand-cream);
-  --muted: var(--brand-brown);
-  --muted-foreground: #D2C4B5;
+  --muted: #331C18;
+  --muted-foreground: #C8B8A9;
   --accent: var(--ui-blue);
-  --accent-foreground: #FFFFFF;
+  --accent-foreground: #FFFEFB;
   --destructive: var(--ui-red);
-  --destructive-foreground: #FFFFFF;
+  --destructive-foreground: #FFFEFB;
   --border: rgba(255, 255, 255, 0.1);
-  --input: var(--brand-brown);
+  --input: transparent;
   --input-border: rgba(255, 255, 255, 0.15);
-  --input-background: var(--brand-brown);
+  --input-background: #331C18;
   --input-focus: var(--ui-blue);
   --switch-background: #321314;
   --font-weight-medium: 500;
   --font-weight-normal: 400;
-  --ring: var(--ui-orange);
-  --chart-1: var(--ui-orange);
-  --chart-2: var(--ui-blue);
-  --chart-3: var(--ui-green);
-  --chart-4: var(--ui-red);
-  --chart-5: var(--brand-cream);
+  --ring: var(--ui-blue);
+
+  /* ── UI Orange (dark mode — lightened base for AA contrast) ── */
+  --ui-orange-100: #3D1A0A;
+  --ui-orange: #DD5A35;
+  --ui-orange-hover: #F97316;
+  --ui-orange-900: #FDBA74;
+
+  /* ── UI Red (dark mode) ── */
+  --ui-red-100: #3B0A1A;
+  --ui-red: #D35D7A;
+  --ui-red-hover: #FB7185;
+  --ui-red-900: #FDA4AF;
+
+  /* ── UI Blue (dark mode — sky blue, WCAG AA on dark bg) ── */
+  --ui-blue-100: #002B4D;
+  --ui-blue: #4DA6FF;
+  --ui-blue-hover: #80C2FF;
+  --ui-blue-900: #B3DBFF;
+
+  /* ── UI Green (dark mode) ── */
+  --ui-green-100: #052E16;
+  --ui-green: #359378;
+  --ui-green-hover: #34D399;
+  --ui-green-900: #6EE7B7;
+
+  /* ── UI Gray (dark mode — inverted scale) ── */
+  --ui-gray-50:  #1E1B18;
+  --ui-gray-100: #2A2722;
+  --ui-gray-200: #3D3830;
+  --ui-gray-300: #504A40;
+  --ui-gray-400: #908A7D;
+  --ui-gray-500: #B9B3A6;
+  --ui-gray-600: #D5D0C5;
+  --ui-gray-700: #E8E4DC;
+
+  /* ── Learning Pastels (dark mode — deep muted tones) ── */
+  --learning-peach: #3D2A1A;
+  --learning-blue: #1A2A3D;
+  --learning-green: #1A2E1A;
+  --learning-mauve: #3D1A30;
+  --learning-lavender: #2A1E3D;
+  --learning-buttercup: #3D351A;
+
+  /* ── Sparky AI (dark mode) ── */
+  --sparky: #F2C94C;
+  --sparky-100: rgba(242, 201, 76, 0.10);
+  --sparky-border: rgba(242, 201, 76, 0.20);
+
+  /* ── UI Violet (dark mode — lightened for readability) ── */
+  --ui-violet: #a78bfa;
+  --ui-violet-100: rgba(167, 139, 250, 0.12);
+  --ui-violet-hover: #c4b5fd;
+
+  /* ── Accent Colors (dark mode) ── */
+  --ui-magenta-100: #3D1A3A;
+  --ui-magenta: #C470B0;
+  --ui-magenta-hover: #D97FB8;
+  --ui-magenta-900: #E8A0CF;
+
+  --ui-gold-100: #3D3000;
+  --ui-gold: #F7C948;
+  --ui-gold-hover: #FFD54F;
+  --ui-gold-900: #FFE082;
+
+  /* ── Charts ── */
+  --chart-1: var(--ui-blue-hover);
+  --chart-2: var(--ui-green-hover);
+  --chart-3: var(--ui-red-hover);
+  --chart-4: var(--brand-cream);
+  --chart-5: var(--ui-orange);
+
+  /* ── Sidebar ── */
   --sidebar: var(--brand-dark);
   --sidebar-foreground: var(--brand-cream);
-  --sidebar-primary: var(--ui-orange);
-  --sidebar-primary-foreground: #FFFFFF;
-  --sidebar-accent: var(--brand-deep-brown);
+  --sidebar-primary: var(--brand-cream);
+  --sidebar-primary-foreground: var(--brand-dark);
+  --sidebar-accent: #2E1614;
   --sidebar-accent-foreground: var(--brand-cream);
-  --sidebar-border: rgba(255, 255, 255, 0.1);
-  --sidebar-ring: var(--ui-orange);
+  --sidebar-border: rgba(255, 255, 255, 0.08);
+  --sidebar-ring: var(--ui-blue);
 }
 
 @theme inline {
@@ -288,6 +377,27 @@
   --color-learning-mauve: var(--learning-mauve);
   --color-learning-lavender: var(--learning-lavender);
   --color-learning-buttercup: var(--learning-buttercup);
+
+  /* Sparky AI */
+  --color-sparky: var(--sparky);
+  --color-sparky-100: var(--sparky-100);
+  --color-sparky-border: var(--sparky-border);
+
+  /* UI Violet */
+  --color-ui-violet: var(--ui-violet);
+  --color-ui-violet-100: var(--ui-violet-100);
+  --color-ui-violet-hover: var(--ui-violet-hover);
+
+  /* Accent Colors */
+  --color-ui-magenta-100: var(--ui-magenta-100);
+  --color-ui-magenta: var(--ui-magenta);
+  --color-ui-magenta-hover: var(--ui-magenta-hover);
+  --color-ui-magenta-900: var(--ui-magenta-900);
+
+  --color-ui-gold-100: var(--ui-gold-100);
+  --color-ui-gold: var(--ui-gold);
+  --color-ui-gold-hover: var(--ui-gold-hover);
+  --color-ui-gold-900: var(--ui-gold-900);
 
   /* Font family utilities */
   --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
