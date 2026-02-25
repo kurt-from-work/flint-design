@@ -676,6 +676,24 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
               </div>
             </div>
           )}
+
+          {/* Master AI with Sparky — with progress + filled star */}
+          <div>
+            <SectionHeader label="Master AI with Sparky" />
+            <div className="grid grid-cols-1 gap-3">
+              {funWithSparky.map((item, i) => (
+                  <Link key={i} href="/chats/new" className="no-underline">
+                  <Card className="p-4 gap-2 cursor-pointer border-border/80 transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)] h-full">
+                    <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg', devColorMap[item.color] || 'bg-secondary')}>
+                      {item.emoji}
+                    </div>
+                    <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                  </Card>
+                  </Link>
+                ))}
+            </div>
+          </div>
         </div>
 
         {/* ── Right sidebar ── */}
@@ -706,24 +724,6 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
                 </Card>
                 </Link>
               ))}
-            </div>
-          </div>
-
-          {/* Master AI with Sparky — with progress + filled star */}
-          <div>
-            <SectionHeader label="Master AI with Sparky" />
-            <div className="grid grid-cols-1 gap-3">
-              {funWithSparky.map((item, i) => (
-                  <Link key={i} href="/chats/new" className="no-underline">
-                  <Card className="p-4 gap-2 cursor-pointer border-border/80 transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)] h-full">
-                    <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg', devColorMap[item.color] || 'bg-secondary')}>
-                      {item.emoji}
-                    </div>
-                    <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
-                    <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                  </Card>
-                  </Link>
-                ))}
             </div>
           </div>
         </div>
