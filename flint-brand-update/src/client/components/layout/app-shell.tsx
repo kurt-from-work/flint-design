@@ -25,8 +25,9 @@ import { TopBar } from './top-bar'
 import { SearchModal } from '@/client/components/overlays/search-modal'
 import { NotificationsPanel } from '@/client/components/overlays/notifications-panel'
 import { PersonaSwitcher } from '@/client/components/persona-switcher'
+import { FlintLogo } from '@/client/components/icons/flint-logo'
 import { cn } from '@/lib/utils'
-import { SIDEBAR_WIDTH } from '@/common/constants'
+import { SIDEBAR_WIDTH, workspace } from '@/common/constants'
 
 interface AppShellProps {
   children: React.ReactNode
@@ -133,15 +134,25 @@ export function AppShell({ children }: AppShellProps) {
 
       {/* Main content area */}
       <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Mobile top bar (hamburger) */}
-        <div className="md:hidden flex items-center gap-3 px-4 py-3 border-b border-border bg-sidebar flex-shrink-0">
-          <button
-            onClick={() => setMobileMenuOpen(true)}
-            className="w-9 h-9 rounded-lg flex items-center justify-center border-none bg-transparent text-foreground cursor-pointer hover:bg-black/[0.06] dark:hover:bg-white/10"
-            aria-label="Open menu"
-          >
-            <IconMenu2 className="size-5" stroke={1.75} />
-          </button>
+        {/* Mobile top bar (hamburger + school icon | Flint logo) */}
+        <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-border bg-sidebar flex-shrink-0">
+          {/* Left: hamburger + school icon */}
+          <div className="flex items-center gap-2">
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="w-9 h-9 rounded-lg flex items-center justify-center border-none bg-transparent text-foreground cursor-pointer hover:bg-black/[0.06] dark:hover:bg-white/10"
+              aria-label="Open menu"
+            >
+              <IconMenu2 className="size-5" stroke={1.75} />
+            </button>
+            <div
+              className="w-6 h-6 rounded-md flex-shrink-0"
+              style={{ backgroundColor: workspace.color }}
+              aria-label={workspace.name}
+            />
+          </div>
+          {/* Right: Flint spark mark */}
+          <FlintLogo size={20} className="text-foreground" />
         </div>
 
         {/* Desktop top bar */}

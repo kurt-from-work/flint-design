@@ -59,6 +59,11 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
+  Popover,
+  PopoverTrigger,
+  PopoverContent,
+} from '@/components/ui/popover'
+import {
   mainNavItems,
   bottomNavItems,
   settingsNavItem,
@@ -322,6 +327,54 @@ export function Sidebar({
           active={pathname.startsWith('/settings')}
           collapsed={collapsed}
         />
+
+        {/* More Flint — help / community links */}
+        <Popover>
+          <PopoverTrigger asChild>
+            <button
+              aria-label="More Flint"
+              title={collapsed ? 'More Flint' : undefined}
+              className={cn(
+                'flex items-center rounded-lg text-[13px] font-medium text-muted-foreground cursor-pointer transition-all duration-50 whitespace-nowrap mb-0.5 border-none bg-transparent',
+                collapsed ? 'justify-center py-2 px-0 w-full' : 'gap-2.5 py-2 px-4 w-full text-left',
+                'hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
+              )}
+            >
+              <span className="flex items-center justify-center w-[18px] h-[18px] flex-shrink-0 text-sidebar-foreground/70">
+                <IconHelpCircle className="size-[18px]" stroke={1.75} />
+              </span>
+              {!collapsed && <span>More Flint</span>}
+            </button>
+          </PopoverTrigger>
+          <PopoverContent side="right" align="start" sideOffset={8} className="w-52 rounded-xl p-1">
+            <a href="https://help.flintk12.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconHelpCircle className="size-4 flex-shrink-0" stroke={1.75} />
+              Help
+            </a>
+            <a href="https://flintk12.com/feedback" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconMessage className="size-4 flex-shrink-0" stroke={1.75} />
+              Feedback
+            </a>
+            <a href="https://flintk12.com/privacy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconShield className="size-4 flex-shrink-0" stroke={1.75} />
+              Privacy policy
+            </a>
+            <div className="h-px bg-border my-1 mx-2" />
+            <a href="https://flintk12.com/getting-started" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconBook className="size-4 flex-shrink-0" stroke={1.75} />
+              Getting started guide
+            </a>
+            <a href="https://community.flintk12.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconUsers className="size-4 flex-shrink-0" stroke={1.75} />
+              Flint community
+            </a>
+            <a href="https://linkedin.com/company/flintk12" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
+              <IconBrandLinkedin className="size-4 flex-shrink-0" stroke={1.75} />
+              Follow on LinkedIn
+              <IconExternalLink className="size-3 ml-auto text-muted-foreground" stroke={1.75} />
+            </a>
+          </PopoverContent>
+        </Popover>
 
         {/* Libraries */}
         <div className={cn('h-px bg-sidebar-border my-2', collapsed ? 'mx-2' : 'mx-4')} />
