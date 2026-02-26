@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "figma:status": "node ../figma-cli/src/index.js sync status",
+    "figma:push": "node ../figma-cli/src/index.js sync push",
+    "figma:pull": "node ../figma-cli/src/index.js sync pull"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.2.2",
