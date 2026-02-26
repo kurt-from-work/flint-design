@@ -195,7 +195,7 @@
   --destructive-foreground: #FFFEFB;
   --border: rgba(255, 255, 255, 0.1);
   --input: transparent;
-  --input-border: var(--ui-gray-700);
+  --input-border: var(--ui-gray-500);
   --input-background: #331C18;
   --input-focus: var(--ui-purple);
   --switch-background: #321314;
