@@ -171,7 +171,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
       {/* ── Squiggle decoration — gradient from blue → purple-blue ── */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute top-[-30px] left-1/2 -translate-x-1/2 w-[140%] h-[650px] max-w-none opacity-[0.12] select-none"
+        className="pointer-events-none absolute top-[-80px] left-1/2 -translate-x-1/2 w-[140%] h-[650px] max-w-none opacity-[0.12] select-none"
         style={{
           WebkitMaskImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg)`,
           maskImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg)`,

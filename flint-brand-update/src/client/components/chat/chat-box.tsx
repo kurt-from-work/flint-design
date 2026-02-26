@@ -126,7 +126,7 @@ export function ChatBox({
               className="size-4 flex-shrink-0"
               stroke={1.75}
               style={{
-                animation: isListening ? 'mic-pulse 2s ease-in-out infinite' : 'none',
+                animation: isListening ? 'mic-pulse 3.5s ease-in-out infinite' : 'none',
               }}
             />
             <span className="text-sm text-muted-foreground font-medium whitespace-nowrap">
