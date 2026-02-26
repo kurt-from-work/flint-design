@@ -168,20 +168,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
 
   return (
     <div className="relative overflow-hidden">
-      {/* ── Squiggle decoration — gradient from blue → purple-blue ── */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-[-80px] left-1/2 -translate-x-1/2 w-[140%] h-[650px] max-w-none opacity-[0.12] select-none"
-        style={{
-          WebkitMaskImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg)`,
-          maskImage: `url(${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg)`,
-          WebkitMaskSize: '100% 100%',
-          maskSize: '100% 100%',
-          WebkitMaskRepeat: 'no-repeat',
-          maskRepeat: 'no-repeat',
-          background: 'linear-gradient(to right, #008CFF, #5658F1)',
-        }}
-      />
+      {/* ── Squiggle decoration — HIDDEN, placement: top-[-80px], w-[140%], h-[650px], opacity-[0.12], gradient blue→purple-blue ── */}
 
       <div className="relative pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* ═══ Greeting + Tabs + ChatBox ═══ */}
@@ -214,7 +201,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             </div>
 
             {/* ChatBox — flush with tab bar, square top corners */}
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:border-ui-gray-200 focus-within:[box-shadow:0_4px_24px_rgba(0,0,0,0.06)] rounded-t-none border-t-0" />
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:border-ui-gray-200 focus-within:[box-shadow:0_4px_24px_rgba(0,0,0,0.06)] rounded-t-none" />
 
             {/* Quick-action chips — outlined with icons */}
             <div className="flex flex-wrap gap-2 mt-4">
