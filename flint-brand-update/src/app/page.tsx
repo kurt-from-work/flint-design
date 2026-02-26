@@ -137,10 +137,10 @@ export default function HomePage() {
 }
 
 /* ══════════════════════════════════════════════
-   TEACHER HOMEPAGE — Clean, whitespace-forward
+   TEACHER HOMEPAGE — Full content digest
    ══════════════════════════════════════════════ */
 
-function TeacherHomepage({ greeting, userName }: { greeting: string; greetingEmoji: string; userName: string }) {
+function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: string; greetingEmoji: string; userName: string }) {
   const [activeTab, setActiveTab] = useState('brainstorms')
 
   const tabs = [
@@ -152,6 +152,10 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; greetingEmo
 
   const quickActions = ['Lesson plan', 'Rubric', 'Worksheet', 'Simplify text']
 
+  const activeActivities = beaconActivities.filter((a) => a.status === 'active')
+  const studentsNeedingAttention = mockStudents.filter((s) => s.trend === 'down')
+  const assignedToGroups = activeActivities.filter((a) => a.classIds.length > 0).slice(0, 4)
+
   return (
     <div>
       <div className="pt-20 pb-6 px-4 md:pt-28 md:pb-8 md:px-6 max-w-[1100px] mx-auto">
@@ -159,7 +163,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; greetingEmo
         <div className="mb-16">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-6 tracking-tight">
-              {greeting}, {userName}
+              {greeting}, {userName} {greetingEmoji}
             </h1>
 
             {/* Tab bar */}
@@ -198,13 +202,13 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; greetingEmo
         </div>
 
         {/* ═══ Main 2-column digest ═══ */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_300px] gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
           {/* ── Left: Primary content ── */}
-          <div className="space-y-10">
-            {/* Recent — flat list, no card container */}
+          <div className="space-y-8">
+            {/* Pick up where you left off — flat list, no dividers */}
             <div>
-              <SectionHeader label="Recent" seeAllHref="/activities" />
-              <div className="divide-y divide-border">
+              <SectionHeader label="Pick up where you left off" seeAllHref="/activities" />
+              <div>
                 {recentItems.map((item, i) => (
                   <Link
                     key={i}
@@ -228,32 +232,171 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; greetingEmo
               </div>
             </div>
 
-            {/* Professional Development — containerless tinted cards */}
+            {/* Celebrations */}
+            {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
+              <div>
+                <SectionHeader label="Celebrations" />
+                <div className="flex flex-col gap-3">
+                  {teacherInsights
+                    .filter((i) => i.type === 'celebration')
+                    .map((insight) => (
+                      <InsightCard key={insight.id} insight={insight} />
+                    ))}
+                </div>
+              </div>
+            )}
+
+            {/* What needs your attention */}
+            {teacherInsights.filter((i) => i.type === 'needs-attention').length > 0 && (
+              <div>
+                <SectionHeader label="What needs your attention" seeAllHref="/analytics" />
+                <div className="flex flex-col gap-3">
+                  {teacherInsights
+                    .filter((i) => i.type === 'needs-attention')
+                    .map((insight) => (
+                      <InsightCard key={insight.id} insight={insight} />
+                    ))}
+                </div>
+              </div>
+            )}
+
+            {/* Activities assigned to classes */}
+            <div>
+              <SectionHeader label="Activities assigned to classes" seeAllHref="/activities" />
+              <div className="flex flex-col gap-3">
+                {assignedToGroups.map((activity) => {
+                  const classes = activity.classIds
+                    .map((id) => mockClasses.find((c) => c.id === id))
+                    .filter(Boolean)
+                  const totalStudents = classes.reduce((sum, c) => sum + (c?.studentCount || 0), 0)
+                  const completedCount = Math.floor(totalStudents * (activity.sessionCount / (totalStudents * 1.5 + 10)))
+
+                  return (
+                    <Link key={activity.id} href="/activities" className="no-underline">
+                      <Card className="p-4 gap-2 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
+                        <div className="flex items-center justify-between">
+                          <h3 className="text-sm font-semibold text-foreground">{activity.title}</h3>
+                          {activity.dueDate && (
+                            <span className="text-[11px] text-muted-foreground">Due {activity.dueDate}</span>
+                          )}
+                        </div>
+                        <div className="flex items-center gap-3 text-xs text-muted-foreground">
+                          <span className="flex items-center gap-1">
+                            {classes.map((c) => c?.emoji).join(' ')} {classes.map((c) => c?.name).join(', ')}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-2 mt-1">
+                          <div className="flex-1 h-1.5 bg-secondary rounded-full overflow-hidden">
+                            <div
+                              className="h-full rounded-full bg-ui-green"
+                              style={{ width: `${Math.round((completedCount / totalStudents) * 100)}%` }}
+                            />
+                          </div>
+                          <span className="text-xs font-semibold text-foreground">
+                            {completedCount}/{totalStudents}
+                          </span>
+                        </div>
+                      </Card>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Professional Development — white cards with gray borders */}
             <div>
               <SectionHeader label="Professional Development" />
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 {professionalDev.map((item, i) => (
-                  <div
-                    key={i}
-                    className={cn(
-                      'p-5 rounded-xl cursor-pointer transition-all hover:opacity-80',
-                      devBgMap[item.color] || 'bg-secondary/30'
-                    )}
-                  >
-                    <div className={cn('w-10 h-10 rounded-lg flex items-center justify-center text-lg mb-3', devColorMap[item.color] || 'bg-secondary')}>
+                  <Card key={i} className="p-4 gap-2 cursor-pointer transition-all bg-white border-ui-gray-100 hover:border-ui-gray-200 hover:shadow-md dark:bg-card dark:border-border dark:hover:border-[rgba(255,255,255,0.18)] dark:hover:shadow-lg">
+                    <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg', devColorMap[item.color] || 'bg-secondary')}>
                       {item.emoji}
                     </div>
-                    <h4 className="text-sm font-semibold text-foreground mb-1">{item.title}</h4>
+                    <h4 className="text-sm font-semibold text-foreground">{item.title}</h4>
                     <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
-                  </div>
+                  </Card>
                 ))}
               </div>
             </div>
+
+            {/* New in the library — carousel */}
+            <div>
+              <SectionHeader label="New in the library" seeAllHref="/library" />
+              <LibraryCarousel />
+            </div>
           </div>
 
-          {/* ── Right sidebar — Mini Calendar ── */}
-          <div>
-            <MiniCalendar />
+          {/* ── Right sidebar ── */}
+          <div className="space-y-6">
+            {/* Coming up */}
+            <div>
+              <SectionHeader label="Coming up" />
+              <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
+                {upcomingEvents.map((ev, i) => {
+                  const endsWithDue = ev.title.endsWith(' Due')
+                  const activityName = endsWithDue ? ev.title.slice(0, -4) : ev.title
+                  return (
+                  <Link key={i} href="/activities" className="no-underline">
+                  <div className="flex items-center gap-3 px-4 py-3 cursor-pointer group">
+                    <div className="flex-1 min-w-0">
+                      <div className="text-[13px] text-foreground truncate">
+                        {ev.emoji && <span className="mr-1">{ev.emoji}</span>}
+                        <span className="font-semibold group-hover:underline">{activityName}</span>
+                        {endsWithDue && <span className="font-normal text-muted-foreground"> Due</span>}
+                      </div>
+                      <div className="text-[11px] text-muted-foreground">
+                        {ev.className}
+                      </div>
+                    </div>
+                    <span className={cn(
+                      'text-[11px] font-semibold flex-shrink-0',
+                      ev.urgent ? 'text-destructive' : 'text-muted-foreground'
+                    )}>
+                      {ev.date}
+                      {ev.urgent && <IconAlertCircle className="size-3 inline ml-0.5" stroke={1.75} />}
+                    </span>
+                  </div>
+                  </Link>
+                  )
+                })}
+              </Card>
+            </div>
+
+            {/* Students needing attention */}
+            {studentsNeedingAttention.length > 0 && (
+              <div>
+                <SectionHeader label="Students to check in on" seeAllHref="/analytics" />
+                <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
+                  {studentsNeedingAttention.map((student, idx) => {
+                    const gradeLabel = idx === 0 ? 'D-' : idx === 1 ? 'Incomplete' : `${student.overallScore}%`
+                    return (
+                    <Link key={student.id} href="/analytics" className="no-underline">
+                    <div className="flex items-center gap-3 px-4 py-3 cursor-pointer group">
+                      {student.avatar ? (
+                        // eslint-disable-next-line @next/next/no-img-element
+                        <img src={student.avatar} alt={student.name} className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
+                      ) : (
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3730A3] to-[#6366F1] text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0 ring-1 ring-sidebar-border">
+                          {student.initials}
+                        </div>
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="text-[13px] font-medium text-foreground group-hover:underline">{student.name}</div>
+                        <div className="text-[11px] text-muted-foreground">
+                          {student.areasOfGrowth?.[0] || 'Performance declining'}
+                        </div>
+                      </div>
+                      <div className="flex items-center gap-1 text-destructive">
+                        <IconTrendingDown className="size-3" stroke={1.75} />
+                        <span className="text-xs font-semibold">{gradeLabel}</span>
+                      </div>
+                    </div>
+                    </Link>
+                    )
+                  })}
+                </Card>
+              </div>
+            )}
           </div>
         </div>
       </div>
@@ -355,7 +498,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
             <SectionHeader label="Professional Development" />
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               {adminProfessionalDev.map((item, i) => (
-                  <Card key={i} className="p-4 gap-2 cursor-pointer transition-all hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]">
+                  <Card key={i} className="p-4 gap-2 cursor-pointer transition-all bg-white border-ui-gray-100 hover:border-ui-gray-200 hover:shadow-md dark:bg-card dark:border-border dark:hover:border-[rgba(255,255,255,0.18)] dark:hover:shadow-lg">
                     <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center text-lg', devColorMap[item.color] || 'bg-secondary')}>
                       {item.emoji}
                     </div>
