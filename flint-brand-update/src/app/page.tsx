@@ -214,7 +214,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             </div>
 
             {/* ChatBox — flush with tab bar, square top corners */}
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:border-ui-gray-200 focus-within:shadow-md rounded-t-none border-t-0" />
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:border-ui-gray-200 focus-within:[box-shadow:0_4px_24px_rgba(0,0,0,0.06)] rounded-t-none border-t-0" />
 
             {/* Quick-action chips — outlined with icons */}
             <div className="flex flex-wrap gap-2 mt-4">
@@ -414,7 +414,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
               {greeting}, {userName}
             </h1>
-            <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="focus-within:shadow-md" />
+            <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="focus-within:[box-shadow:0_4px_24px_rgba(0,0,0,0.06)]" />
           </div>
         </div>
       {/* ═══ 2-column layout ═══ */}
@@ -592,7 +592,7 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
               {greeting}, {userName}
             </h1>
-            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." className="focus-within:shadow-md" />
+            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." className="focus-within:[box-shadow:0_4px_24px_rgba(0,0,0,0.06)]" />
           </div>
         </div>
       {/* ═══ Main 2-column digest ═══ */}
