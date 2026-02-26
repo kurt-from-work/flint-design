@@ -17,7 +17,7 @@
 
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef } from 'react'
 import { IconPlus, IconPaperclip, IconCamera, IconMicrophone, IconArrowUp, IconX } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -37,21 +37,8 @@ export function ChatBox({
 }: ChatBoxProps) {
   const [message, setMessage] = useState('')
   const [isListening, setIsListening] = useState(false)
-  const [dots, setDots] = useState('.')
   const fileInputRef = useRef<HTMLInputElement>(null)
   const imageInputRef = useRef<HTMLInputElement>(null)
-
-  /* Animate ellipsis when listening */
-  useEffect(() => {
-    if (!isListening) {
-      setDots('.')
-      return
-    }
-    const interval = setInterval(() => {
-      setDots((prev) => (prev.length >= 3 ? '.' : prev + '.'))
-    }, 500)
-    return () => clearInterval(interval)
-  }, [isListening])
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
@@ -130,7 +117,7 @@ export function ChatBox({
               }}
             />
             <span className="text-sm text-muted-foreground font-medium whitespace-nowrap">
-              Sparky is listening<span className="inline-block w-[1.5ch] text-left">{dots}</span>
+              Sparky is listening...
             </span>
           </div>
         </div>

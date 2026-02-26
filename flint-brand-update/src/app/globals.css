@@ -515,7 +515,7 @@
   }
   50% {
     color: var(--color-ui-blue);
-    filter: drop-shadow(0 0 6px var(--color-ui-blue));
+    filter: drop-shadow(0 0 10px var(--color-ui-blue));
   }
 }
 
