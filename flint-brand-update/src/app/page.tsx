@@ -174,7 +174,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
         src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg`}
         alt=""
         aria-hidden="true"
-        className="pointer-events-none absolute top-[160px] left-1/2 -translate-x-1/2 w-[140%] max-w-none opacity-[0.12] select-none"
+        className="pointer-events-none absolute top-[-30px] left-1/2 -translate-x-1/2 w-[140%] max-w-none opacity-[0.12] select-none"
       />
 
       <div className="relative pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
