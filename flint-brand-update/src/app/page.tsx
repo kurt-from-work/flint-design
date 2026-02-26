@@ -167,10 +167,19 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
   const assignedToGroups = activeActivities.filter((a) => a.classIds.length > 0).slice(0, 4)
 
   return (
-    <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+    <div className="relative overflow-hidden">
+      {/* ── Squiggle decoration — spans full width behind content ── */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/squiggle2.svg`}
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute top-[160px] left-1/2 -translate-x-1/2 w-[140%] max-w-none opacity-[0.06] select-none"
+      />
+
+      <div className="relative pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* ═══ Greeting + Tabs + ChatBox ═══ */}
-        <div className="mb-14">
+        <div className="mb-20">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-6 tracking-tight">
               {greeting}, {userName}
@@ -185,9 +194,9 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={cn(
-                      'flex items-center gap-1.5 pb-2.5 text-sm font-medium transition-colors border-b-2 -mb-px bg-transparent cursor-pointer',
+                      'flex items-center gap-1.5 pb-2.5 text-sm font-medium transition-colors border-b-[3px] -mb-px bg-transparent cursor-pointer',
                       activeTab === tab.id
-                        ? 'border-ui-purple text-foreground'
+                        ? 'border-ui-blue text-foreground'
                         : 'border-transparent text-muted-foreground hover:text-foreground'
                     )}
                   >
@@ -199,7 +208,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
             </div>
 
             {/* ChatBox — flush with tab bar, square top corners */}
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:shadow-md rounded-t-none border-t-0" />
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:border-ui-gray-200 focus-within:shadow-md rounded-t-none border-t-0" />
 
             {/* Quick-action chips — outlined with icons */}
             <div className="flex flex-wrap gap-2 mt-4">

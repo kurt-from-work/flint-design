@@ -80,27 +80,27 @@ export function ChatBox({
         <div className="flex items-center gap-1">
           <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileSelect} />
           <input ref={imageInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileSelect} />
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
             <IconPlus className="size-4" stroke={1.75} />
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
             <IconPaperclip className="size-4" stroke={1.75} />
           </Button>
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled} onClick={() => imageInputRef.current?.click()}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground" disabled={disabled} onClick={() => imageInputRef.current?.click()}>
             <IconCamera className="size-4" stroke={1.75} />
           </Button>
         </div>
         <div className="flex items-center gap-1">
-          <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled}>
+          <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground active:bg-secondary/80" disabled={disabled}>
             <IconMicrophone className="size-4" stroke={1.75} />
           </Button>
           <Button
             size="icon"
             className={cn(
-              'h-8 w-8 rounded-full transition-colors',
+              'h-8 w-8 rounded-full transition-all duration-100 hover:scale-110 active:scale-95',
               message.trim()
                 ? 'bg-ui-orange text-white hover:bg-ui-orange/90'
-                : 'bg-ui-gray-100 text-ui-gray-300 dark:bg-white/10 dark:text-white/30'
+                : 'bg-ui-gray-100 text-ui-gray-400 dark:bg-white/10 dark:text-white/30'
             )}
             disabled={disabled}
             onClick={handleSend}
