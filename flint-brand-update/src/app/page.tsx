@@ -210,7 +210,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
                 return (
                   <button
                     key={action.label}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground bg-white/50 border border-border hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground bg-white/50 dark:bg-black/50 border border-border hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
                   >
                     <ChipIcon className="size-3.5" stroke={1.75} />
                     {action.label}
