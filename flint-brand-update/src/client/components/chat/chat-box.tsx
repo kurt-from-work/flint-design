@@ -89,18 +89,25 @@ export function ChatBox({
           <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled} onClick={() => imageInputRef.current?.click()}>
             <IconCamera className="size-4" stroke={1.75} />
           </Button>
+        </div>
+        <div className="flex items-center gap-1">
           <Button variant="ghost" size="icon" className="h-8 w-8 text-muted-foreground" disabled={disabled}>
             <IconMicrophone className="size-4" stroke={1.75} />
           </Button>
+          <Button
+            size="icon"
+            className={cn(
+              'h-8 w-8 rounded-full transition-colors',
+              message.trim()
+                ? 'bg-ui-orange text-white hover:bg-ui-orange/90'
+                : 'bg-ui-gray-200 text-ui-gray-400 dark:bg-white/10 dark:text-white/30'
+            )}
+            disabled={disabled}
+            onClick={handleSend}
+          >
+            <IconArrowUp className="size-4" stroke={2} />
+          </Button>
         </div>
-        <Button
-          size="icon"
-          className="h-8 w-8 rounded-full"
-          disabled={disabled || !message.trim()}
-          onClick={handleSend}
-        >
-          <IconArrowUp className="size-4" stroke={2} />
-        </Button>
       </div>
     </div>
   )

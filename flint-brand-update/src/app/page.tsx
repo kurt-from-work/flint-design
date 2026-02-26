@@ -152,7 +152,6 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
   const tabs = [
     { id: 'brainstorms', label: 'Brainstorms', icon: IconMessageCircle },
     { id: 'activities', label: 'Activities', icon: IconLayoutGrid },
-    { id: 'events', label: 'Events', icon: IconCalendarEvent },
     { id: 'analytics', label: 'Analytics', icon: IconChartBar },
   ]
 
@@ -171,7 +170,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* ═══ Greeting + Tabs + ChatBox ═══ */}
-        <div className="mb-16">
+        <div className="mb-14">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-6 tracking-tight">
               {greeting}, {userName} {greetingEmoji}
@@ -199,11 +198,11 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
               })}
             </div>
 
-            {/* ChatBox — flush with tab bar */}
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:shadow-md" />
+            {/* ChatBox — flush with tab bar, square top corners */}
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:shadow-md rounded-t-none border-t-0" />
 
             {/* Quick-action chips — outlined with icons */}
-            <div className="flex flex-wrap gap-2 mt-3">
+            <div className="flex flex-wrap gap-2 mt-4">
               {quickActions.map((action) => {
                 const ChipIcon = action.icon
                 return (
@@ -245,7 +244,6 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
                         {item.type} · {item.time}
                       </div>
                     </div>
-                    <IconArrowRight className="size-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity" stroke={1.75} />
                   </Link>
                 ))}
               </div>
@@ -346,7 +344,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
           </div>
 
           {/* ── Right sidebar ── */}
-          <div className="space-y-6">
+          <div className="space-y-8">
             {/* Coming up */}
             <div>
               <SectionHeader label="Coming up" />
@@ -530,7 +528,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
         </div>
 
         {/* Right sidebar */}
-        <div className="space-y-6">
+        <div className="space-y-8">
           {/* Coming up */}
           <div>
             <SectionHeader label="Coming up" />
