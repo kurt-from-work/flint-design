@@ -117,11 +117,18 @@ export function ChatBox({
 
           {/* "Sparky is listening..." — slides up & fades in when listening */}
           <div className={cn(
-            'flex items-center transition-all duration-200',
+            'flex items-center gap-2 transition-all duration-200',
             isListening
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 -translate-y-2 pointer-events-none absolute'
           )}>
+            <IconMicrophone
+              className="size-4 flex-shrink-0"
+              stroke={1.75}
+              style={{
+                animation: isListening ? 'mic-pulse 2s ease-in-out infinite' : 'none',
+              }}
+            />
             <span className="text-sm text-muted-foreground font-medium whitespace-nowrap">
               Sparky is listening<span className="inline-block w-[1.5ch] text-left">{dots}</span>
             </span>
@@ -168,14 +175,12 @@ export function ChatBox({
               ? 'opacity-100 translate-y-0'
               : 'opacity-0 -translate-y-2 pointer-events-none absolute right-0'
           )}>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-full text-muted-foreground hover:bg-learning-blue hover:text-ui-blue dark:hover:bg-secondary"
+            <button
+              className="h-8 w-8 rounded-full flex items-center justify-center bg-transparent border border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
               onClick={() => setIsListening(false)}
             >
               <IconX className="size-4" stroke={1.75} />
-            </Button>
+            </button>
           </div>
         </div>
       </div>

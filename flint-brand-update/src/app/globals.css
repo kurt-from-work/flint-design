@@ -507,3 +507,9 @@
   background-clip: text;
 }
 
+/* ── Mic pulse animation for ChatBox listening mode ── */
+@keyframes mic-pulse {
+  0%, 100% { color: var(--color-muted-foreground); }
+  50% { color: var(--color-ui-blue); }
+}
+
