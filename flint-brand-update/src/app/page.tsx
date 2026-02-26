@@ -21,6 +21,12 @@ import {
   IconBolt,
   IconCheck,
   IconStarFilled,
+  IconMessageCircle,
+  IconLayoutGrid,
+  IconCalendarEvent,
+  IconChartBar,
+  IconNotes,
+  IconTextCaption,
 } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { Card } from '@/components/ui/card'
@@ -144,13 +150,18 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
   const [activeTab, setActiveTab] = useState('brainstorms')
 
   const tabs = [
-    { id: 'brainstorms', label: 'Brainstorms' },
-    { id: 'activities', label: 'Activities' },
-    { id: 'events', label: 'Events' },
-    { id: 'analytics', label: 'Analytics' },
+    { id: 'brainstorms', label: 'Brainstorms', icon: IconMessageCircle },
+    { id: 'activities', label: 'Activities', icon: IconLayoutGrid },
+    { id: 'events', label: 'Events', icon: IconCalendarEvent },
+    { id: 'analytics', label: 'Analytics', icon: IconChartBar },
   ]
 
-  const quickActions = ['Lesson plan', 'Rubric', 'Worksheet', 'Simplify text']
+  const quickActions = [
+    { label: 'Lesson plan', icon: IconNotes },
+    { label: 'Rubric', icon: IconTable },
+    { label: 'Worksheet', icon: IconLayoutGrid },
+    { label: 'Simplify text', icon: IconTextCaption },
+  ]
 
   const activeActivities = beaconActivities.filter((a) => a.status === 'active')
   const studentsNeedingAttention = mockStudents.filter((s) => s.trend === 'down')
@@ -158,7 +169,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-4 md:pt-28 md:pb-8 md:px-6 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* ═══ Greeting + Tabs + ChatBox ═══ */}
         <div className="mb-16">
           <div className="max-w-[700px] mx-auto">
@@ -166,43 +177,51 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
               {greeting}, {userName} {greetingEmoji}
             </h1>
 
-            {/* Tab bar */}
-            <div className="flex gap-6 mb-5 border-b border-border">
-              {tabs.map((tab) => (
-                <button
-                  key={tab.id}
-                  onClick={() => setActiveTab(tab.id)}
-                  className={cn(
-                    'pb-2.5 text-sm font-medium transition-colors border-b-2 -mb-px bg-transparent cursor-pointer',
-                    activeTab === tab.id
-                      ? 'border-foreground text-foreground'
-                      : 'border-transparent text-muted-foreground hover:text-foreground'
-                  )}
-                >
-                  {tab.label}
-                </button>
-              ))}
+            {/* Tab bar — connected to chatbox */}
+            <div className="flex gap-5 mb-0 border-b border-border">
+              {tabs.map((tab) => {
+                const TabIcon = tab.icon
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={cn(
+                      'flex items-center gap-1.5 pb-2.5 text-sm font-medium transition-colors border-b-2 -mb-px bg-transparent cursor-pointer',
+                      activeTab === tab.id
+                        ? 'border-ui-purple text-foreground'
+                        : 'border-transparent text-muted-foreground hover:text-foreground'
+                    )}
+                  >
+                    <TabIcon className="size-4" stroke={1.75} />
+                    {tab.label}
+                  </button>
+                )
+              })}
             </div>
 
-            {/* ChatBox */}
+            {/* ChatBox — flush with tab bar */}
             <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="focus-within:shadow-md" />
 
-            {/* Quick-action chips */}
+            {/* Quick-action chips — outlined with icons */}
             <div className="flex flex-wrap gap-2 mt-3">
-              {quickActions.map((action) => (
-                <button
-                  key={action}
-                  className="px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground bg-secondary hover:bg-secondary/80 transition-colors cursor-pointer border-none"
-                >
-                  {action}
-                </button>
-              ))}
+              {quickActions.map((action) => {
+                const ChipIcon = action.icon
+                return (
+                  <button
+                    key={action.label}
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground bg-transparent border border-border hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+                  >
+                    <ChipIcon className="size-3.5" stroke={1.75} />
+                    {action.label}
+                  </button>
+                )
+              })}
             </div>
           </div>
         </div>
 
         {/* ═══ Main 2-column digest ═══ */}
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
           {/* ── Left: Primary content ── */}
           <div className="space-y-8">
             {/* Pick up where you left off — flat list, no dividers */}
@@ -411,7 +430,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
 function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string; greetingEmoji: string; userName: string }) {
   return (
     <div>
-      <div className="pt-20 pb-6 px-4 md:pt-28 md:pb-8 md:px-6 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* Greeting + ChatBox */}
         <div className="mb-24">
           <div className="max-w-[700px] mx-auto">
@@ -422,7 +441,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
           </div>
         </div>
       {/* ═══ 2-column layout ═══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
         {/* Left: Insights + recent */}
         <div className="space-y-8">
           {/* Areas of opportunity */}
@@ -589,7 +608,7 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-4 md:pt-28 md:pb-8 md:px-6 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
         {/* ═══ Greeting + ChatBox ═══ */}
         <div className="mb-24">
           <div className="max-w-[700px] mx-auto">
@@ -600,7 +619,7 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
           </div>
         </div>
       {/* ═══ Main 2-column digest ═══ */}
-      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
         {/* ── Left: Primary content ── */}
         <div className="space-y-8">
           {/* Due soon / assigned */}
