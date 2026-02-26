@@ -78,8 +78,8 @@ function Multiselect({
           role="combobox"
           aria-expanded={open}
           className={cn(
-            "border-input bg-background ring-offset-background flex min-h-9 w-full items-center justify-between rounded-md border py-1.5 pl-3 pr-0 text-sm",
-            "focus:ring-ring/50 focus:ring-[3px] focus:outline-none",
+            "border-input-border bg-transparent ring-offset-background flex min-h-9 w-full items-center justify-between rounded-md border py-1.5 pl-3 pr-0 text-sm",
+            "focus:ring-input-focus/50 focus:ring-[3px] focus:border-input-focus focus:outline-none",
             "disabled:cursor-not-allowed disabled:opacity-50",
             className
           )}
