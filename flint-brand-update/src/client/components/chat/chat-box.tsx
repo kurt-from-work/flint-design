@@ -100,7 +100,7 @@ export function ChatBox({
               'h-8 w-8 rounded-full transition-colors',
               message.trim()
                 ? 'bg-ui-orange text-white hover:bg-ui-orange/90'
-                : 'bg-ui-gray-200 text-ui-gray-400 dark:bg-white/10 dark:text-white/30'
+                : 'bg-ui-gray-100 text-ui-gray-300 dark:bg-white/10 dark:text-white/30'
             )}
             disabled={disabled}
             onClick={handleSend}

@@ -173,7 +173,7 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
         <div className="mb-14">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-6 tracking-tight">
-              {greeting}, {userName} {greetingEmoji}
+              {greeting}, {userName}
             </h1>
 
             {/* Tab bar — connected to chatbox */}
@@ -223,32 +223,6 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
         <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10">
           {/* ── Left: Primary content ── */}
           <div className="space-y-8">
-            {/* Pick up where you left off — flat list, no dividers */}
-            <div>
-              <SectionHeader label="Pick up where you left off" seeAllHref="/activities" />
-              <div>
-                {recentItems.map((item, i) => (
-                  <Link
-                    key={i}
-                    href={item.href}
-                    className="flex items-center gap-3 py-3 cursor-pointer no-underline group"
-                  >
-                    <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-lg', recentColorMap[item.color] || 'bg-secondary')}>
-                      {item.emoji}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-foreground group-hover:underline">
-                        {item.title}
-                      </div>
-                      <div className="text-xs text-muted-foreground">
-                        {item.type} · {item.time}
-                      </div>
-                    </div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-
             {/* Celebrations */}
             {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
               <div>
@@ -345,75 +319,65 @@ function TeacherHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
 
           {/* ── Right sidebar ── */}
           <div className="space-y-8">
-            {/* Coming up */}
+            {/* Pick up where you left off — flat list */}
+            <div>
+              <SectionHeader label="Pick up where you left off" seeAllHref="/activities" />
+              <div>
+                {recentItems.map((item, i) => (
+                  <Link
+                    key={i}
+                    href={item.href}
+                    className="flex items-center gap-3 py-3 cursor-pointer no-underline group"
+                  >
+                    <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-lg', recentColorMap[item.color] || 'bg-secondary')}>
+                      {item.emoji}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-medium text-foreground group-hover:underline">
+                        {item.title}
+                      </div>
+                      <div className="text-xs text-muted-foreground">
+                        {item.type} · {item.time}
+                      </div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
+            {/* Coming up — flat list, same style as pick up */}
             <div>
               <SectionHeader label="Coming up" />
-              <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
+              <div>
                 {upcomingEvents.map((ev, i) => {
                   const endsWithDue = ev.title.endsWith(' Due')
                   const activityName = endsWithDue ? ev.title.slice(0, -4) : ev.title
                   return (
-                  <Link key={i} href="/activities" className="no-underline">
-                  <div className="flex items-center gap-3 px-4 py-3 cursor-pointer group">
-                    <div className="flex-1 min-w-0">
-                      <div className="text-[13px] text-foreground truncate">
-                        {ev.emoji && <span className="mr-1">{ev.emoji}</span>}
-                        <span className="font-semibold group-hover:underline">{activityName}</span>
-                        {endsWithDue && <span className="font-normal text-muted-foreground"> Due</span>}
+                    <Link key={i} href="/activities" className="flex items-center gap-3 py-3 cursor-pointer no-underline group">
+                      <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0 text-lg', ev.type === 'assessment' ? 'bg-learning-peach/60' : ev.type === 'event' ? 'bg-learning-blue/60' : 'bg-learning-green/60')}>
+                        {ev.emoji}
                       </div>
-                      <div className="text-[11px] text-muted-foreground">
-                        {ev.className}
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm text-foreground truncate">
+                          <span className="font-medium group-hover:underline">{activityName}</span>
+                          {endsWithDue && <span className="font-normal text-muted-foreground"> Due</span>}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {ev.className}
+                        </div>
                       </div>
-                    </div>
-                    <span className={cn(
-                      'text-[11px] font-semibold flex-shrink-0',
-                      ev.urgent ? 'text-destructive' : 'text-muted-foreground'
-                    )}>
-                      {ev.date}
-                      {ev.urgent && <IconAlertCircle className="size-3 inline ml-0.5" stroke={1.75} />}
-                    </span>
-                  </div>
-                  </Link>
+                      <span className={cn(
+                        'text-[11px] font-semibold flex-shrink-0',
+                        ev.urgent ? 'text-destructive' : 'text-muted-foreground'
+                      )}>
+                        {ev.date}
+                        {ev.urgent && <IconAlertCircle className="size-3 inline ml-0.5" stroke={1.75} />}
+                      </span>
+                    </Link>
                   )
                 })}
-              </Card>
-            </div>
-
-            {/* Students needing attention */}
-            {studentsNeedingAttention.length > 0 && (
-              <div>
-                <SectionHeader label="Students to check in on" seeAllHref="/analytics" />
-                <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
-                  {studentsNeedingAttention.map((student, idx) => {
-                    const gradeLabel = idx === 0 ? 'D-' : idx === 1 ? 'Incomplete' : `${student.overallScore}%`
-                    return (
-                    <Link key={student.id} href="/analytics" className="no-underline">
-                    <div className="flex items-center gap-3 px-4 py-3 cursor-pointer group">
-                      {student.avatar ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img src={student.avatar} alt={student.name} className="w-8 h-8 rounded-full object-cover flex-shrink-0" />
-                      ) : (
-                        <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#3730A3] to-[#6366F1] text-white flex items-center justify-center text-[11px] font-semibold flex-shrink-0 ring-1 ring-sidebar-border">
-                          {student.initials}
-                        </div>
-                      )}
-                      <div className="flex-1 min-w-0">
-                        <div className="text-[13px] font-medium text-foreground group-hover:underline">{student.name}</div>
-                        <div className="text-[11px] text-muted-foreground">
-                          {student.areasOfGrowth?.[0] || 'Performance declining'}
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-1 text-destructive">
-                        <IconTrendingDown className="size-3" stroke={1.75} />
-                        <span className="text-xs font-semibold">{gradeLabel}</span>
-                      </div>
-                    </div>
-                    </Link>
-                    )
-                  })}
-                </Card>
               </div>
-            )}
+            </div>
           </div>
         </div>
       </div>
@@ -433,7 +397,7 @@ function AdminHomepage({ greeting, greetingEmoji, userName }: { greeting: string
         <div className="mb-24">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
-              {greeting}, {userName} {greetingEmoji}
+              {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky about school performance, generate reports..." className="focus-within:shadow-md" />
           </div>
@@ -611,7 +575,7 @@ function StudentHomepage({ greeting, greetingEmoji, userName }: { greeting: stri
         <div className="mb-24">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-2xl md:text-[28px] font-semibold text-foreground mb-5 tracking-tight">
-              {greeting}, {userName} {greetingEmoji}
+              {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." className="focus-within:shadow-md" />
           </div>
