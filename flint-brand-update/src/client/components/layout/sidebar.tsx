@@ -74,6 +74,7 @@ import {
 } from '@/common/constants'
 import { teacherGroups, studentGroups, adminGroups } from '@/common/mock-data'
 import { useRole } from '@/client/components/role-context'
+import { FlintLogo } from '@/client/components/icons/flint-logo'
 
 /* ── Icon lookup ── */
 const iconMap: Record<string, TablerIcon> = {
@@ -341,7 +342,7 @@ export function Sidebar({
               )}
             >
               <span className="flex items-center justify-center w-[18px] h-[18px] flex-shrink-0 text-sidebar-foreground/70">
-                <IconHelpCircle className="size-[18px]" stroke={1.75} />
+                <FlintLogo size={18} />
               </span>
               {!collapsed && <span>More Flint</span>}
             </button>

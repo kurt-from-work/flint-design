@@ -141,7 +141,7 @@
   --primary: var(--brand-dark);
   --primary-foreground: #FFFCF9;
   --secondary: #EBDAC8;
-  --secondary-hover: #F2E2D0;
+  --secondary-hover: #F7EDE2;
   --secondary-foreground: var(--brand-dark);
   --muted: #F0E4D4;
   --muted-foreground: var(--brand-brown);
@@ -195,7 +195,7 @@
   --destructive-foreground: #FFFEFB;
   --border: rgba(255, 255, 255, 0.1);
   --input: transparent;
-  --input-border: rgba(255, 255, 255, 0.15);
+  --input-border: var(--ui-gray-700);
   --input-background: #331C18;
   --input-focus: var(--ui-purple);
   --switch-background: #321314;
