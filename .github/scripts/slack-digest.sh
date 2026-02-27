@@ -80,7 +80,7 @@ gather_prs() {
   for repo in "${REPOS[@]}"; do
     local prs
     prs=$(gh api "repos/${ORG}/${repo}/pulls?state=open&per_page=20" \
-      --jq '.[] | "• #\(.number) \(.title) (@\(.user.login), \(.created_at | split("T")[0]))"' 2>/dev/null || echo "")
+      --jq '.[] | "• <\(.html_url)|#\(.number)> \(.title) (@\(.user.login), \(.created_at | split("T")[0]))"' 2>/dev/null || echo "")
 
     if [ -n "$prs" ]; then
       output+="*${repo}*\n${prs}\n\n"
@@ -109,8 +109,8 @@ gather_kanban() {
               ... on ProjectV2ItemFieldSingleSelectValue { name }
             }
             content {
-              ... on Issue { number title state }
-              ... on PullRequest { number title state }
+              ... on Issue { number title state repository { nameWithOwner } }
+              ... on PullRequest { number title state repository { nameWithOwner } }
               ... on DraftIssue { title }
             }
           }
@@ -131,7 +131,8 @@ gather_kanban() {
         status: (.fieldValueByName.name // "No Status"),
         number: (.content.number // null),
         title: (.content.title // "Draft"),
-        state: (.content.state // "DRAFT")
+        state: (.content.state // "DRAFT"),
+        repo: (.content.repository.nameWithOwner // null)
       }
   ]' 2>/dev/null || echo "[]"
 }
@@ -159,7 +160,9 @@ format_kanban() {
     local item_list
     item_list=$(echo "$kanban_json" | jq -r --arg s "$status" '
       .[] | select(.status == $s)
-      | if .number then "• #\(.number) \(.title)" else "• \(.title)" end
+      | if .number and .repo then "• <https://github.com/\(.repo)/issues/\(.number)|#\(.number)> \(.title)"
+        elif .number then "• #\(.number) \(.title)"
+        else "• \(.title)" end
     ')
     output+="*${status}* (${items})\n${item_list}\n\n"
   done <<< "$statuses"
@@ -179,7 +182,9 @@ compute_kanban_delta() {
   new_items=$(jq -n --argjson fri "$friday_json" --argjson mon "$monday_json" '
     ($fri | map(.id) | unique) as $fri_ids |
     [$mon[] | select(.id as $id | $fri_ids | index($id) | not)]
-    | .[] | if .number then "• #\(.number) \(.title) → \(.status)" else "• \(.title) → \(.status)" end
+    | .[] | if .number and .repo then "• <https://github.com/\(.repo)/issues/\(.number)|#\(.number)> \(.title) → \(.status)"
+      elif .number then "• #\(.number) \(.title) → \(.status)"
+      else "• \(.title) → \(.status)" end
   ' 2>/dev/null || echo "")
 
   # Status changes (same id, different status)
@@ -187,7 +192,9 @@ compute_kanban_delta() {
   moved_items=$(jq -n --argjson fri "$friday_json" --argjson mon "$monday_json" '
     ($fri | map({(.id): .status}) | add // {}) as $fri_map |
     [$mon[] | select($fri_map[.id] != null and $fri_map[.id] != .status)]
-    | .[] | if .number then "• #\(.number) \(.title): \($fri_map[.id] // "?") → \(.status)" else "• \(.title): \($fri_map[.id] // "?") → \(.status)" end
+    | .[] | if .number and .repo then "• <https://github.com/\(.repo)/issues/\(.number)|#\(.number)> \(.title): \($fri_map[.id] // "?") → \(.status)"
+      elif .number then "• #\(.number) \(.title): \($fri_map[.id] // "?") → \(.status)"
+      else "• \(.title): \($fri_map[.id] // "?") → \(.status)" end
   ' 2>/dev/null || echo "")
 
   # Removed items (in friday but not monday)
@@ -195,7 +202,9 @@ compute_kanban_delta() {
   removed_items=$(jq -n --argjson fri "$friday_json" --argjson mon "$monday_json" '
     ($mon | map(.id) | unique) as $mon_ids |
     [$fri[] | select(.id as $id | $mon_ids | index($id) | not)]
-    | .[] | if .number then "• #\(.number) \(.title)" else "• \(.title)" end
+    | .[] | if .number and .repo then "• <https://github.com/\(.repo)/issues/\(.number)|#\(.number)> \(.title)"
+      elif .number then "• #\(.number) \(.title)"
+      else "• \(.title)" end
   ' 2>/dev/null || echo "")
 
   if [ -n "$new_items" ]; then
