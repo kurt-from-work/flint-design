@@ -1,0 +1,71 @@
+name: Slack Digest
+
+on:
+  schedule:
+    # Friday 4pm CT (22:00 UTC during CST, 21:00 UTC during CDT)
+    - cron: "0 22 * * 5"
+    # Monday 8am CT (14:00 UTC during CST, 13:00 UTC during CDT)
+    - cron: "0 14 * * 1"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Digest mode"
+        required: true
+        type: choice
+        options:
+          - friday
+          - monday
+
+permissions:
+  actions: write
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.ORG_PAT }}
+      SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Detect mode
+        id: mode
+        run: |
+          if [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            echo "mode=${{ inputs.mode }}" >> "$GITHUB_OUTPUT"
+          elif [ "${{ github.event.schedule }}" = "0 22 * * 5" ]; then
+            echo "mode=friday" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=monday" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Download Friday kanban snapshot (Monday only)
+        if: steps.mode.outputs.mode == 'monday'
+        id: download
+        continue-on-error: true
+        run: |
+          # Find the most recent friday-kanban artifact
+          ARTIFACT_ID=$(gh api "repos/${{ github.repository }}/actions/artifacts?name=friday-kanban&per_page=1" \
+            --jq '.artifacts[0].id // empty')
+
+          if [ -n "$ARTIFACT_ID" ]; then
+            gh api "repos/${{ github.repository }}/actions/artifacts/${ARTIFACT_ID}/zip" > kanban-artifact.zip
+            unzip -o kanban-artifact.zip -d /tmp/friday-snapshot
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "found=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Run digest script
+        run: |
+          chmod +x .github/scripts/slack-digest.sh
+          .github/scripts/slack-digest.sh "${{ steps.mode.outputs.mode }}" "${{ steps.download.outputs.found }}"
+
+      - name: Upload kanban snapshot (Friday only)
+        if: steps.mode.outputs.mode == 'friday'
+        uses: actions/upload-artifact@v4
+        with:
+          name: friday-kanban
+          path: /tmp/kanban-snapshot.json
+          retention-days: 4
+          overwrite: true
