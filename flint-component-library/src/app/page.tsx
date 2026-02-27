@@ -21,6 +21,8 @@ import {
 } from "@tabler/icons-react";
 import type { TablerIcon } from "@tabler/icons-react";
 
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+
 const foundationPages: {
   name: string;
   description: string;
@@ -167,19 +169,37 @@ export default function Home() {
         </div>
       </div>
 
-      {/* Stack */}
-      <div className="rounded-lg border border-border bg-card p-5">
-        <h2 className="text-sm font-semibold mb-3">Stack</h2>
-        <div className="flex flex-wrap gap-2">
-          <Badge variant="outline">Next.js 16</Badge>
-          <Badge variant="outline">React 19</Badge>
-          <Badge variant="outline">TypeScript</Badge>
-          <Badge variant="outline">Tailwind CSS v4</Badge>
-          <Badge variant="outline">shadcn/ui</Badge>
-          <Badge variant="outline">Radix Primitives</Badge>
-          <Badge variant="outline">Tabler Icons</Badge>
-          <Badge variant="outline">CVA</Badge>
+      {/* Brand Gradient Banner */}
+      <div className="mt-2 relative mb-6 sm:mb-10">
+        <div
+          className="rounded-lg text-white relative"
+          style={{ background: "linear-gradient(135deg, #F05023 0%, #E11D48 70%, #9828D9 100%)" }}
+        >
+          <div className="p-6 pr-32 sm:pr-40 md:pr-44">
+            <h2 className="font-bold text-lg mb-1" style={{ fontFamily: "var(--font-display)" }}>
+              The Flint Brand
+            </h2>
+            <p className="text-white/80 text-sm mb-4">
+              Bold &amp; Energetic &middot; Warm &amp; Inviting &middot; Deep &amp; Grounded
+            </p>
+            <div className="flex flex-wrap gap-2">
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Next.js 16</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">TypeScript</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Tailwind CSS v4</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">shadcn/ui</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Radix Primitives</Badge>
+              <Badge className="bg-white/20 text-white border-white/30 hover:bg-white/30">Tabler Icons</Badge>
+            </div>
+          </div>
         </div>
+        {/* Sparky – anchored bottom-right of banner, popping out below */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={`${basePath}/sparky-pennant-clear.png`}
+          alt="Sparky mascot"
+          className="hidden sm:block absolute right-4 md:right-6 bottom-0 w-[117px] md:w-[135px] lg:w-[155px] object-contain drop-shadow-lg"
+          style={{ transform: "translateY(calc(30% - 20px))" }}
+        />
       </div>
     </ShowcaseLayout>
   );
