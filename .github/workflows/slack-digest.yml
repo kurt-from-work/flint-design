@@ -17,6 +17,7 @@ on:
           - monday
 
 permissions:
+  contents: read
   actions: write
 
 jobs:
