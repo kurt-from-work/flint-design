@@ -38,6 +38,27 @@ export default function ButtonsPage() {
         for primary actions to ghost for minimal chrome.
       </p>
 
+      <ShowcaseSection title="Button Variants" description="Core button styles for different levels of emphasis.">
+        <div className="flex flex-wrap gap-3">
+          <Button>Default</Button>
+          <Button variant="brand">Brand</Button>
+          <Button variant="secondary">Secondary</Button>
+          <Button variant="outline">Outline</Button>
+          <Button variant="ghost">Ghost</Button>
+          <Button variant="destructive">Destructive</Button>
+        </div>
+        <div className="pt-4 border-t border-border mt-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-xs text-muted-foreground">
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">default</code> — Dark fill, primary action (most pages)</p>
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">brand</code> — Orange fill, hero CTA only</p>
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">secondary</code> — Subtle fill, secondary actions</p>
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">outline</code> — Border only, tertiary actions</p>
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">ghost</code> — No border, minimal chrome</p>
+            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">destructive</code> — Red, delete/remove actions</p>
+          </div>
+        </div>
+      </ShowcaseSection>
+
       <ShowcaseSection
         title="Brand Action"
         description="Orange brand button for the single most important CTA on a page. Use sparingly."
@@ -60,27 +81,6 @@ export default function ButtonsPage() {
           <p className="text-xs font-mono text-muted-foreground/60">
             variant=&quot;brand&quot; — bg-primary (#E84530), white text
           </p>
-        </div>
-      </ShowcaseSection>
-
-      <ShowcaseSection title="Button Variants" description="Core button styles for different levels of emphasis.">
-        <div className="flex flex-wrap gap-3">
-          <Button>Default</Button>
-          <Button variant="brand">Brand</Button>
-          <Button variant="secondary">Secondary</Button>
-          <Button variant="outline">Outline</Button>
-          <Button variant="ghost">Ghost</Button>
-          <Button variant="destructive">Destructive</Button>
-        </div>
-        <div className="pt-4 border-t border-border mt-6">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-1 text-xs text-muted-foreground">
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">default</code> — Dark fill, primary action (most pages)</p>
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">brand</code> — Orange fill, hero CTA only</p>
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">secondary</code> — Subtle fill, secondary actions</p>
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">outline</code> — Border only, tertiary actions</p>
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">ghost</code> — No border, minimal chrome</p>
-            <p><code className="bg-secondary px-1 py-0.5 rounded text-[11px]">destructive</code> — Red, delete/remove actions</p>
-          </div>
         </div>
       </ShowcaseSection>
 

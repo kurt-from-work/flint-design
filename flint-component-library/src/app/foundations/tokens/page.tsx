@@ -26,7 +26,7 @@ const tokenLayers = [
     examples: [
       { token: "--background", value: "#FEFCF9 / #1C1618" },
       { token: "--primary", value: "#E84530 / #F05A3E" },
-      { token: "--card", value: "#FFFFFF / #2E2528" },
+      { token: "--card", value: "#FFFFFF / #251E20" },
       { token: "--muted-foreground", value: "#5C5650 / #B0A89F" },
     ],
   },
@@ -177,7 +177,7 @@ export default function TokensPage() {
               <div className="font-mono text-xs space-y-0.5">
                 <p>--background: <span className="text-muted-foreground">#1C1618</span></p>
                 <p>--foreground: <span className="text-muted-foreground">#F5F0EB</span></p>
-                <p>--card: <span className="text-muted-foreground">#2E2528</span></p>
+                <p>--card: <span className="text-muted-foreground">#251E20</span></p>
               </div>
             </div>
           </div>

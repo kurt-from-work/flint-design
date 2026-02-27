@@ -201,13 +201,13 @@ const themePairings = [
   },
   {
     token: "border",
-    light: { label: "Warm Border", hex: "#E5DED6", var: "" },
-    dark: { label: "Dark Border", hex: "#4A3A35", var: "" },
+    light: { label: "Warm Border", hex: "rgba(54,52,46,0.10)", var: "" },
+    dark: { label: "Dark Border", hex: "rgba(255,245,235,0.08)", var: "" },
   },
   {
     token: "input-border",
-    light: { label: "Input Border", hex: "#9B9488", var: "ui-gray-400" },
-    dark: { label: "Input Border", hex: "#9B9488", var: "ui-gray-400" },
+    light: { label: "Input Border", hex: "rgba(54,52,46,0.30)", var: "" },
+    dark: { label: "Input Border", hex: "rgba(255,245,235,0.25)", var: "" },
   },
   {
     token: "sidebar",
@@ -221,8 +221,8 @@ const themePairings = [
   },
   {
     token: "sidebar-accent",
-    light: { label: "Sidebar Accent", hex: "#F5EDE4", var: "" },
-    dark: { label: "Dark Card", hex: "#2E2528", var: "" },
+    light: { label: "Sidebar Accent", hex: "rgba(120,60,46,0.10)", var: "" },
+    dark: { label: "Sidebar Accent", hex: "rgba(200,140,120,0.09)", var: "" },
   },
   {
     token: "sidebar-accent-foreground",
