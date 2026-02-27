@@ -1,22 +1,21 @@
 /**
- * @migration PageHeader
- * @replaces Mantine Group + Mantine Title + custom header layouts
- * @changes
- *   - Mantine Group → flex div with justify-between
- *   - Mantine Title → h1/h2 with Tailwind text utilities + GT Super font
- *   - Mantine Breadcrumbs → shadcn Breadcrumb (see Breadcrumb component docs)
- *   - Mantine ActionIcon → Button variant="ghost" size="icon"
- * @tokens
- *   - text-foreground for headings
- *   - font-display for GT Super Display headings (--font-gt-super)
- *   - border-b border-border for bottom separator
+ * v2 PageHeader — Title, breadcrumbs, description, action slot
  */
 
+import Link from 'next/link'
+import { IconChevronRight } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
+
+interface Breadcrumb {
+  label: string
+  href?: string
+}
 
 interface PageHeaderProps {
   title: string
   description?: string
+  breadcrumbs?: Breadcrumb[]
+  /** Right-side action slot (buttons, dropdowns, etc.) */
   children?: React.ReactNode
   className?: string
   /** If true, renders title in display font (GT Super) */
@@ -26,12 +25,39 @@ interface PageHeaderProps {
 export function PageHeader({
   title,
   description,
+  breadcrumbs,
   children,
   className,
   displayFont = false,
 }: PageHeaderProps) {
   return (
-    <div className={cn('px-6 py-5 md:px-8', className)}>
+    <header className={cn('px-6 pt-6 pb-4 md:px-8 md:pt-8', className)}>
+      {/* Breadcrumbs */}
+      {breadcrumbs && breadcrumbs.length > 0 && (
+        <nav aria-label="Breadcrumb" className="mb-2">
+          <ol className="flex items-center gap-1 text-sm text-muted-foreground">
+            {breadcrumbs.map((crumb, i) => (
+              <li key={i} className="flex items-center gap-1">
+                {i > 0 && (
+                  <IconChevronRight className="size-3.5" aria-hidden="true" stroke={1.75} />
+                )}
+                {crumb.href ? (
+                  <Link
+                    href={crumb.href}
+                    className="hover:text-foreground transition-colors no-underline text-muted-foreground"
+                  >
+                    {crumb.label}
+                  </Link>
+                ) : (
+                  <span className="text-foreground font-medium">{crumb.label}</span>
+                )}
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )}
+
+      {/* Title row */}
       <div className="flex items-center justify-between gap-4">
         <div className="min-w-0">
           <h1
@@ -50,6 +76,6 @@ export function PageHeader({
           <div className="flex items-center gap-2 flex-shrink-0">{children}</div>
         )}
       </div>
-    </div>
+    </header>
   )
 }

@@ -25,6 +25,9 @@ export interface Activity {
   creatorAvatar: string | null;
   createdAt: string;
   groupName?: string;
+  groupEmoji?: string;
+  assignmentLabel?: string;
+  assignmentVariant?: 'blue' | 'green';
   visibility: 'unlisted' | 'open' | 'private';
   sessionCount: number;
   chatPreview: string;
@@ -203,4 +206,49 @@ export interface SparkyRecommendation {
   subject: string;
   difficulty: 'easy' | 'medium' | 'hard';
   estimatedTime: string;
+}
+
+// ---------------------------------------------------------------------------
+// Additional types for full page migration
+// ---------------------------------------------------------------------------
+
+/** A calendar event (assignment due date, meeting, etc.). */
+export interface CalendarEvent {
+  id: string;
+  title: string;
+  date: string;
+  classId?: string;
+  type: 'assignment' | 'event' | 'meeting';
+}
+
+/** A bulletin board announcement. */
+export interface BulletinPost {
+  id: string;
+  title: string;
+  content: string;
+  author: string;
+  authorAvatar?: string;
+  createdAt: string;
+  pinned?: boolean;
+}
+
+/** A library of curated activities. */
+export interface LibraryItem {
+  id: string;
+  title: string;
+  subject: string;
+  description: string;
+  activityCount: number;
+  author: string;
+  popularity: number;
+}
+
+/** A notification in the notification feed. */
+export interface Notification {
+  id: string;
+  avatars: string[];
+  boldText: string;
+  text: string;
+  time: string;
+  read: boolean;
 }

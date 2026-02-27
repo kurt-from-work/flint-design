@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { IconAlertTriangle, IconBulb, IconConfetti, IconArrowRight } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
+import { GradientIcon } from '@/client/components/ui/gradient-icon'
 import type { InsightData } from '@/common/types'
 
 interface InsightCardProps {
@@ -13,61 +14,51 @@ interface InsightCardProps {
 const typeConfig = {
   'needs-attention': {
     icon: IconAlertTriangle,
-    bgClass: 'bg-card border border-border',
-    iconClass: 'text-destructive bg-destructive/10',
-    badgeClass: 'bg-destructive/10 text-destructive',
-    badgeLabel: 'Needs attention',
+    bgClass: 'bg-status-red/[0.02] border border-border',
+    gradientFrom: '#BE123C',
+    gradientTo: '#E94060',
   },
   opportunity: {
     icon: IconBulb,
-    bgClass: 'bg-card border border-border',
-    iconClass: 'text-ui-blue bg-ui-blue/10',
-    badgeClass: 'bg-ui-blue/10 text-ui-blue',
-    badgeLabel: 'Opportunity',
+    bgClass: 'bg-status-blue/[0.02] border border-border',
+    gradientFrom: '#5658F1',
+    gradientTo: '#818CF8',
   },
   celebration: {
     icon: IconConfetti,
-    bgClass: 'bg-card border border-border',
-    iconClass: 'text-ui-green bg-ui-green/10',
-    badgeClass: 'bg-ui-green/10 text-ui-green',
-    badgeLabel: 'Celebration',
+    bgClass: 'bg-status-green/[0.02] border border-border',
+    gradientFrom: '#0D9488',
+    gradientTo: '#5EEAD4',
   },
 }
 
 export function InsightCard({ insight, className }: InsightCardProps) {
   const config = typeConfig[insight.type]
-  const Icon = config.icon
 
   const content = (
     <div className={cn(
-      'rounded-xl border p-4 transition-all group',
+      'rounded-xl border p-4 group',
       insight.actionHref
-        ? 'cursor-pointer hover:shadow-lg dark:hover:border-[rgba(255,255,255,0.18)]'
-        : '',
+        ? 'cursor-pointer hover:border-border-hover transition-[border-color] duration-normal ease-default'
+        : 'transition-colors',
       config.bgClass,
       className
     )}>
-      <div className="flex gap-3">
-        <div className={cn('w-9 h-9 rounded-lg flex items-center justify-center flex-shrink-0', config.iconClass)}>
-          <Icon className="size-[18px]" stroke={1.75} />
-        </div>
+      <div className="flex items-start gap-3">
+        <GradientIcon
+          icon={config.icon}
+          from={config.gradientFrom}
+          to={config.gradientTo}
+          size={22}
+          className="mt-0.5"
+        />
         <div className="flex-1 min-w-0">
-          <div className="flex items-center gap-2 mb-1">
-            <span className={cn('text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded', config.badgeClass)}>
-              {config.badgeLabel}
-            </span>
-            {insight.priority === 'high' && (
-              <span className="text-[11px] font-semibold uppercase tracking-wider px-1.5 py-0.5 rounded bg-ui-orange/10 text-ui-orange">
-                High priority
-              </span>
-            )}
-          </div>
           <h3 className="text-sm font-semibold text-foreground mb-1">{insight.title}</h3>
-          <p className="text-[13px] text-muted-foreground leading-relaxed mb-2">{insight.description}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed mb-2">{insight.description}</p>
           {insight.actionLabel && (
-            <span className="inline-flex items-center gap-1 text-[13px] font-semibold text-primary group-hover:underline">
+            <span className="inline-flex items-center gap-1 text-sm font-semibold text-foreground">
               {insight.actionLabel}
-              <IconArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" stroke={1.75} />
+              <IconArrowRight className="size-3.5" stroke={1.75} />
             </span>
           )}
         </div>

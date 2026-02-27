@@ -58,7 +58,7 @@ export function DashboardCard({
           <span
             className={cn(
               'text-xs font-medium',
-              trend.value >= 0 ? 'text-ui-green' : 'text-ui-red'
+              trend.value >= 0 ? 'text-status-green' : 'text-status-red'
             )}
           >
             {trend.value >= 0 ? '+' : ''}

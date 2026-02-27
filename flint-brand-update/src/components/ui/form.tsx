@@ -1,167 +1,164 @@
 "use client"
 
 import * as React from "react"
-import type { Label as LabelPrimitive } from "radix-ui"
-import { Slot } from "radix-ui"
-import {
-  Controller,
-  FormProvider,
-  useFormContext,
-  useFormState,
-  type ControllerProps,
-  type FieldPath,
-  type FieldValues,
-} from "react-hook-form"
-
-import { cn } from "@/lib/utils"
 import { Label } from "@/components/ui/label"
+import { cn } from "@/lib/utils"
 
-const Form = FormProvider
+/* ─────────────────────────────────────────────────────
+   Flint Form primitives — presentational only.
 
-type FormFieldContextValue<
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
-> = {
-  name: TName
+   These wrappers associate a Label + Control + Error message
+   via aria-describedby so screen readers announce errors.
+   No form library required — works with plain React state,
+   react-hook-form, or any validation approach.
+
+   Usage:
+     <FormField>
+       <FormLabel>Email</FormLabel>
+       <FormControl>
+         <Input aria-invalid={!!error} />
+       </FormControl>
+       <FormMessage>{error}</FormMessage>
+       <FormDescription>We'll never share your email.</FormDescription>
+     </FormField>
+   ───────────────────────────────────────────────────── */
+
+const FormFieldContext = React.createContext<{
+  id: string
+  messageId: string
+  descriptionId: string
+} | null>(null)
+
+function useFormField() {
+  const ctx = React.useContext(FormFieldContext)
+  if (!ctx) throw new Error("useFormField must be used within <FormField>")
+  return ctx
 }
 
-const FormFieldContext = React.createContext<FormFieldContextValue>(
-  {} as FormFieldContextValue
-)
-
-const FormField = <
-  TFieldValues extends FieldValues = FieldValues,
-  TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
->({
+/**
+ * FormField — wraps a label + control + message group.
+ * Auto-generates IDs for aria-describedby association.
+ */
+function FormField({
+  className,
+  children,
   ...props
-}: ControllerProps<TFieldValues, TName>) => {
+}: React.ComponentProps<"div">) {
+  const id = React.useId()
+  const ctx = React.useMemo(
+    () => ({
+      id,
+      messageId: `${id}-message`,
+      descriptionId: `${id}-description`,
+    }),
+    [id]
+  )
+
   return (
-    <FormFieldContext.Provider value={{ name: props.name }}>
-      <Controller {...props} />
+    <FormFieldContext.Provider value={ctx}>
+      <div
+        data-slot="form-field"
+        className={cn("grid gap-2", className)}
+        {...props}
+      >
+        {children}
+      </div>
     </FormFieldContext.Provider>
   )
 }
 
-const useFormField = () => {
-  const fieldContext = React.useContext(FormFieldContext)
-  const itemContext = React.useContext(FormItemContext)
-  const { getFieldState } = useFormContext()
-  const formState = useFormState({ name: fieldContext.name })
-  const fieldState = getFieldState(fieldContext.name, formState)
-
-  if (!fieldContext) {
-    throw new Error("useFormField should be used within <FormField>")
-  }
-
-  const { id } = itemContext
-
-  return {
-    id,
-    name: fieldContext.name,
-    formItemId: `${id}-form-item`,
-    formDescriptionId: `${id}-form-item-description`,
-    formMessageId: `${id}-form-item-message`,
-    ...fieldState,
-  }
-}
-
-type FormItemContextValue = {
-  id: string
-}
-
-const FormItemContext = React.createContext<FormItemContextValue>(
-  {} as FormItemContextValue
-)
-
-function FormItem({ className, ...props }: React.ComponentProps<"div">) {
-  const id = React.useId()
-
-  return (
-    <FormItemContext.Provider value={{ id }}>
-      <div
-        data-slot="form-item"
-        className={cn("grid gap-2", className)}
-        {...props}
-      />
-    </FormItemContext.Provider>
-  )
-}
-
+/**
+ * FormLabel — renders a <Label> linked to the control via htmlFor.
+ */
 function FormLabel({
   className,
   ...props
-}: React.ComponentProps<typeof LabelPrimitive.Root>) {
-  const { error, formItemId } = useFormField()
+}: React.ComponentProps<typeof Label>) {
+  const { id } = useFormField()
 
   return (
     <Label
       data-slot="form-label"
-      data-error={!!error}
-      className={cn("data-[error=true]:text-destructive", className)}
-      htmlFor={formItemId}
+      htmlFor={id}
+      className={cn(className)}
       {...props}
     />
   )
 }
 
-function FormControl({ ...props }: React.ComponentProps<typeof Slot.Root>) {
-  const { error, formItemId, formDescriptionId, formMessageId } = useFormField()
+/**
+ * FormControl — wraps the input element and injects id + aria attributes.
+ * Expects a single child element (Input, Select, Textarea, etc.)
+ */
+function FormControl({
+  children,
+  ...props
+}: React.ComponentProps<"div">) {
+  const { id, messageId, descriptionId } = useFormField()
 
-  return (
-    <Slot.Root
-      data-slot="form-control"
-      id={formItemId}
-      aria-describedby={
-        !error
-          ? `${formDescriptionId}`
-          : `${formDescriptionId} ${formMessageId}`
-      }
-      aria-invalid={!!error}
-      {...props}
-    />
-  )
+  // Clone the child element to inject id and aria-describedby
+  const child = React.Children.only(children) as React.ReactElement<
+    Record<string, unknown>
+  >
+  const cloned = React.cloneElement(child, {
+    id,
+    "aria-describedby": `${descriptionId} ${messageId}`,
+    ...child.props,
+  })
+
+  return <>{cloned}</>
 }
 
-function FormDescription({ className, ...props }: React.ComponentProps<"p">) {
-  const { formDescriptionId } = useFormField()
+/**
+ * FormDescription — hint text below the input.
+ */
+function FormDescription({
+  className,
+  ...props
+}: React.ComponentProps<"p">) {
+  const { descriptionId } = useFormField()
 
   return (
     <p
       data-slot="form-description"
-      id={formDescriptionId}
-      className={cn("text-muted-foreground text-sm", className)}
+      id={descriptionId}
+      className={cn("text-muted-foreground text-xs", className)}
       {...props}
     />
   )
 }
 
-function FormMessage({ className, ...props }: React.ComponentProps<"p">) {
-  const { error, formMessageId } = useFormField()
-  const body = error ? String(error?.message ?? "") : props.children
+/**
+ * FormMessage — error or validation message.
+ * Only renders when children are provided (truthy).
+ */
+function FormMessage({
+  className,
+  children,
+  ...props
+}: React.ComponentProps<"p">) {
+  const { messageId } = useFormField()
 
-  if (!body) {
-    return null
-  }
+  if (!children) return null
 
   return (
     <p
       data-slot="form-message"
-      id={formMessageId}
-      className={cn("text-destructive text-sm", className)}
+      id={messageId}
+      role="alert"
+      className={cn("text-destructive text-xs font-medium", className)}
       {...props}
     >
-      {body}
+      {children}
     </p>
   )
 }
 
 export {
-  useFormField,
-  Form,
-  FormItem,
+  FormField,
   FormLabel,
   FormControl,
   FormDescription,
   FormMessage,
-  FormField,
+  useFormField,
 }

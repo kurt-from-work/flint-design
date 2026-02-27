@@ -1,23 +1,14 @@
 /**
- * @migration ActivityDetailPage (Activity Overview)
- * @replaces Mantine Container + Mantine Paper + Mantine Table + Mantine Badge + Mantine Tabs
- * @changes
- *   - Mantine Paper → bg-card div for sections
- *   - Mantine Table → shadcn Table
- *   - Mantine Badge → shadcn Badge for status indicators
- *   - "Needs attention" LIVE badge → Badge variant="destructive" with pulse animation
- * @tokens
- *   - bg-card / border-border for section cards
- *   - bg-ui-red/10 text-ui-red for "Needs attention" indicator
- *   - bg-ui-green/10 text-ui-green for "Active" status
+ * v2 Activity Overview — Metric cards, sessions table, status badges
  */
 
 'use client'
 
 import Link from 'next/link'
-import { IconArrowLeft, IconSettings, IconChartBar, IconUsers, IconAlertCircle, IconExternalLink } from '@tabler/icons-react'
+import { IconArrowLeft, IconSettings, IconUsers, IconAlertCircle, IconExternalLink } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
+import { Card } from '@/components/ui/card'
 import {
   Table,
   TableBody,
@@ -27,7 +18,6 @@ import {
   TableRow,
 } from '@/components/ui/table'
 import { ContentArea } from '@/client/components/layout/content-area'
-import { DashboardCard } from '@/client/components/cards/dashboard-card'
 import { mockActivities } from '@/common/mock-data'
 
 /* Mock session data */
@@ -40,7 +30,7 @@ const mockSessions = [
 ]
 
 export default function ActivityDetailPage() {
-  const activity = mockActivities[0] // French Daily Routines Flashcards
+  const activity = mockActivities[0]
 
   return (
     <div>
@@ -68,7 +58,7 @@ export default function ActivityDetailPage() {
             </div>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <Button variant="outline" size="sm" asChild>
+            <Button variant="secondary" size="sm" asChild>
               <Link href={`/activities/${activity.id}/settings`} className="gap-1.5">
                 <IconSettings className="size-3.5" stroke={1.75} />
                 <span className="hidden sm:inline">Edit</span>
@@ -82,33 +72,33 @@ export default function ActivityDetailPage() {
         </div>
       </div>
 
-      <ContentArea className="py-5">
+      <ContentArea className="py-5 animate-fade-up">
         {/* Metrics */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
-          <DashboardCard
-            title="Total Sessions"
-            value={activity.sessionCount}
-            icon={<IconUsers className="size-4" stroke={1.75} />}
-          />
-          <DashboardCard
-            title="Active Now"
-            value="3"
-            icon={<IconChartBar className="size-4" stroke={1.75} />}
-          />
-          <DashboardCard
-            title="Avg. Duration"
-            value="9m 12s"
-          />
-          <DashboardCard
-            title="Completion Rate"
-            value="82%"
-            trend={{ value: 5, label: 'vs last week' }}
-          />
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-5">
+          <Card>
+            <p className="text-xs text-muted-foreground font-medium">Total Sessions</p>
+            <p className="text-3xl font-bold text-foreground tracking-tight">{activity.sessionCount}</p>
+          </Card>
+          <Card>
+            <p className="text-xs text-muted-foreground font-medium">Active Now</p>
+            <p className="text-3xl font-bold text-foreground tracking-tight">3</p>
+          </Card>
+          <Card>
+            <p className="text-xs text-muted-foreground font-medium">Avg. Duration</p>
+            <p className="text-3xl font-bold text-foreground tracking-tight">9m 12s</p>
+          </Card>
+          <Card>
+            <div className="flex items-center justify-between">
+              <p className="text-xs text-muted-foreground font-medium">Completion Rate</p>
+              <span className="text-xs text-status-green font-medium">+5%</span>
+            </div>
+            <p className="text-3xl font-bold text-foreground tracking-tight">82%</p>
+          </Card>
         </div>
 
         {/* Activity analysis */}
-        <div className="bg-card border border-border rounded-xl p-5 mb-6">
-          <div className="flex items-center justify-between mb-3">
+        <Card className="mb-5">
+          <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-foreground">Activity Analysis</h2>
             <Badge variant="outline" className="text-xs">
               AI-generated
@@ -119,19 +109,19 @@ export default function ActivityDetailPage() {
             Consider adding more guided practice for forming complete sentences.
             Engagement is highest during the first 5 minutes, then drops significantly — shorter sessions with varied question types may help retention.
           </p>
-        </div>
+        </Card>
 
         {/* Needs attention alert */}
-        <div className="bg-ui-red/5 border border-ui-red/20 rounded-xl p-4 mb-6 flex items-start gap-3">
-          <IconAlertCircle className="size-5 text-ui-red flex-shrink-0 mt-0.5" stroke={1.75} />
+        <div className="bg-status-red/5 border border-status-red/20 rounded-xl p-4 mb-5 flex items-start gap-3">
+          <IconAlertCircle className="size-5 text-status-red flex-shrink-0 mt-0.5" stroke={1.75} />
           <div>
             <div className="flex items-center gap-2 mb-1">
               <p className="text-sm font-semibold text-foreground">Needs attention</p>
               <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ui-red opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-ui-red" />
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-status-red opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-status-red" />
               </span>
-              <span className="text-[10px] text-ui-red font-medium uppercase tracking-wider">LIVE</span>
+              <span className="text-[0.625rem] text-status-red font-medium uppercase tracking-wider">LIVE</span>
             </div>
             <p className="text-sm text-muted-foreground">
               1 student session may need your review — Rachel Chen appears to be off-topic.
@@ -140,8 +130,8 @@ export default function ActivityDetailPage() {
         </div>
 
         {/* Sessions table */}
-        <div className="bg-card border border-border rounded-xl overflow-hidden">
-          <div className="px-5 py-3 border-b border-border">
+        <Card className="p-0 gap-0 overflow-hidden">
+          <div className="px-4 py-3 border-b border-border">
             <h2 className="text-sm font-semibold text-foreground">Recent Sessions</h2>
           </div>
           <div className="overflow-x-auto">
@@ -161,7 +151,7 @@ export default function ActivityDetailPage() {
                     <TableCell className="font-medium">
                       <div>
                         {session.student}
-                        <p className="text-[10px] text-muted-foreground sm:hidden">
+                        <p className="text-[0.625rem] text-muted-foreground sm:hidden">
                           {session.duration} · {session.messages} msgs
                         </p>
                       </div>
@@ -178,17 +168,17 @@ export default function ActivityDetailPage() {
                     <TableCell className="hidden md:table-cell">{session.messages}</TableCell>
                     <TableCell>
                       {session.status === 'completed' && (
-                        <Badge variant="secondary" className="text-xs bg-ui-green/10 text-ui-green border-0">
+                        <Badge variant="success">
                           Completed
                         </Badge>
                       )}
                       {session.status === 'active' && (
-                        <Badge variant="secondary" className="text-xs bg-ui-blue/10 text-ui-blue border-0">
+                        <Badge variant="warning">
                           Active
                         </Badge>
                       )}
                       {session.status === 'needs_attention' && (
-                        <Badge variant="secondary" className="text-xs bg-ui-red/10 text-ui-red border-0">
+                        <Badge variant="danger">
                           Needs attention
                         </Badge>
                       )}
@@ -198,7 +188,7 @@ export default function ActivityDetailPage() {
               </TableBody>
             </Table>
           </div>
-        </div>
+        </Card>
       </ContentArea>
     </div>
   )

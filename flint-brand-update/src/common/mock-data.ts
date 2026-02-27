@@ -5,10 +5,14 @@
 import type {
   Activity,
   BeaconActivity,
+  BrainstormConversation,
+  BulletinPost,
+  CalendarEvent,
   ChatItem,
   GradebookEntry,
   GroupItem,
   InsightData,
+  LibraryItem,
   MemberItem,
   MetricData,
   NotificationItem,
@@ -32,6 +36,10 @@ export const mockActivities: Activity[] = [
     creatorAvatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face',
     createdAt: '2025-04-12T14:30:00Z',
+    groupName: 'French 2',
+    groupEmoji: '🇫🇷',
+    assignmentLabel: 'Assigned · Due in 3 days',
+    assignmentVariant: 'blue',
     visibility: 'open',
     sessionCount: 42,
     chatPreview: 'Translate "Je me brosse les dents" into English.',
@@ -60,6 +68,9 @@ export const mockActivities: Activity[] = [
     creatorAvatar: null,
     createdAt: '2025-04-01T11:00:00Z',
     groupName: '6th Grade Math',
+    groupEmoji: '📐',
+    assignmentLabel: 'Assigned · Open',
+    assignmentVariant: 'blue',
     visibility: 'open',
     sessionCount: 87,
     chatPreview:
@@ -89,6 +100,10 @@ export const mockActivities: Activity[] = [
     creatorAvatar:
       'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face',
     createdAt: '2025-01-20T08:30:00Z',
+    groupName: 'Honors Chemistry 10',
+    groupEmoji: '⚗️',
+    assignmentLabel: 'Ready for review',
+    assignmentVariant: 'green',
     visibility: 'private',
     sessionCount: 56,
     chatPreview:
@@ -1062,4 +1077,143 @@ export const searchCategories: string[] = [
   'World Lang',
   'Arts',
   'Physical Ed',
+];
+
+// ---------------------------------------------------------------------------
+// Brainstorm Conversations
+// ---------------------------------------------------------------------------
+
+// ---------------------------------------------------------------------------
+// Calendar events
+// ---------------------------------------------------------------------------
+
+export const mockCalendarEvents: CalendarEvent[] = [
+  { id: 'ce-1', title: 'Stoichiometry Quiz', date: '2025-04-03', classId: 'honors-chemistry-10', type: 'assignment' },
+  { id: 'ce-2', title: 'Lab Report Due', date: '2025-04-07', classId: 'honors-biology-10', type: 'assignment' },
+  { id: 'ce-3', title: 'Science Dept Meeting', date: '2025-04-08', type: 'meeting' },
+  { id: 'ce-4', title: 'AP Chemistry Exam Prep', date: '2025-04-10', classId: 'ap-chemistry-11', type: 'assignment' },
+  { id: 'ce-5', title: 'Parent-Teacher Conference', date: '2025-04-14', type: 'event' },
+  { id: 'ce-6', title: 'Biology Field Trip', date: '2025-04-16', classId: 'biology-9', type: 'event' },
+  { id: 'ce-7', title: 'Mid-term Grades Due', date: '2025-04-18', type: 'assignment' },
+  { id: 'ce-8', title: 'Faculty PD Day', date: '2025-04-21', type: 'event' },
+  { id: 'ce-9', title: 'Cell Division Test', date: '2025-04-22', classId: 'honors-biology-10', type: 'assignment' },
+  { id: 'ce-10', title: 'AP Bio Review Session', date: '2025-04-24', classId: 'ap-biology-11', type: 'event' },
+  { id: 'ce-11', title: 'Periodic Table Quiz', date: '2025-04-28', classId: 'honors-chemistry-10', type: 'assignment' },
+  { id: 'ce-12', title: 'Spring Assembly', date: '2025-04-30', type: 'event' },
+];
+
+// ---------------------------------------------------------------------------
+// Libraries
+// ---------------------------------------------------------------------------
+
+export const mockLibraries: LibraryItem[] = [
+  { id: 'lib-1', title: 'Chemistry Fundamentals', subject: 'Chemistry', description: 'Core concepts from atomic structure to chemical bonding. Perfect for introductory and honors chemistry courses.', activityCount: 18, author: 'Max Medina', popularity: 142 },
+  { id: 'lib-2', title: 'Biology Lab Collection', subject: 'Biology', description: 'Hands-on lab activities covering cell biology, genetics, ecology, and evolution.', activityCount: 24, author: 'Max Medina', popularity: 98 },
+  { id: 'lib-3', title: 'AP Science Prep Bundle', subject: 'Science', description: 'Comprehensive review activities for AP Chemistry and AP Biology exams.', activityCount: 32, author: 'Flint Team', popularity: 256 },
+  { id: 'lib-4', title: 'Science Writing Skills', subject: 'Science', description: 'Activities focused on scientific writing, lab reports, and data analysis communication.', activityCount: 12, author: 'Dr. Louise Grant', popularity: 67 },
+  { id: 'lib-5', title: 'STEM Problem Solving', subject: 'STEM', description: 'Cross-disciplinary problem-solving challenges integrating math, science, and engineering.', activityCount: 15, author: 'Ms. Rachel Kim', popularity: 89 },
+];
+
+// ---------------------------------------------------------------------------
+// Brainstorms
+// ---------------------------------------------------------------------------
+
+export const mockBrainstorms: BrainstormConversation[] = [
+  {
+    id: 'bs-1',
+    title: 'Stoichiometry Lesson Ideas',
+    preview: 'I need ideas for teaching stoichiometry in a way that connects to real-world applications.',
+    updatedAt: '2026-02-25T14:30:00Z',
+    messageCount: 8,
+  },
+  {
+    id: 'bs-2',
+    title: 'Lab Safety Scenarios',
+    preview: 'Help me create realistic lab safety scenarios that students can practice responding to.',
+    updatedAt: '2026-02-24T10:15:00Z',
+    messageCount: 12,
+  },
+  {
+    id: 'bs-3',
+    title: 'Periodic Table Game',
+    preview: 'Can we brainstorm a competitive game that helps students memorize element properties?',
+    updatedAt: '2026-02-23T16:00:00Z',
+    messageCount: 6,
+  },
+  {
+    id: 'bs-4',
+    title: 'Biology Field Trip Plans',
+    preview: 'Planning a field trip to the marine biology center. Need activity ideas for before, during, and after.',
+    updatedAt: '2026-02-22T09:00:00Z',
+    messageCount: 10,
+  },
+  {
+    id: 'bs-5',
+    title: 'Differentiated Homework',
+    preview: 'How can I create tiered homework assignments that challenge advanced students without overwhelming struggling ones?',
+    updatedAt: '2026-02-20T11:45:00Z',
+    messageCount: 14,
+  },
+  {
+    id: 'bs-6',
+    title: 'Parent Conference Prep',
+    preview: 'Help me prepare talking points for upcoming parent-teacher conferences about student progress.',
+    updatedAt: '2026-02-18T13:30:00Z',
+    messageCount: 5,
+  },
+];
+
+// ---------------------------------------------------------------------------
+// Bulletin Board Posts
+// ---------------------------------------------------------------------------
+
+export const mockBulletinPosts: BulletinPost[] = [
+  {
+    id: 'bp-1',
+    title: 'Spring Science Fair — March 15',
+    content: 'All students are encouraged to submit their science fair projects by March 10. Setup begins at 8 AM on the 15th in the main gymnasium. Judges from local universities will attend.',
+    author: 'Hanlin Charleston',
+    createdAt: '2026-02-25T08:00:00Z',
+    pinned: true,
+  },
+  {
+    id: 'bp-2',
+    title: 'Professional Development Day — No Classes Feb 28',
+    content: 'Reminder: Friday February 28 is a teacher professional development day. No student classes will be held. Faculty should report to the auditorium by 8:30 AM.',
+    author: 'Hanlin Charleston',
+    createdAt: '2026-02-24T09:00:00Z',
+    pinned: true,
+  },
+  {
+    id: 'bp-3',
+    title: 'New Flint Features: Gradebook Sync',
+    content: 'We have enabled automatic gradebook syncing across all classes. Scores now update in real-time when students complete activities. Check the Analytics page for new insights.',
+    author: 'Max Medina',
+    createdAt: '2026-02-23T14:00:00Z',
+    pinned: false,
+  },
+  {
+    id: 'bp-4',
+    title: 'Honors Biology Lab Schedule Change',
+    content: 'Due to equipment maintenance, Honors Biology labs will be held in Room 204 instead of Room 210 for the next two weeks. Please update your students.',
+    author: 'Max Medina',
+    createdAt: '2026-02-22T11:00:00Z',
+    pinned: false,
+  },
+  {
+    id: 'bp-5',
+    title: 'Student Council Elections',
+    content: 'Student council elections are coming up on March 1. Candidates should submit their nomination forms to the main office by Feb 27. Campaign posters may be displayed starting Feb 25.',
+    author: 'Ms. Patricia Yang',
+    createdAt: '2026-02-21T10:30:00Z',
+    pinned: false,
+  },
+  {
+    id: 'bp-6',
+    title: 'Math Team Competition Results',
+    content: 'Congratulations to our Math Team for placing 2nd at the regional competition! Special shoutout to the Precalculus Honors students who scored in the top 10.',
+    author: 'Ms. Rachel Kim',
+    createdAt: '2026-02-20T15:00:00Z',
+    pinned: false,
+  },
 ];

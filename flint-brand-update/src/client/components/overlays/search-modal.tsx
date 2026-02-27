@@ -71,7 +71,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         <div className="max-h-[400px] overflow-y-auto">
           {/* Groups */}
           <div className="px-4 pt-4 pb-2">
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               Groups
             </p>
             {mockResults.groups.map((g) => (
@@ -95,7 +95,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
           {/* Users */}
           <div className="px-4 pt-2 pb-2">
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               Users
             </p>
             {mockResults.users.map((u) => (
@@ -111,7 +111,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
                   <p className="text-sm font-medium text-foreground">{u.name}</p>
                   <p className="text-xs text-muted-foreground">{u.email}</p>
                 </div>
-                <Badge variant="secondary" className="text-[10px]">
+                <Badge variant="secondary" className="text-[0.625rem]">
                   {u.role}
                 </Badge>
               </button>
@@ -120,7 +120,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
           {/* Activities */}
           <div className="px-4 pt-2 pb-4">
-            <p className="text-[11px] font-semibold text-muted-foreground uppercase tracking-wider mb-2">
+            <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-2">
               Activities
             </p>
             {mockResults.activities.map((a) => (
@@ -138,8 +138,8 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
 
         {/* Footer hint */}
         <div className="px-4 py-2.5 border-t border-border bg-secondary/30">
-          <p className="text-[11px] text-muted-foreground text-center">
-            Press <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[10px] font-mono">⌘K</kbd> to search anytime
+          <p className="text-xs text-muted-foreground text-center">
+            Press <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[0.625rem] font-mono">⌘K</kbd> to search anytime
           </p>
         </div>
       </DialogContent>

@@ -1,18 +1,5 @@
 /**
- * @migration ChatBox
- * @replaces Mantine Textarea + Mantine ActionIcon + Mantine Group (chat input bar)
- * @changes
- *   - Mantine Textarea → shadcn Textarea (remove autosize, use rows + resize-none)
- *   - Mantine ActionIcon → Button variant="ghost" size="icon"
- *   - Mantine Group → flex div for toolbar
- *   - Utilities match production: plus, paperclip, camera, microphone
- *   - Send button on the right
- *   - Container uses brand-white bg, subtle diffused drop-shadow on focus-within
- *   - Microphone listening mode with animated "Sparky is listening..." text
- * @tokens
- *   - bg-card for container background
- *   - border-border for outline
- *   - text-foreground for input text, text-muted-foreground for placeholder
+ * v2 ChatBox — Orange send button, orange focus, secondary hovers
  */
 
 'use client'
@@ -43,7 +30,6 @@ export function ChatBox({
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
     if (files && files.length > 0) {
-      // File selected — placeholder for upload handling
       e.target.value = ''
     }
   }
@@ -65,7 +51,7 @@ export function ChatBox({
   return (
     <div
       className={cn(
-        'bg-card border border-border dark:border-[rgba(255,255,255,0.25)] rounded-xl overflow-visible transition-shadow duration-200',
+        'bg-card border border-border rounded-xl overflow-visible transition-[border-color] duration-200 focus-within:border-border-hover',
         className
       )}
     >
@@ -84,25 +70,25 @@ export function ChatBox({
           <input ref={fileInputRef} type="file" className="hidden" onChange={handleFileSelect} />
           <input ref={imageInputRef} type="file" accept="image/*" capture="environment" className="hidden" onChange={handleFileSelect} />
 
-          {/* Default utilities — slide down & fade out when listening */}
+          {/* Default utilities */}
           <div className={cn(
             'flex items-center gap-1 transition-all duration-200',
             isListening
               ? 'opacity-0 translate-y-2 pointer-events-none absolute'
               : 'opacity-100 translate-y-0'
           )}>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:bg-learning-blue hover:text-ui-blue dark:hover:bg-secondary" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
+            <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground hover:bg-secondary" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
               <IconPlus className="size-4" stroke={1.75} />
             </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:bg-learning-blue hover:text-ui-blue dark:hover:bg-secondary" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
+            <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground hover:bg-secondary" disabled={disabled} onClick={() => fileInputRef.current?.click()}>
               <IconPaperclip className="size-4" stroke={1.75} />
             </Button>
-            <Button variant="ghost" size="icon" className="h-8 w-8 rounded-full text-muted-foreground hover:bg-learning-blue hover:text-ui-blue dark:hover:bg-secondary" disabled={disabled} onClick={() => imageInputRef.current?.click()}>
+            <Button variant="ghost" size="icon-sm" className="rounded-full text-muted-foreground hover:bg-secondary" disabled={disabled} onClick={() => imageInputRef.current?.click()}>
               <IconCamera className="size-4" stroke={1.75} />
             </Button>
           </div>
 
-          {/* "Sparky is listening..." — slides up & fades in when listening */}
+          {/* "Sparky is listening..." */}
           <div className={cn(
             'flex items-center gap-1 transition-all duration-200',
             isListening
@@ -126,7 +112,7 @@ export function ChatBox({
 
         {/* ── Right side ── */}
         <div className="relative h-8 flex items-center">
-          {/* Default: mic + send — slide down & fade out when listening */}
+          {/* Default: mic + send */}
           <div className={cn(
             'flex items-center gap-1 transition-all duration-200',
             isListening
@@ -135,29 +121,28 @@ export function ChatBox({
           )}>
             <Button
               variant="ghost"
-              size="icon"
-              className="h-8 w-8 rounded-full text-muted-foreground hover:bg-learning-blue hover:text-ui-blue dark:hover:bg-secondary active:bg-learning-blue/80"
+              size="icon-sm"
+              className="rounded-full text-muted-foreground hover:bg-secondary"
               disabled={disabled}
               onClick={() => setIsListening(true)}
             >
               <IconMicrophone className="size-4" stroke={1.75} />
             </Button>
-            <Button
-              size="icon"
+            <button
               className={cn(
-                'h-8 w-8 rounded-full transition-all duration-100',
+                'h-8 w-8 rounded-full flex items-center justify-center transition-all duration-100 border-none',
                 message.trim()
-                  ? 'bg-ui-orange text-white hover:bg-ui-orange/90 hover:scale-110 active:scale-95'
-                  : 'bg-ui-gray-100 text-ui-gray-400 hover:bg-ui-gray-100 cursor-default dark:bg-white/10 dark:text-white/30'
+                  ? 'bg-primary text-white hover:bg-primary-hover hover:scale-110 active:scale-95 cursor-pointer'
+                  : 'bg-secondary text-muted-foreground cursor-default'
               )}
               disabled={disabled}
               onClick={handleSend}
             >
               <IconArrowUp className="size-4" stroke={2} />
-            </Button>
+            </button>
           </div>
 
-          {/* Close X — slides up & fades in when listening */}
+          {/* Close X when listening */}
           <div className={cn(
             'flex items-center transition-all duration-200',
             isListening
@@ -165,7 +150,7 @@ export function ChatBox({
               : 'opacity-0 -translate-y-2 pointer-events-none absolute right-0'
           )}>
             <button
-              className="h-8 w-8 rounded-full flex items-center justify-center bg-transparent border border-border text-muted-foreground hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+              className="h-8 w-8 rounded-full flex items-center justify-center bg-transparent border border-border text-muted-foreground hover:border-border-hover hover:text-foreground transition-colors cursor-pointer"
               onClick={() => setIsListening(false)}
             >
               <IconX className="size-4" stroke={1.75} />

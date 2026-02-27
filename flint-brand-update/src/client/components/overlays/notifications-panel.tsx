@@ -12,7 +12,16 @@
 
 'use client'
 
-import { formatDistanceToNow } from 'date-fns'
+// Simple relative time (replaces date-fns)
+function timeAgo(date: Date): string {
+  const ms = Date.now() - date.getTime()
+  const mins = Math.floor(ms / 60000)
+  if (mins < 60) return `${mins}m ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs}h ago`
+  const days = Math.floor(hrs / 24)
+  return `${days}d ago`
+}
 import { IconShare2, IconUserPlus, IconTrophy } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
 import { mockNotifications } from '@/common/mock-data'
@@ -36,13 +45,13 @@ export function NotificationsPanel({ isOpen, onClose, className, sidebarWidth = 
   return (
     <>
       {/* Backdrop */}
-      <div className="fixed inset-0 z-[1050]" onClick={onClose} />
+      <div className="fixed inset-0 z-app-backdrop" onClick={onClose} />
 
       {/* Panel */}
       <div
-        style={{ left: `${sidebarWidth + 8}px` }}
+        style={{ left: `${sidebarWidth + 24}px` }}
         className={cn(
-          'fixed top-2 w-80 bg-card border border-border rounded-xl shadow-lg z-[1100] overflow-hidden',
+          'fixed top-2 w-80 bg-card border border-border rounded-xl shadow-lg z-app-panel overflow-hidden',
           'max-md:!left-4 max-md:right-4 max-md:w-auto',
           className
         )}
@@ -78,8 +87,8 @@ export function NotificationsPanel({ isOpen, onClose, className, sidebarWidth = 
                   <p className="text-sm text-foreground leading-snug">
                     {notif.message}
                   </p>
-                  <p className="text-[10px] text-muted-foreground mt-1">
-                    {formatDistanceToNow(new Date(notif.createdAt), { addSuffix: true })}
+                  <p className="text-[0.625rem] text-muted-foreground mt-1">
+                    {timeAgo(new Date(notif.createdAt))}
                   </p>
                 </div>
               </button>

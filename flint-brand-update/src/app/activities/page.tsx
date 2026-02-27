@@ -45,7 +45,7 @@ export default function ActivitiesPage() {
     <div>
       {/* Hero banner */}
       <div className="px-6 py-6 md:px-8">
-        <h1 className="text-2xl font-bold text-foreground font-display tracking-tight">
+        <h1 className="text-2xl font-bold text-foreground font-sans tracking-tight">
           My Activities
         </h1>
         <p className="text-sm text-muted-foreground mt-1">
@@ -85,8 +85,10 @@ export default function ActivitiesPage() {
             <button
               onClick={() => setViewMode('grid')}
               className={cn(
-                'w-8 h-8 flex items-center justify-center rounded-md border-none cursor-pointer transition-all',
-                viewMode === 'grid' ? 'bg-foreground text-background' : 'bg-transparent text-muted-foreground hover:text-foreground'
+                'w-8 h-8 flex items-center justify-center rounded-lg border-none cursor-pointer transition-colors',
+                viewMode === 'grid'
+                  ? 'bg-sidebar-accent text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
               )}
               aria-label="Grid view"
               aria-pressed={viewMode === 'grid'}
@@ -96,8 +98,10 @@ export default function ActivitiesPage() {
             <button
               onClick={() => setViewMode('list')}
               className={cn(
-                'w-8 h-8 flex items-center justify-center rounded-md border-none cursor-pointer transition-all',
-                viewMode === 'list' ? 'bg-foreground text-background' : 'bg-transparent text-muted-foreground hover:text-foreground'
+                'w-8 h-8 flex items-center justify-center rounded-lg border-none cursor-pointer transition-colors',
+                viewMode === 'list'
+                  ? 'bg-sidebar-accent text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
               )}
               aria-label="List view"
               aria-pressed={viewMode === 'list'}
@@ -113,7 +117,7 @@ export default function ActivitiesPage() {
             {filtered.length} {filtered.length === 1 ? 'activity' : 'activities'}
           </span>
           <div className="flex items-center gap-2">
-            <Button variant="outline" className="gap-1.5" onClick={() => setImportModalOpen(true)}>
+            <Button variant="secondary" className="gap-1.5" onClick={() => setImportModalOpen(true)}>
               <IconUpload className="size-4" stroke={1.75} />
               <span className="hidden sm:inline">Import</span>
             </Button>
@@ -190,15 +194,15 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed inset-0 z-[2000] flex items-center justify-center">
+    <div className="fixed inset-0 z-app-panel flex items-center justify-center">
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/50" onClick={onClose} />
 
       {/* Modal */}
-      <div className="relative bg-card border border-border rounded-xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden">
+      <div className="relative bg-card border border-border rounded-xl shadow-overlay w-full max-w-lg mx-4 overflow-hidden">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-border">
-          <h2 className="text-lg font-semibold text-foreground font-display">
+          <h2 className="text-lg font-semibold text-foreground font-sans">
             {step === 'success' ? 'Import complete' : 'Import activities'}
           </h2>
           <button
@@ -223,7 +227,7 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
                   <button
                     key={source.id}
                     onClick={() => handleSourceSelect(source.id)}
-                    className="w-full flex items-center gap-4 p-4 rounded-lg border border-border bg-transparent cursor-pointer transition-all hover:border-muted-foreground hover:shadow-[0_1px_4px_rgba(0,0,0,0.03)] dark:hover:border-[rgba(255,255,255,0.18)] text-left"
+                    className="w-full flex items-center gap-4 p-4 rounded-lg border border-border bg-transparent cursor-pointer transition-all hover:border-border-hover text-left"
                   >
                     <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
                       <Icon className="size-5 text-muted-foreground" stroke={1.75} />
@@ -247,12 +251,12 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
               <div
                 className={cn(
                   'border-2 border-dashed rounded-lg p-8 text-center transition-colors',
-                  fileName ? 'border-ui-green bg-ui-green/5' : 'border-border hover:border-muted-foreground'
+                  fileName ? 'border-status-green bg-status-green/5' : 'border-border hover:border-muted-foreground'
                 )}
               >
                 {fileName ? (
                   <div className="flex items-center justify-center gap-2">
-                    <IconCheck className="size-5 text-ui-green" stroke={1.75} />
+                    <IconCheck className="size-5 text-status-green" stroke={1.75} />
                     <span className="text-sm font-medium text-foreground">{fileName}</span>
                   </div>
                 ) : (
@@ -262,7 +266,7 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
                       Drag and drop a file here, or
                     </p>
                     <Button
-                      variant="outline"
+                      variant="secondary"
                       size="sm"
                       onClick={() => setFileName('activities_export.csv')}
                     >
@@ -272,7 +276,7 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
                 )}
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => { setStep('choose'); setFileName(null) }}>
+                <Button variant="secondary" onClick={() => { setStep('choose'); setFileName(null) }}>
                   Back
                 </Button>
                 <Button disabled={!fileName} onClick={handleImport}>
@@ -299,7 +303,7 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
                 />
               </div>
               <div className="flex justify-end gap-2">
-                <Button variant="outline" onClick={() => { setStep('choose'); setUrlValue('') }}>
+                <Button variant="secondary" onClick={() => { setStep('choose'); setUrlValue('') }}>
                   Back
                 </Button>
                 <Button disabled={!urlValue.trim()} onClick={handleImport}>
@@ -311,8 +315,8 @@ function ImportActivitiesModal({ onClose }: { onClose: () => void }) {
 
           {step === 'success' && (
             <div className="text-center py-4">
-              <div className="w-12 h-12 rounded-full bg-ui-green/15 flex items-center justify-center mx-auto mb-3">
-                <IconCheck className="size-6 text-ui-green" stroke={1.75} />
+              <div className="w-12 h-12 rounded-full bg-status-green/15 flex items-center justify-center mx-auto mb-3">
+                <IconCheck className="size-6 text-status-green" stroke={1.75} />
               </div>
               <h3 className="text-sm font-semibold text-foreground mb-1">Activities imported successfully!</h3>
               <p className="text-xs text-muted-foreground mb-4">

@@ -38,9 +38,9 @@ export function MetricCard({
         )}
         <p className="text-xs text-muted-foreground">{label}</p>
       </div>
-      <p className="text-xl font-bold text-foreground">{value}</p>
+      <p className="text-2xl font-bold text-foreground tracking-tight">{value}</p>
       {sublabel && (
-        <p className="text-[10px] text-muted-foreground mt-0.5">{sublabel}</p>
+        <p className="text-[0.625rem] text-muted-foreground mt-0.5">{sublabel}</p>
       )}
     </div>
   )

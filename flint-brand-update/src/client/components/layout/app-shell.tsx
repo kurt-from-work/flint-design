@@ -19,8 +19,6 @@ import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import { IconMenu2, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { Sidebar } from './sidebar'
-import { SettingsSidebar } from './settings-sidebar'
-import { ChatsSidebar } from './chats-sidebar'
 import { TopBar } from './top-bar'
 import { SearchModal } from '@/client/components/overlays/search-modal'
 import { NotificationsPanel } from '@/client/components/overlays/notifications-panel'
@@ -32,6 +30,9 @@ import { SIDEBAR_WIDTH, workspace } from '@/common/constants'
 interface AppShellProps {
   children: React.ReactNode
 }
+
+/** Routes that render outside the shell (no sidebar / persona switcher). */
+const STANDALONE_ROUTES = ['/tokens']
 
 export function AppShell({ children }: AppShellProps) {
   const pathname = usePathname()
@@ -45,6 +46,11 @@ export function AppShell({ children }: AppShellProps) {
     setMobileMenuOpen(false)
   }, [pathname])
 
+  // Standalone pages bypass the shell entirely
+  if (STANDALONE_ROUTES.some((r) => pathname === r || pathname.startsWith(r + '/'))) {
+    return <>{children}</>
+  }
+
   // Cmd/Ctrl+K for search
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -57,18 +63,10 @@ export function AppShell({ children }: AppShellProps) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Determine which sidebar to show based on route
-  const isSettingsRoute = pathname.startsWith('/settings')
-  const isChatsRoute = pathname.startsWith('/chats')
-
   // Only the main sidebar supports collapse
-  const showToggle = !isSettingsRoute && !isChatsRoute
+  const showToggle = true
 
-  const sidebarContent = isSettingsRoute ? (
-    <SettingsSidebar />
-  ) : isChatsRoute ? (
-    <ChatsSidebar />
-  ) : (
+  const sidebarContent = (
     <Sidebar
       onSearchClick={() => setSearchOpen(true)}
       onNotificationsClick={() => setNotificationsOpen(!notificationsOpen)}
@@ -85,7 +83,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Skip link (WCAG 2.1) */}
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[9999] focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-medium"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-toast focus:bg-primary focus:text-primary-foreground focus:px-4 focus:py-2 focus:rounded-lg focus:text-sm focus:font-medium"
       >
         Skip to main content
       </a>
@@ -93,7 +91,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Mobile overlay */}
       {mobileMenuOpen && (
         <div
-          className="md:hidden fixed inset-0 bg-black/30 z-[999]"
+          className="md:hidden fixed inset-0 bg-black/30 z-app-backdrop"
           onClick={() => setMobileMenuOpen(false)}
         />
       )}
@@ -125,7 +123,7 @@ export function AppShell({ children }: AppShellProps) {
       {/* Mobile sidebar (slides in from left) */}
       <div
         className={cn(
-          'md:hidden fixed inset-y-0 left-0 z-[1000] transition-transform duration-200 ease-in-out',
+          'md:hidden fixed inset-y-0 left-0 z-app-panel transition-transform duration-200 ease-in-out',
           mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
         )}
       >
@@ -140,7 +138,7 @@ export function AppShell({ children }: AppShellProps) {
           <div className="flex items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="w-9 h-9 rounded-lg flex items-center justify-center border-none bg-transparent text-foreground cursor-pointer hover:bg-black/[0.06] dark:hover:bg-white/10"
+              className="w-9 h-9 rounded-lg flex items-center justify-center border-none bg-transparent text-foreground cursor-pointer hover:bg-secondary"
               aria-label="Open menu"
             >
               <IconMenu2 className="size-5" stroke={1.75} />

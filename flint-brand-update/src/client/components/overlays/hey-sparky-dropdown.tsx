@@ -31,7 +31,7 @@ export function HeySparkyDropdown({ children }: HeySparkyDropdownProps) {
     <DropdownMenu>
       <DropdownMenuTrigger asChild>{children}</DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-64 rounded-xl">
-        <div className="px-2 py-1.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+        <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
           Start a chat
         </div>
         {sparkyChats.startChatItems.map((item) => (
@@ -41,7 +41,7 @@ export function HeySparkyDropdown({ children }: HeySparkyDropdownProps) {
           </DropdownMenuItem>
         ))}
         <DropdownMenuSeparator />
-        <div className="px-2 py-1.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+        <div className="px-2 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
           Create an activity
         </div>
         {sparkyChats.createActivityItems.map((item) => (

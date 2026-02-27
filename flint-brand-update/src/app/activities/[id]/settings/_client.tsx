@@ -54,7 +54,7 @@ export default function ActivityBuilderPage() {
             <span className="text-sm font-semibold text-foreground truncate">{activity.name}</span>
           </div>
           <div className="flex items-center gap-2 flex-shrink-0">
-            <Button variant="outline" size="sm" className="gap-1.5">
+            <Button variant="secondary" size="sm" className="gap-1.5">
               <IconEye className="size-3.5" stroke={1.75} />
               <span className="hidden sm:inline">Preview</span>
             </Button>

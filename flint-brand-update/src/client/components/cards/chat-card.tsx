@@ -12,7 +12,16 @@
 'use client'
 
 import Link from 'next/link'
-import { formatDistanceToNow } from 'date-fns'
+// Simple relative time (replaces date-fns)
+function timeAgo(date: Date): string {
+  const ms = Date.now() - date.getTime()
+  const mins = Math.floor(ms / 60000)
+  if (mins < 60) return `${mins}m ago`
+  const hrs = Math.floor(mins / 60)
+  if (hrs < 24) return `${hrs}h ago`
+  const days = Math.floor(hrs / 24)
+  return `${days}d ago`
+}
 import { cn } from '@/lib/utils'
 import type { ChatItem } from '@/common/types'
 
@@ -27,7 +36,7 @@ export function ChatCard({ chat, className }: ChatCardProps) {
       href={`/chats/${chat.id}`}
       className={cn(
         'block bg-background border border-border rounded-xl p-4 transition-all duration-150 no-underline',
-        'hover:bg-card hover:shadow-[0_1px_6px_rgba(0,0,0,0.03)] dark:hover:border-[rgba(255,255,255,0.18)]',
+        'hover:bg-card hover:border-border-hover',
         className
       )}
     >
@@ -39,8 +48,8 @@ export function ChatCard({ chat, className }: ChatCardProps) {
           {chat.preview}
         </p>
       )}
-      <p className="text-[10px] text-muted-foreground">
-        {formatDistanceToNow(new Date(chat.createdAt), { addSuffix: true })}
+      <p className="text-[0.625rem] text-muted-foreground">
+        {timeAgo(new Date(chat.createdAt))}
       </p>
     </Link>
   )

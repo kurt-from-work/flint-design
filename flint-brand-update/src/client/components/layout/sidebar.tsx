@@ -1,18 +1,10 @@
 /**
- * @migration Sidebar
- * @replaces Mantine Navbar + Mantine NavLink + Mantine Menu + Mantine ScrollArea
- * @changes
- *   - Mantine Navbar → <nav> with Tailwind flex-col layout (no Navbar primitive)
- *   - Mantine NavLink → custom NavItem built with Link + cn() active styling
- *   - Mantine Menu → shadcn DropdownMenu for school dropdown & profile menu
- *   - Mantine ScrollArea → native overflow-y-auto (shadcn ScrollArea available if needed)
- *   - Mantine Switch → shadcn Switch for dark mode toggle
- *   - Mantine Avatar → shadcn-style avatar with AvatarImage / AvatarFallback pattern
- *   - Sidebar is always expanded (231px), no collapsed state
- * @tokens
- *   - bg-sidebar / border-sidebar-border → sidebar surface tokens in globals.css
- *   - text-foreground / text-muted-foreground → semantic text tokens
- *   - hover:bg-black/[0.06] dark:hover:bg-white/10 → Flint hover pattern
+ * v2 Sidebar — Role-aware navigation matching v1 IA
+ *
+ * Active state: bold text + accent left border (no orange text)
+ * Teacher/Admin: Home, My chats, My activities, Analytics + Settings & members + Libraries
+ * Student: Home, My Work
+ * Text size: text-[13px] (matches v1)
  */
 
 'use client'
@@ -20,31 +12,24 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { useState, useEffect, useRef, useCallback } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import {
   IconHome,
   IconSearch,
   IconBell,
-  IconMessage,
   IconBolt,
-  IconChartBar,
-  IconLibrary,
-  IconGlobe,
-  IconSettings,
   IconPlus,
   IconSelector,
   IconUser,
-  IconCookie,
   IconLogout,
-  IconHelpCircle,
-  IconShield,
-  IconBook,
-  IconUsers,
-  IconBrandLinkedin,
-  IconExternalLink,
-  IconSparkles,
   IconSwitchHorizontal,
+  IconShield,
   IconCheck,
+  IconSettings,
+  IconMessageCircle,
+  IconChartBar,
+  IconBooks,
+  IconWorld,
 } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
@@ -59,35 +44,31 @@ import {
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
 import {
-  Popover,
-  PopoverTrigger,
-  PopoverContent,
-} from '@/components/ui/popover'
-import {
-  mainNavItems,
-  bottomNavItems,
+  actionNavItems,
+  teacherNavItems,
+  studentNavItems,
   settingsNavItem,
+  libraryNavItems,
   workspace,
   workspaces,
+  mockClasses,
+  studentClassIds,
   terms,
   SIDEBAR_WIDTH,
 } from '@/common/constants'
-import { teacherGroups, studentGroups, adminGroups } from '@/common/mock-data'
 import { useRole } from '@/client/components/role-context'
-import { FlintLogo } from '@/client/components/icons/flint-logo'
 
 /* ── Icon lookup ── */
 const iconMap: Record<string, TablerIcon> = {
   Home: IconHome,
   Search: IconSearch,
   Bell: IconBell,
-  MessageSquare: IconMessage,
   Zap: IconBolt,
-  BarChart3: IconChartBar,
-  Library: IconLibrary,
-  Globe: IconGlobe,
+  MessageSquare: IconMessageCircle,
+  ChartBar: IconChartBar,
   Settings: IconSettings,
-  Sparkles: IconSparkles,
+  Library: IconBooks,
+  Globe: IconWorld,
 }
 
 interface SidebarProps {
@@ -104,8 +85,11 @@ export function Sidebar({
   collapsed = false,
 }: SidebarProps) {
   const pathname = usePathname()
-  const { user, role, setRole } = useRole()
-  const groups = role === 'admin' ? adminGroups : role === 'student' ? studentGroups : teacherGroups
+  const { user, role, setRole, isStudent } = useRole()
+  const navItems = isStudent ? studentNavItems : teacherNavItems
+  const classes = isStudent
+    ? mockClasses.filter((c) => studentClassIds.includes(c.id))
+    : mockClasses.filter((c) => c.teacher === 'Max Medina')
   const [schoolDropdownOpen, setSchoolDropdownOpen] = useState(false)
   const schoolDropdownRef = useRef<HTMLDivElement>(null)
 
@@ -129,7 +113,7 @@ export function Sidebar({
   return (
     <nav
       aria-label="Main navigation"
-      className="flex flex-col flex-shrink-0 bg-sidebar border-r border-sidebar-border h-screen overflow-hidden transition-[width] duration-200 ease-in-out"
+      className="flex flex-col flex-shrink-0 bg-sidebar h-screen overflow-hidden transition-[width] duration-200 ease-in-out border-r border-black/[0.03] dark:border-white/[0.03]"
       style={{ width: collapsed ? SIDEBAR_WIDTH.collapsed : SIDEBAR_WIDTH.expanded }}
     >
       {/* ── School header ── */}
@@ -144,7 +128,6 @@ export function Sidebar({
               collapsed ? 'justify-center' : 'cursor-pointer'
             )}
           >
-            {/* Workspace color dot */}
             <div
               className="w-6 h-6 rounded-md flex-shrink-0"
               style={{ backgroundColor: workspace.color }}
@@ -162,8 +145,8 @@ export function Sidebar({
 
         {/* School dropdown */}
         {schoolDropdownOpen && (
-          <div className="absolute top-full left-2 right-2 mt-1 bg-card border border-border rounded-xl shadow-lg z-[1100] py-1 max-h-[400px] overflow-y-auto">
-            <div className="px-3 py-1.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+          <div className="absolute top-full left-2 right-2 mt-1 bg-card border border-border rounded-xl shadow-overlay z-app-panel py-1 max-h-[400px] overflow-y-auto">
+            <div className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Switch terms
             </div>
             {terms.map((term) => (
@@ -177,7 +160,7 @@ export function Sidebar({
               </button>
             ))}
             <div className="h-px bg-border my-1" />
-            <div className="px-3 py-1.5 text-[11px] font-semibold text-muted-foreground uppercase tracking-wider">
+            <div className="px-3 py-1.5 text-xs font-semibold text-muted-foreground uppercase tracking-wider">
               Switch workspace
             </div>
             {workspaces.map((ws) => (
@@ -204,20 +187,13 @@ export function Sidebar({
               <IconPlus className="size-4" stroke={1.75} />
               <span>Create school</span>
             </button>
-            <button
-              className="w-full flex items-center gap-2 px-3 py-2 text-sm text-foreground bg-transparent border-none cursor-pointer hover:bg-secondary text-left"
-              onClick={() => setSchoolDropdownOpen(false)}
-            >
-              <IconSearch className="size-4" stroke={1.75} />
-              <span>Browse schools</span>
-            </button>
           </div>
         )}
       </div>
 
       {/* ── Main navigation (scrollable) ── */}
       <div className="flex-1 p-2 overflow-y-auto">
-        {/* Home — always first */}
+        {/* Home */}
         <SidebarNavItem
           href="/"
           icon={IconHome}
@@ -226,7 +202,7 @@ export function Sidebar({
           collapsed={collapsed}
         />
 
-        {/* User profile — directly below Home */}
+        {/* User profile dropdown */}
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
@@ -234,7 +210,7 @@ export function Sidebar({
               className={cn(
                 'flex items-center rounded-lg cursor-pointer transition-all duration-50 w-full border-none bg-transparent',
                 collapsed ? 'justify-center py-2 px-0' : 'gap-2.5 py-2 px-4',
-                'text-[13px] font-medium text-muted-foreground hover:bg-sidebar-accent/50 hover:text-sidebar-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground mb-0.5'
+                'text-[13px] font-medium text-muted-foreground hover:bg-sidebar-hover hover:text-sidebar-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground mb-0.5'
               )}
             >
               {user.avatar ? (
@@ -247,7 +223,7 @@ export function Sidebar({
                   unoptimized
                 />
               ) : (
-                <div className="w-[18px] h-[18px] rounded-full bg-gradient-to-br from-[#3730A3] to-[#6366F1] text-white flex items-center justify-center text-[8px] font-semibold flex-shrink-0 ring-1 ring-sidebar-border">
+                <div className="w-[18px] h-[18px] rounded-full bg-primary text-white flex items-center justify-center text-[8px] font-semibold flex-shrink-0">
                   {user.initials}
                 </div>
               )}
@@ -259,9 +235,11 @@ export function Sidebar({
             </button>
           </DropdownMenuTrigger>
           <DropdownMenuContent side="right" align="start" sideOffset={8} className="w-52 rounded-xl">
-            <DropdownMenuItem>
-              <IconUser className="size-4" stroke={1.75} />
-              My profile
+            <DropdownMenuItem asChild>
+              <Link href="/profile" className="no-underline">
+                <IconUser className="size-4" stroke={1.75} />
+                My profile
+              </Link>
             </DropdownMenuItem>
             {role === 'admin' && (
               <>
@@ -294,11 +272,11 @@ export function Sidebar({
         </DropdownMenu>
 
         {/* Action items: Notifications, Search */}
-        {mainNavItems.slice(0, 2).map((item) => (
+        {actionNavItems.map((item) => (
           <SidebarNavItem
             key={item.href}
             href={item.href}
-            icon={iconMap[item.icon] || IconHome}
+            icon={iconMap[item.icon] || IconBell}
             label={item.label}
             active={false}
             action
@@ -308,142 +286,92 @@ export function Sidebar({
           />
         ))}
 
-        {/* Content nav: My chats, My activities, Analytics */}
-        {mainNavItems.slice(3).map((item) => (
+        {/* Content nav: Role-aware page links (skip Home, already rendered above) */}
+        {navItems.filter((item) => item.href !== '/').map((item) => (
           <SidebarNavItem
             key={item.href}
             href={item.href}
-            icon={iconMap[item.icon] || IconHome}
+            icon={iconMap[item.icon] || IconBolt}
             label={item.label}
-            active={pathname === item.href || pathname.startsWith(item.href + '/')}
+            active={pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href + '/'))}
             collapsed={collapsed}
           />
         ))}
 
         {/* Settings & members */}
-        <SidebarNavItem
-          href={settingsNavItem.href}
-          icon={IconSettings}
-          label={settingsNavItem.label}
-          active={pathname.startsWith('/settings')}
-          collapsed={collapsed}
-        />
-
-        {/* More Flint — help / community links */}
-        <Popover>
-          <PopoverTrigger asChild>
-            <button
-              aria-label="More Flint"
-              title={collapsed ? 'More Flint' : undefined}
-              className={cn(
-                'flex items-center rounded-lg text-[13px] font-medium text-muted-foreground cursor-pointer transition-all duration-50 whitespace-nowrap mb-0.5 border-none bg-transparent',
-                collapsed ? 'justify-center py-2 px-0 w-full' : 'gap-2.5 py-2 px-4 w-full text-left',
-                'hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
-              )}
-            >
-              <span className="flex items-center justify-center w-[18px] h-[18px] flex-shrink-0 text-sidebar-foreground/70">
-                <FlintLogo size={18} />
-              </span>
-              {!collapsed && <span>More Flint</span>}
-            </button>
-          </PopoverTrigger>
-          <PopoverContent side="right" align="start" sideOffset={8} className="w-52 rounded-xl p-1">
-            <a href="https://help.flintk12.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconHelpCircle className="size-4 flex-shrink-0" stroke={1.75} />
-              Help
-            </a>
-            <a href="https://flintk12.com/feedback" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconMessage className="size-4 flex-shrink-0" stroke={1.75} />
-              Feedback
-            </a>
-            <a href="https://flintk12.com/privacy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconShield className="size-4 flex-shrink-0" stroke={1.75} />
-              Privacy policy
-            </a>
-            <div className="h-px bg-border my-1 mx-2" />
-            <a href="https://flintk12.com/getting-started" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconBook className="size-4 flex-shrink-0" stroke={1.75} />
-              Getting started guide
-            </a>
-            <a href="https://community.flintk12.com" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconUsers className="size-4 flex-shrink-0" stroke={1.75} />
-              Flint community
-            </a>
-            <a href="https://linkedin.com/company/flintk12" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 px-3 py-2 text-sm text-foreground rounded-lg cursor-pointer hover:bg-secondary no-underline">
-              <IconBrandLinkedin className="size-4 flex-shrink-0" stroke={1.75} />
-              Follow on LinkedIn
-              <IconExternalLink className="size-3 ml-auto text-muted-foreground" stroke={1.75} />
-            </a>
-          </PopoverContent>
-        </Popover>
+        {!isStudent && (
+          <SidebarNavItem
+            href={settingsNavItem.href}
+            icon={iconMap[settingsNavItem.icon] || IconSettings}
+            label={settingsNavItem.label}
+            active={pathname.startsWith('/settings')}
+            collapsed={collapsed}
+          />
+        )}
 
         {/* Libraries */}
-        <div className={cn('h-px bg-sidebar-border my-2', collapsed ? 'mx-2' : 'mx-4')} />
-        {bottomNavItems.map((item) => (
+        {libraryNavItems.map((item) => (
           <SidebarNavItem
             key={item.href}
             href={item.href}
-            icon={iconMap[item.icon] || IconLibrary}
+            icon={iconMap[item.icon] || IconBooks}
             label={item.label}
             active={pathname === item.href || pathname.startsWith(item.href + '/')}
             collapsed={collapsed}
           />
         ))}
 
-        <div className={cn('h-px bg-sidebar-border my-2', collapsed ? 'mx-2' : 'mx-4')} />
-
-        {/* Groups section */}
+        {/* Classes section */}
         {!collapsed && (
           <div className="flex items-center justify-between pl-4 pr-1 mt-2 h-9">
             <h6 className="text-[11px] font-bold text-muted-foreground uppercase tracking-[1px] select-none">
-              Groups
+              Classes
             </h6>
-            <button
-              className="h-[30px] px-2 rounded-md flex items-center gap-1 border-none bg-transparent text-muted-foreground text-xs font-medium cursor-pointer transition-all duration-50 hover:bg-secondary hover:text-foreground dark:hover:bg-white/10"
-              aria-label="Add group"
-            >
-              <IconPlus className="size-4" stroke={1.75} />
-              <span>Add</span>
-            </button>
+            {!isStudent && (
+              <button
+                className="h-[30px] px-2 rounded-md flex items-center gap-1 border-none bg-transparent text-muted-foreground text-xs font-medium cursor-pointer transition-all duration-50 hover:bg-secondary hover:text-foreground"
+                aria-label="Add class"
+              >
+                <IconPlus className="size-4" stroke={1.75} />
+                <span>Add</span>
+              </button>
+            )}
           </div>
         )}
-        {groups.map((group) => (
+        {classes.map((cls) => (
           <Link
-            key={group.id}
-            href={`/groups/${group.id}`}
-            aria-current={pathname === `/groups/${group.id}` ? 'page' : undefined}
-            title={collapsed ? group.name : undefined}
+            key={cls.id}
+            href={`/classes/${cls.id}`}
+            aria-current={pathname === `/classes/${cls.id}` ? 'page' : undefined}
+            title={collapsed ? cls.name : undefined}
             className={cn(
-              'flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-all duration-50 whitespace-nowrap overflow-hidden text-ellipsis mb-0.5',
+              'group/nav flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-[background-color,color] duration-100 whitespace-nowrap overflow-hidden text-ellipsis mb-0.5',
               collapsed ? 'justify-center py-2 px-0' : 'gap-2.5 py-2 px-4',
-              pathname === `/groups/${group.id}`
-                ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'
-                : 'hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
+              pathname === `/classes/${cls.id}`
+                ? 'text-foreground font-semibold bg-sidebar-accent border-l-[3px] border-sidebar-active'
+                : 'hover:bg-sidebar-hover hover:text-sidebar-foreground'
             )}
           >
-            <span className="text-base min-w-[20px] inline-flex items-center justify-center flex-shrink-0 text-center leading-none">
-              {group.emoji}
+            <span className="text-base min-w-[20px] inline-flex items-center justify-center flex-shrink-0 text-center leading-none transition-transform duration-150 ease-out group-hover/nav:scale-[1.03]">
+              {cls.emoji}
             </span>
-            {!collapsed && <span className="overflow-hidden text-ellipsis">{group.name}</span>}
+            {!collapsed && <span className="overflow-hidden text-ellipsis">{cls.name}</span>}
           </Link>
         ))}
+        {!collapsed && !isStudent && (
+          <Link
+            href="/classes"
+            className="flex items-center gap-2 py-1.5 px-4 text-xs font-medium text-muted-foreground no-underline hover:text-foreground transition-colors"
+          >
+            See all classes
+          </Link>
+        )}
       </div>
-
     </nav>
   )
 }
 
 /* ── SidebarNavItem sub-component ── */
-
-/**
- * @migration SidebarNavItem
- * @replaces Mantine NavLink
- * @changes
- *   - Mantine NavLink → Link/button + cn() for active state
- *   - active prop → pathname comparison in parent
- *   - leftSection → Icon child in flex container
- *   - No collapsed state — sidebar is always expanded
- */
 
 interface SidebarNavItemProps {
   href: string
@@ -467,28 +395,21 @@ function SidebarNavItem({
   collapsed,
 }: SidebarNavItemProps) {
   const baseClasses = cn(
-    'flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-all duration-50 whitespace-nowrap mb-0.5 border-none bg-transparent',
+    'group/nav flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-[background-color,color] duration-100 whitespace-nowrap mb-0.5 border-none bg-transparent',
     collapsed ? 'justify-center py-2 px-0 w-full' : 'gap-2.5 py-2 px-4 w-full text-left',
     active
-      ? 'bg-sidebar-accent text-sidebar-accent-foreground font-semibold'
-      : 'hover:bg-sidebar-accent/50 hover:text-sidebar-foreground'
+      ? 'text-foreground font-semibold border-l-[3px] border-sidebar-active bg-sidebar-accent'
+      : 'hover:bg-sidebar-hover hover:text-sidebar-foreground'
   )
 
   const content = (
     <>
-      <span className={cn('flex items-center justify-center w-[18px] h-[18px] flex-shrink-0', active ? 'text-sidebar-accent-foreground' : 'text-sidebar-foreground/70')}>
+      <span className={cn('flex items-center justify-center w-[18px] h-[18px] flex-shrink-0 transition-transform duration-150 ease-out group-hover/nav:scale-[1.03]', active ? 'text-foreground' : 'text-sidebar-foreground/70')}>
         <Icon className="size-[18px]" stroke={1.75} />
       </span>
       {!collapsed && <span>{label}</span>}
       {!collapsed && badge !== undefined && badge > 0 && (
-        <span
-          className={cn(
-            'ml-auto text-[11px] font-semibold px-1.5 rounded-[10px] min-w-[18px] text-center flex items-center justify-center',
-            active
-              ? 'bg-sidebar-accent-foreground/20 text-sidebar-accent-foreground'
-              : 'bg-foreground text-background'
-          )}
-        >
+        <span className="ml-auto text-xs font-semibold px-1.5 rounded-[10px] min-w-[18px] text-center flex items-center justify-center bg-primary text-primary-foreground">
           {badge}
         </span>
       )}

@@ -14,45 +14,43 @@ import type {
 // Navigation
 // ---------------------------------------------------------------------------
 
-/** Primary sidebar links (top section). */
+/** Action items (not page nav — trigger overlays). */
+export const actionNavItems: NavItem[] = [
+  { href: '/notifications', label: 'Notifications', icon: 'Bell' },
+  { href: '/search', label: 'Search', icon: 'Search' },
+];
+
+/** Primary sidebar links — teacher & admin (matches v1 IA). */
+export const teacherNavItems: NavItem[] = [
+  { href: '/', label: 'Home', icon: 'Home' },
+  { href: '/chats/new', label: 'My chats', icon: 'MessageSquare' },
+  { href: '/activities', label: 'My activities', icon: 'Zap' },
+  { href: '/analytics', label: 'Analytics', icon: 'ChartBar' },
+];
+
+/** Settings entry point (rendered after Analytics, matches v1). */
+export const settingsNavItem: NavItem = {
+  href: '/settings/general', label: 'Settings & members', icon: 'Settings',
+};
+
+/** Library links (below More Flint, above Classes). */
+export const libraryNavItems: NavItem[] = [
+  { href: '/libraries', label: 'School library', icon: 'Library' },
+  { href: '/libraries/public', label: 'Public library', icon: 'Globe' },
+];
+
+/** Primary sidebar links — student (reduced set). */
+export const studentNavItems: NavItem[] = [
+  { href: '/', label: 'Home', icon: 'Home' },
+  { href: '/activities', label: 'My Work', icon: 'Zap' },
+];
+
+/** @deprecated Use teacherNavItems/studentNavItems instead */
 export const mainNavItems: NavItem[] = [
   { href: '/notifications', label: 'Notifications', icon: 'Bell' },
   { href: '/search', label: 'Search', icon: 'Search' },
   { href: '/', label: 'Home', icon: 'Home' },
-  { href: '/chats/new', label: 'My chats', icon: 'MessageSquare' },
   { href: '/activities', label: 'My activities', icon: 'Zap' },
-  { href: '/analytics', label: 'Analytics', icon: 'BarChart3' },
-];
-
-/** Settings entry point (rendered as regular nav item after Analytics). */
-export const settingsNavItem: NavItem = {
-  href: '/settings/general',
-  label: 'Settings & members',
-  icon: 'Settings',
-};
-
-/** Sidebar bottom links (pinned to bottom of sidebar). */
-export const bottomNavItems: NavItem[] = [
-  { href: '/library', label: 'School library', icon: 'Library' },
-  { href: '/public/library', label: 'Public library', icon: 'Globe' },
-];
-
-/** Settings sub-tabs. */
-export const settingsTabs: SettingsTab[] = [
-  { href: '/settings/general', label: 'General', icon: 'Settings' },
-  { href: '/settings/members', label: 'Members', icon: 'Users' },
-  {
-    href: '/settings/sparky-customizations',
-    label: 'Sparky customizations',
-    icon: 'Sparkles',
-  },
-  {
-    href: '/settings/moderation-and-access',
-    label: 'Moderation and access',
-    icon: 'Shield',
-  },
-  { href: '/settings/sis-and-lms', label: 'SIS and LMS', icon: 'Link' },
-  { href: '/settings/terms', label: 'Terms', icon: 'Calendar' },
 ];
 
 // ---------------------------------------------------------------------------
