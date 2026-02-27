@@ -91,7 +91,14 @@ export const flintTokens = {
       "'GT Super Display', 'Libre Baskerville', Georgia, serif",
     body: "'Inter', system-ui, sans-serif",
     mono: "'Geist Mono', ui-monospace, monospace",
+    weight: {
+      bold: 700,
+      semibold: 600,
+      medium: 500,
+      normal: 400,
+    },
     scales: {
+      display: "3rem",
       h1: "2.25rem",
       h2: "1.875rem",
       h3: "1.5rem",

@@ -37,10 +37,11 @@ const fontFamilies = [
 ];
 
 const typeScale = [
+  { style: "Display", font: "Body", size: "3rem (48px)", weight: "700", lineHeight: "1.1", usage: "Hero moments, empty states, onboarding screens. Rarely used." },
   { style: "Heading 1", font: "Body", size: "2.25rem (36px)", weight: "700", lineHeight: "1.2", usage: "Page titles, primary headings" },
   { style: "Heading 2", font: "Body", size: "1.875rem (30px)", weight: "600", lineHeight: "1.3", usage: "Section headings" },
-  { style: "Heading 3", font: "Body", size: "1.5rem (24px)", weight: "600", lineHeight: "1.4", usage: "Subsection headings, card titles" },
-  { style: "Heading 4", font: "Body", size: "1.25rem (20px)", weight: "600", lineHeight: "1.5", usage: "Small headings, group labels" },
+  { style: "Heading 3", font: "Body", size: "1.5rem (24px)", weight: "600", lineHeight: "1.4", usage: "Subsection headings" },
+  { style: "Heading 4", font: "Body", size: "1.25rem (20px)", weight: "500", lineHeight: "1.5", usage: "Small headings, group labels" },
   { style: "Body Large", font: "Body", size: "1.125rem (18px)", weight: "400", lineHeight: "1.6", usage: "Lead paragraphs, descriptions" },
   { style: "Body", font: "Body", size: "1rem (16px)", weight: "400", lineHeight: "1.5", usage: "Default body text, paragraphs" },
   { style: "Body Small", font: "Body", size: "0.875rem (14px)", weight: "400", lineHeight: "1.5", usage: "Secondary text, captions, form labels" },
