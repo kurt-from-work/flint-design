@@ -1,7 +1,9 @@
 /**
- * Flint Design System - Core Tokens
- * This file contains the primary hex values and configuration for the Flint Design System.
- * You can import this into your Tailwind config, theme providers, or charting libraries.
+ * Flint Design System v2 — Core Tokens
+ *
+ * Source of truth: globals.css (:root + .dark)
+ * Import into charting libraries, canvas rendering, or any context
+ * where CSS variables aren't available.
  */
 
 export const flintTokens = {
@@ -12,8 +14,9 @@ export const flintTokens = {
       dark: "#160D0E",
       darkHover: "#4A2426",
       darkAccent: "#1E0A0A",
-      darkCream: "#F5D5B8",
+      darkCream: "#E6BE9F",
       paleCream: "#FFFAF5",
+      white: "#FFFFFF",
       brown: "#5A5347",
       deepBrown: "#24100F",
     },
@@ -43,7 +46,7 @@ export const flintTokens = {
         900: "#016450",
       },
       gray: {
-        50:  "#FAF8F5",
+        50: "#FAF8F5",
         100: "#F1ECE6",
         200: "#DFD9D1",
         300: "#C0B9AE",
@@ -52,6 +55,12 @@ export const flintTokens = {
         600: "#524C42",
         700: "#342F28",
       },
+    },
+    status: {
+      green: "#0D9488",
+      yellow: "#D97706",
+      red: "#BE123C",
+      blue: "#5658F1",
     },
     learning: {
       pink: "#F9D5E5",
@@ -72,13 +81,16 @@ export const flintTokens = {
       hover: "#818CF8",
     },
     gradients: {
-      primary: "linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%)",
+      primary:
+        "linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%)",
       hover: "linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%)",
-    }
+    },
   },
   typography: {
-    display: "'GT Super', Georgia, serif",
+    display:
+      "'GT Super Display', 'Libre Baskerville', Georgia, serif",
     body: "'Inter', system-ui, sans-serif",
+    mono: "'Geist Mono', ui-monospace, monospace",
     scales: {
       h1: "2.25rem",
       h2: "1.875rem",
@@ -87,35 +99,82 @@ export const flintTokens = {
       base: "1rem",
       sm: "0.875rem",
       xs: "0.75rem",
-    }
+    },
   },
   animation: {
-    duration: "50ms",
-    easing: "cubic-bezier(0.4, 0, 0.2, 1)",
-    hoverScale: "1.02",
-  }
+    duration: "100ms",
+    durationNormal: "150ms",
+    durationSlow: "300ms",
+    easing: "cubic-bezier(0.25, 0.1, 0.25, 1)",
+  },
+  radius: "0.5rem",
 };
 
 /**
- * Helper to generate Tailwind-compatible CSS variable maps
+ * v2 semantic CSS variable map — matches globals.css exactly.
+ * Use for programmatic theme generation or SSR style injection.
  */
 export const flintCssVars = {
   light: {
-    "--background": "#FFFCF9",
-    "--foreground": flintTokens.colors.brand.dark,
+    "--background": "#FEFCF9",
+    "--foreground": "#1A1210",
     "--card": "#FFFFFF",
-    "--secondary": "#FFF0E0",
-    "--secondary-hover": "#FFF5EA",
-    "--primary": flintTokens.colors.brand.dark,
-    "--border": "rgba(60, 50, 38, 0.10)",
+    "--card-foreground": "#1A1210",
+    "--popover": "#FFFFFF",
+    "--popover-foreground": "#1A1210",
+    "--primary": "#E84530",
+    "--primary-hover": "#D03A28",
+    "--primary-foreground": "#FFFFFF",
+    "--secondary": "#F4F1ED",
+    "--secondary-hover": "#ECEAE5",
+    "--secondary-foreground": "#1A1210",
+    "--muted": "#F4F1ED",
+    "--muted-foreground": "#5C5650",
+    "--accent": "#F4F1ED",
+    "--accent-foreground": "#1A1210",
+    "--destructive": "#BE123C",
+    "--destructive-foreground": "#FFFFFF",
+    "--border": "rgba(54, 52, 46, 0.10)",
+    "--border-hover": "rgba(54, 52, 46, 0.21)",
+    "--border-strong": "rgba(54, 52, 46, 0.30)",
+    "--input-border": "rgba(54, 52, 46, 0.30)",
+    "--input-background": "#FFFFFF",
+    "--input-focus": "#E84530",
+    "--ring": "#E84530",
+    "--status-red": "#BE123C",
+    "--status-green": "#0D9488",
+    "--status-blue": "#5658F1",
+    "--status-yellow": "#D97706",
   },
   dark: {
-    "--background": flintTokens.colors.brand.dark,
-    "--foreground": flintTokens.colors.brand.cream,
-    "--card": "#2E1614",
-    "--secondary": "#3D2420",
-    "--secondary-hover": "#4A2E28",
-    "--primary": flintTokens.colors.brand.cream,
-    "--border": "rgba(255, 255, 255, 0.1)",
-  }
+    "--background": "#1C1618",
+    "--foreground": "#F5F0EB",
+    "--card": "#251E20",
+    "--card-foreground": "#F5F0EB",
+    "--popover": "#251E20",
+    "--popover-foreground": "#F5F0EB",
+    "--primary": "#F05A3E",
+    "--primary-hover": "#F7705A",
+    "--primary-foreground": "#FFFFFF",
+    "--secondary": "#2E2528",
+    "--secondary-hover": "#3A2F32",
+    "--secondary-foreground": "#F5F0EB",
+    "--muted": "#2E2528",
+    "--muted-foreground": "#B0A89F",
+    "--accent": "#2E2528",
+    "--accent-foreground": "#F5F0EB",
+    "--destructive": "#E11D48",
+    "--destructive-foreground": "#FFFFFF",
+    "--border": "rgba(255, 245, 235, 0.08)",
+    "--border-hover": "rgba(255, 245, 235, 0.18)",
+    "--border-strong": "rgba(255, 245, 235, 0.25)",
+    "--input-border": "rgba(255, 245, 235, 0.25)",
+    "--input-background": "#2E2528",
+    "--input-focus": "#F05A3E",
+    "--ring": "#F05A3E",
+    "--status-red": "#FB7185",
+    "--status-green": "#2DD4BF",
+    "--status-blue": "#8384F5",
+    "--status-yellow": "#FBBF24",
+  },
 };

@@ -40,9 +40,9 @@ export default function TypographyPage() {
           </p>
           <div className="flex flex-wrap gap-2">
             <Badge>Label</Badge>
-            <Badge variant="secondary">Category</Badge>
-            <Badge variant="outline">Tag</Badge>
-            <Badge variant="destructive">Alert</Badge>
+            <Badge variant="outline">Category</Badge>
+            <Badge variant="success">Active</Badge>
+            <Badge variant="danger">Alert</Badge>
           </div>
         </div>
       </ShowcaseSection>

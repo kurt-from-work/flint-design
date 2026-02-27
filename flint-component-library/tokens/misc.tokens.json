@@ -1,0 +1,59 @@
+{
+  "typography": {
+    "$description": "Font family and weight tokens",
+    "fontFamily": {
+      "display": {
+        "$value": "'GT Super Display', 'Libre Baskerville', Georgia, serif",
+        "$type": "fontFamily",
+        "$description": "Display font — headings, hero text, marketing copy. Falls back to Libre Baskerville (Google Fonts) when GT Super is unavailable."
+      },
+      "body": {
+        "$value": "'Inter', system-ui, sans-serif",
+        "$type": "fontFamily",
+        "$description": "Body font — paragraphs, labels, UI text, form elements."
+      }
+    },
+    "fontWeight": {
+      "normal": {
+        "$value": 400,
+        "$type": "fontWeight",
+        "$description": "Normal weight — body text, descriptions, form inputs"
+      },
+      "medium": {
+        "$value": 500,
+        "$type": "fontWeight",
+        "$description": "Medium weight — labels, nav items, subtitles, table headers"
+      }
+    },
+    "fontSize": {
+      "base": {
+        "$value": "1rem",
+        "$type": "dimension",
+        "$description": "Base font size (16px) — root text sizing for the design system"
+      }
+    }
+  },
+  "radius": {
+    "$description": "Border radius scale — all derived from a 0.5rem (8px) base value",
+    "sm": {
+      "$value": "0.25rem",
+      "$type": "dimension",
+      "$description": "Small radius (4px) — chips, tags, inner elements, small buttons"
+    },
+    "md": {
+      "$value": "0.375rem",
+      "$type": "dimension",
+      "$description": "Medium radius (6px) — standard buttons, inputs, form controls"
+    },
+    "lg": {
+      "$value": "0.5rem",
+      "$type": "dimension",
+      "$description": "Large radius (8px) — cards, dialogs, popovers, dropdown menus"
+    },
+    "xl": {
+      "$value": "0.75rem",
+      "$type": "dimension",
+      "$description": "Extra large radius (12px) — pills, large containers, hero sections"
+    }
+  }
+}

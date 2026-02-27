@@ -20,15 +20,12 @@ import {
   IconX,
   IconRuler2,
   IconShape,
-  IconPhoto,
   IconAccessible,
   IconBraces,
   IconRectangle,
   IconActivity,
   IconTerminal,
-  IconPencil,
-  IconArrowsLeftRight,
-  IconComponents,
+  IconTemplate,
 } from "@tabler/icons-react";
 import type { TablerIcon } from "@tabler/icons-react";
 import { Switch } from "@/components/ui/switch";
@@ -53,7 +50,7 @@ type NavSection = {
   items: NavItem[];
 };
 
-const navSections: NavSection[] = [
+export const navSections: NavSection[] = [
   {
     items: [
       { label: "Get Started", href: "/", icon: IconLayoutDashboard },
@@ -66,8 +63,6 @@ const navSections: NavSection[] = [
       { label: "Typography", href: "/foundations/typography", icon: IconTypography },
       { label: "Spacing", href: "/foundations/spacing", icon: IconRuler2 },
       { label: "Iconography", href: "/foundations/iconography", icon: IconShape },
-      { label: "Logos", href: "/foundations/logos", icon: IconPhoto, wip: true },
-      { label: "Illustrations", href: "/foundations/illustrations", icon: IconPencil, wip: true },
       { label: "Border & Radius", href: "/foundations/radius", icon: IconRectangle },
       { label: "Accessibility", href: "/foundations/accessibility", icon: IconAccessible },
       { label: "Tokens", href: "/foundations/tokens", icon: IconBraces },
@@ -88,14 +83,9 @@ const navSections: NavSection[] = [
     ],
   },
   {
-    title: "V1: Updating Styles",
+    title: "Guides",
     items: [
-      { label: "Overview", href: "/v1-updating-styles", icon: IconArrowsLeftRight, exact: true },
-      { label: "Color Remapping", href: "/v1-updating-styles/color-remapping", icon: IconPalette },
-      { label: "Component Remapping", href: "/v1-updating-styles/component-remapping", icon: IconComponents, exact: true },
-      { label: "Primitives", href: "/v1-updating-styles/component-remapping/primitives", icon: IconShape },
-      { label: "Components", href: "/v1-updating-styles/component-remapping/components", icon: IconClick },
-      { label: "Patterns", href: "/v1-updating-styles/component-remapping/patterns", icon: IconStack2 },
+      { label: "Patterns", href: "/patterns", icon: IconTemplate },
     ],
   },
 ];
@@ -148,7 +138,7 @@ function SidebarContent({
                     key={item.href}
                     className="flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-sidebar-foreground/35 cursor-not-allowed select-none"
                   >
-                    <Icon size={16} />
+                    <Icon size={16} stroke={1.75} />
                     <span className="flex-1">{item.label}</span>
                     <Badge
                       variant="outline"
@@ -171,7 +161,7 @@ function SidebarContent({
                       : "text-sidebar-foreground/70 hover:bg-dark-cream/40 dark:hover:bg-sidebar-accent/50 hover:text-sidebar-foreground font-medium"
                   }`}
                 >
-                  <Icon size={16} />
+                  <Icon size={16} stroke={1.75} />
                   {item.label}
                 </Link>
               );
@@ -180,7 +170,7 @@ function SidebarContent({
         ))}
       </nav>
       <Separator className="bg-ui-gray-200 dark:bg-sidebar-border" />
-      <div className="p-3">
+      <div className="p-3 space-y-2">
         {mounted && (
           <div className="flex items-center justify-between">
             <Label
@@ -197,10 +187,14 @@ function SidebarContent({
                 setTheme(checked ? "dark" : "light")
               }
               aria-label="Toggle dark mode"
-              className=""
             />
           </div>
         )}
+        <div className="flex items-center justify-center">
+          <kbd className="inline-flex items-center gap-1 rounded border border-sidebar-foreground/20 bg-sidebar-accent/50 px-1.5 py-0.5 text-[10px] font-medium text-sidebar-foreground/50">
+            <span className="text-xs">⌘</span>K to search
+          </kbd>
+        </div>
       </div>
     </>
   );

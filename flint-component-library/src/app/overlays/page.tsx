@@ -88,6 +88,22 @@ export default function OverlaysPage() {
         Dialogs, sheets, drawers, menus, popovers, tooltips, and hover cards.
       </p>
 
+      {/* When to use guide */}
+      <div className="mb-10 rounded-lg border border-border bg-card p-5">
+        <h2 className="text-sm font-semibold mb-3">Which overlay should I use?</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-2 text-xs text-muted-foreground">
+          <p><strong className="text-foreground">Dialog</strong> — Short form or confirmation that blocks the page. User must respond.</p>
+          <p><strong className="text-foreground">AlertDialog</strong> — Destructive or irreversible action. Requires explicit confirm/cancel.</p>
+          <p><strong className="text-foreground">Sheet</strong> — Settings panel or detail view. Slides from edge, keeps page context visible.</p>
+          <p><strong className="text-foreground">Drawer</strong> — Mobile-first quick actions. Slides up from bottom. Use on touch-heavy screens.</p>
+          <p><strong className="text-foreground">DropdownMenu</strong> — Action menu on a trigger button. 3+ actions that don&apos;t need their own button.</p>
+          <p><strong className="text-foreground">ContextMenu</strong> — Right-click menu. Power-user shortcut for common actions.</p>
+          <p><strong className="text-foreground">Popover</strong> — Rich content on click — forms, filters, pickers. More than a tooltip, less than a dialog.</p>
+          <p><strong className="text-foreground">Tooltip</strong> — Label for icon-only buttons or truncated text. Hover only, no interaction inside.</p>
+          <p><strong className="text-foreground">HoverCard</strong> — Preview card on hover (user profile, link preview). Richer than tooltip, no click needed.</p>
+        </div>
+      </div>
+
       <ShowcaseSection title="Dialog" description="A modal dialog interrupts the user with important content.">
         <Dialog>
           <DialogTrigger asChild>
@@ -300,7 +316,7 @@ export default function OverlaysPage() {
 
           <HoverCard>
             <HoverCardTrigger asChild>
-              <Button variant="link">@flintk12</Button>
+              <Button variant="ghost" className="text-primary underline-offset-4 hover:underline">@flintk12</Button>
             </HoverCardTrigger>
             <HoverCardContent className="w-80">
               <div className="space-y-1">

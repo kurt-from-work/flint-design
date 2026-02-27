@@ -7,14 +7,14 @@ import { ShowcaseSection } from "@/client/components/showcase-section";
 
 const fontFamilies = [
   {
-    name: "Display",
+    name: "Greeting",
     font: "GT Super Display",
     fallback: "Libre Baskerville",
     cssVar: "--font-display",
-    specimen: "The quick brown fox jumps over the lazy dog",
+    specimen: "Welcome back, Sarah",
     description:
-      "A warm serif used for headings, page titles, and brand moments. GT Super Display is self-hosted via @font-face at weights 400, 500, and 700. Libre Baskerville (Google Fonts) serves as the web-safe fallback. The display font establishes Flint's personality: approachable, energetic, and grounded in education.",
-    usage: "Page titles (h1, h2), hero text, brand banners, onboarding headlines",
+      "A warm serif reserved for the greeting hero text only — the \"Welcome back, Sarah\" moment on the dashboard. GT Super Display is self-hosted via @font-face at weights 400, 500, and 700. Libre Baskerville (Google Fonts) serves as the web-safe fallback. Do NOT use for page headings, section titles, or any other UI text.",
+    usage: "Dashboard greeting hero text only. All other headings use Inter.",
   },
   {
     name: "Body",
@@ -37,8 +37,8 @@ const fontFamilies = [
 ];
 
 const typeScale = [
-  { style: "Heading 1", font: "Display", size: "2.25rem (36px)", weight: "700", lineHeight: "1.2", usage: "Page titles, primary headings" },
-  { style: "Heading 2", font: "Display", size: "1.875rem (30px)", weight: "600", lineHeight: "1.3", usage: "Section headings" },
+  { style: "Heading 1", font: "Body", size: "2.25rem (36px)", weight: "700", lineHeight: "1.2", usage: "Page titles, primary headings" },
+  { style: "Heading 2", font: "Body", size: "1.875rem (30px)", weight: "600", lineHeight: "1.3", usage: "Section headings" },
   { style: "Heading 3", font: "Body", size: "1.5rem (24px)", weight: "600", lineHeight: "1.4", usage: "Subsection headings, card titles" },
   { style: "Heading 4", font: "Body", size: "1.25rem (20px)", weight: "600", lineHeight: "1.5", usage: "Small headings, group labels" },
   { style: "Body Large", font: "Body", size: "1.125rem (18px)", weight: "400", lineHeight: "1.6", usage: "Lead paragraphs, descriptions" },
@@ -58,10 +58,7 @@ export default function TypographyPage() {
         <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">
           Foundations
         </p>
-        <h1
-          className="text-3xl font-bold tracking-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
+        <h1 className="text-3xl font-bold tracking-tight mb-3">
           Typography
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl">
@@ -95,7 +92,7 @@ export default function TypographyPage() {
               <div
                 className="text-2xl py-3 border-b border-border/50"
                 style={{
-                  fontFamily: f.name === "Display"
+                  fontFamily: f.name === "Greeting"
                     ? "var(--font-display)"
                     : f.name === "Mono"
                     ? "var(--font-mono, monospace)"
@@ -150,18 +147,25 @@ export default function TypographyPage() {
       {/* Live Specimens */}
       <ShowcaseSection
         title="Heading Preview"
-        description="Live rendering of each heading level using the display and body fonts."
+        description="Live rendering of each heading level. All headings use Inter (the body font). GT Super is reserved for the dashboard greeting only."
       >
         <div className="space-y-4">
-          <div>
-            <p className="text-[10px] text-muted-foreground font-mono mb-1">h1 &middot; Display &middot; 2.25rem</p>
+          <div className="rounded-md border border-dashed border-primary/30 bg-primary/5 p-4 mb-2">
+            <p className="text-[10px] text-primary font-mono mb-1">greeting &middot; GT Super Display &middot; special use only</p>
             <h1 className="text-4xl font-bold" style={{ fontFamily: "var(--font-display)" }}>
-              Welcome to Flint
+              Welcome back, Sarah
+            </h1>
+            <p className="text-[10px] text-muted-foreground mt-1">↑ The only place GT Super should appear in the app</p>
+          </div>
+          <div>
+            <p className="text-[10px] text-muted-foreground font-mono mb-1">h1 &middot; Inter &middot; 2.25rem &middot; bold</p>
+            <h1 className="text-4xl font-bold">
+              Activities
             </h1>
           </div>
           <div>
-            <p className="text-[10px] text-muted-foreground font-mono mb-1">h2 &middot; Display &middot; 1.875rem</p>
-            <h2 className="text-3xl font-semibold" style={{ fontFamily: "var(--font-display)" }}>
+            <p className="text-[10px] text-muted-foreground font-mono mb-1">h2 &middot; Inter &middot; 1.875rem &middot; semibold</p>
+            <h2 className="text-3xl font-semibold">
               Section Heading
             </h2>
           </div>
@@ -227,12 +231,12 @@ export default function TypographyPage() {
         description="Best practices for applying typography consistently across the interface."
       >
         <div className="space-y-4 text-sm">
-          <div>
-            <h3 className="font-semibold mb-1">Display font for headings only</h3>
+          <div className="rounded-md border border-primary/30 bg-primary/5 px-4 py-3">
+            <h3 className="font-semibold mb-1">⚠️ GT Super is greeting-only</h3>
             <p className="text-muted-foreground">
-              Reserve the serif display font (GT Super / Libre Baskerville) for h1 and h2 headings.
-              All other text, including h3 and below, should use Inter. This creates a clear two-tier
-              hierarchy: brand-level headings and interface-level content.
+              GT Super Display is reserved exclusively for the dashboard greeting hero text
+              (e.g. &quot;Welcome back, Sarah&quot;). <strong>All page headings, section titles, and UI text use Inter.</strong>
+              {" "}This is a v2 change — older code may still use GT Super on h1/h2 elements. Replace it with Inter.
             </p>
           </div>
           <div>

@@ -1,0 +1,244 @@
+{
+  "ui": {
+    "$description": "UI color scales — muted versions of brand colors for daily interface use. All scales have light/dark mode variants.",
+    "orange": {
+      "$description": "UI primary — muted orange for interactive elements and CTAs",
+      "100": {
+        "$value": "#FBDABB",
+        "$type": "color",
+        "$description": "Orange tint — backgrounds, subtle fills, badges",
+        "$extensions": { "mode": { "dark": "#3D1A0A" } }
+      },
+      "base": {
+        "$value": "#D4431A",
+        "$type": "color",
+        "$description": "Default UI orange — buttons, links, active states",
+        "$extensions": { "mode": { "dark": "#DD5A35" } }
+      },
+      "hover": {
+        "$value": "#E84530",
+        "$type": "color",
+        "$description": "Orange hover state for interactive elements",
+        "$extensions": { "mode": { "dark": "#F97316" } }
+      },
+      "900": {
+        "$value": "#7C2D12",
+        "$type": "color",
+        "$description": "Orange dark — text on light orange backgrounds",
+        "$extensions": { "mode": { "dark": "#FDBA74" } }
+      }
+    },
+    "red": {
+      "$description": "UI secondary — red for destructive actions and error states",
+      "100": {
+        "$value": "#FECDD3",
+        "$type": "color",
+        "$description": "Red tint — error message backgrounds, alert fills",
+        "$extensions": { "mode": { "dark": "#3B0A1A" } }
+      },
+      "base": {
+        "$value": "#BE123C",
+        "$type": "color",
+        "$description": "Default UI red — destructive buttons, error text, validation",
+        "$extensions": { "mode": { "dark": "#D35D7A" } }
+      },
+      "hover": {
+        "$value": "#E11D48",
+        "$type": "color",
+        "$description": "Red hover state",
+        "$extensions": { "mode": { "dark": "#FB7185" } }
+      },
+      "900": {
+        "$value": "#881337",
+        "$type": "color",
+        "$description": "Red dark — text on light red backgrounds",
+        "$extensions": { "mode": { "dark": "#FDA4AF" } }
+      }
+    },
+    "blue": {
+      "$description": "UI secondary — indigo-based blue for focus, accents, links",
+      "100": {
+        "$value": "#E0E0FC",
+        "$type": "color",
+        "$description": "Blue tint — focus ring backgrounds, selection highlights",
+        "$extensions": { "mode": { "dark": "#1E1F5A" } }
+      },
+      "base": {
+        "$value": "#5658F1",
+        "$type": "color",
+        "$description": "Default UI blue — accent, focus rings, links, active nav items",
+        "$extensions": { "mode": { "dark": "#7E80F5" } }
+      },
+      "hover": {
+        "$value": "#8384F5",
+        "$type": "color",
+        "$description": "Blue hover state",
+        "$extensions": { "mode": { "dark": "#A5A6F8" } }
+      },
+      "900": {
+        "$value": "#3638C1",
+        "$type": "color",
+        "$description": "Blue dark — text on light blue backgrounds",
+        "$extensions": { "mode": { "dark": "#C8C9FB" } }
+      }
+    },
+    "green": {
+      "$description": "UI secondary — green for success states, confirmations, progress",
+      "100": {
+        "$value": "#D1FAE5",
+        "$type": "color",
+        "$description": "Green tint — success message backgrounds",
+        "$extensions": { "mode": { "dark": "#052E16" } }
+      },
+      "base": {
+        "$value": "#047857",
+        "$type": "color",
+        "$description": "Default UI green — success indicators, progress bars, check marks",
+        "$extensions": { "mode": { "dark": "#359378" } }
+      },
+      "hover": {
+        "$value": "#10B981",
+        "$type": "color",
+        "$description": "Green hover state",
+        "$extensions": { "mode": { "dark": "#34D399" } }
+      },
+      "900": {
+        "$value": "#016450",
+        "$type": "color",
+        "$description": "Green dark — text on light green backgrounds",
+        "$extensions": { "mode": { "dark": "#6EE7B7" } }
+      }
+    },
+    "gray": {
+      "$description": "Warm-to-cool bridge scale (8 stops) — inverts in dark mode for consistent hierarchy",
+      "50": {
+        "$value": "#FAF8F5",
+        "$type": "color",
+        "$description": "Lightest gray — subtle page section backgrounds",
+        "$extensions": { "mode": { "dark": "#1E1C18" } }
+      },
+      "100": {
+        "$value": "#F1ECE6",
+        "$type": "color",
+        "$description": "Light gray — secondary backgrounds, switch tracks, table headers",
+        "$extensions": { "mode": { "dark": "#2B2822" } }
+      },
+      "200": {
+        "$value": "#DFD9D1",
+        "$type": "color",
+        "$description": "Gray — borders, dividers, sidebar borders",
+        "$extensions": { "mode": { "dark": "#3E3A32" } }
+      },
+      "300": {
+        "$value": "#C0B9AE",
+        "$type": "color",
+        "$description": "Mid-light gray — disabled states, inactive elements",
+        "$extensions": { "mode": { "dark": "#524D44" } }
+      },
+      "400": {
+        "$value": "#9B9488",
+        "$type": "color",
+        "$description": "Mid gray — placeholder text, input borders, icons",
+        "$extensions": { "mode": { "dark": "#928C80" } }
+      },
+      "500": {
+        "$value": "#756F63",
+        "$type": "color",
+        "$description": "Dark gray — secondary text, captions",
+        "$extensions": { "mode": { "dark": "#BBB5A8" } }
+      },
+      "600": {
+        "$value": "#524C42",
+        "$type": "color",
+        "$description": "Darker gray — body text alternative",
+        "$extensions": { "mode": { "dark": "#D7D2C7" } }
+      },
+      "700": {
+        "$value": "#342F28",
+        "$type": "color",
+        "$description": "Darkest gray — headings, emphasis text",
+        "$extensions": { "mode": { "dark": "#EAE5DD" } }
+      }
+    },
+    "violet": {
+      "$description": "Student identity / accent color — used for student-facing features",
+      "base": {
+        "$value": "#6366F1",
+        "$type": "color",
+        "$description": "UI violet — student avatar accents, student-specific CTAs",
+        "$extensions": { "mode": { "dark": "#a78bfa" } }
+      },
+      "100": {
+        "$value": "#6366F11A",
+        "$type": "color",
+        "$description": "Violet tint — subtle student accent backgrounds",
+        "$extensions": { "mode": { "dark": "#a78bfa1F" } }
+      },
+      "hover": {
+        "$value": "#818CF8",
+        "$type": "color",
+        "$description": "Violet hover state",
+        "$extensions": { "mode": { "dark": "#c4b5fd" } }
+      }
+    }
+  },
+  "learning": {
+    "$description": "Learning module pastel accents — soft pastels in light mode, deep muted tones in dark mode. Used to differentiate learning content areas.",
+    "peach": {
+      "$value": "#F9D5E5",
+      "$type": "color",
+      "$description": "Learning module warm peach — reading and literacy content",
+      "$extensions": { "mode": { "dark": "#3D2A1A" } }
+    },
+    "blue": {
+      "$value": "#E0F7F7",
+      "$type": "color",
+      "$description": "Learning module cool blue — science and STEM content",
+      "$extensions": { "mode": { "dark": "#1A2A3D" } }
+    },
+    "green": {
+      "$value": "#DCEDC8",
+      "$type": "color",
+      "$description": "Learning module soft green — social studies and environment",
+      "$extensions": { "mode": { "dark": "#1A2E1A" } }
+    },
+    "mauve": {
+      "$value": "#F2B8D6",
+      "$type": "color",
+      "$description": "Learning module mauve — arts and creative content",
+      "$extensions": { "mode": { "dark": "#3D1A30" } }
+    },
+    "lavender": {
+      "$value": "#E8EEFF",
+      "$type": "color",
+      "$description": "Learning module lavender — math and logic content",
+      "$extensions": { "mode": { "dark": "#2A1E3D" } }
+    },
+    "buttercup": {
+      "$value": "#D4F5F5",
+      "$type": "color",
+      "$description": "Learning module buttercup — general enrichment content",
+      "$extensions": { "mode": { "dark": "#3D351A" } }
+    }
+  },
+  "sparky": {
+    "$description": "Sparky AI assistant identity colors — gold-based, consistent across modes",
+    "base": {
+      "$value": "#F2C94C",
+      "$type": "color",
+      "$description": "Sparky gold — AI assistant identity color, chat bubbles, AI indicators"
+    },
+    "100": {
+      "$value": "#F2C94C26",
+      "$type": "color",
+      "$description": "Sparky tint — AI message backgrounds, suggestion cards",
+      "$extensions": { "mode": { "dark": "#F2C94C1A" } }
+    },
+    "border": {
+      "$value": "#F2C94C4D",
+      "$type": "color",
+      "$description": "Sparky border — AI element borders, chat container outlines",
+      "$extensions": { "mode": { "dark": "#F2C94C33" } }
+    }
+  }
+}

@@ -1,0 +1,76 @@
+# Flint Design System
+
+> A design system for K-12 education software built with Next.js 16, Tailwind CSS v4, and shadcn/ui. 55 components, 90+ design tokens with light/dark mode support.
+
+## Foundations
+
+- [Color](/foundations/color): Brand palette (orange, cream, dark), UI color scales (orange, red, blue, green, gray, violet), learning pastels, Sparky AI gold
+- [Typography](/foundations/typography): GT Super Display (headings), Inter (body), JetBrains Mono (code)
+- [Spacing](/foundations/spacing): 4px base grid, padding and gap tokens
+- [Radius](/foundations/radius): 4-step scale — sm (4px), md (6px), lg (8px), xl (12px)
+- [Tokens](/foundations/tokens): Full token reference with CSS variable names and values
+- [Iconography](/foundations/iconography): Tabler icons library, sizing and color conventions
+- [Accessibility](/foundations/accessibility): WCAG 2.1 AA compliance, color contrast requirements
+
+## Components
+
+### Actions
+- [Buttons](/buttons): Button (6 variants: default, secondary, destructive, outline, ghost, link; 4 sizes: sm, default, lg, icon), ButtonGroup
+
+### Form Controls
+- [Inputs](/inputs): Input, InputGroup, InputOTP, Textarea, Checkbox, RadioGroup, Switch, Select, NativeSelect, Multiselect, Label, Field
+
+### Surfaces
+- [Cards](/cards): Card with composable CardHeader, CardTitle, CardDescription, CardContent, CardFooter
+- [Surfaces](/surfaces): Dialog, AlertDialog, Sheet, Drawer, Popover, HoverCard, Tooltip
+
+### Navigation
+- [Navigation](/navigation): Tabs, NavigationMenu, Menubar, Breadcrumb, Pagination, Sidebar
+
+### Overlays
+- [Overlays](/overlays): DropdownMenu, ContextMenu, Command (palette)
+
+### Data Display
+- [Data Display](/data-display): Table, Badge (5 variants), Avatar, Calendar, Chart (Recharts), Carousel
+
+### Feedback & Status
+- [Status](/status): Progress, Slider, Skeleton, Spinner
+- [Feedback](/feedback): Alert (4 variants), Sonner (toast notifications)
+
+### Layout
+- [Layout](/layout): Accordion, Collapsible, ResizablePanel, ScrollArea, Separator, AspectRatio
+
+### Typography & Text
+- [Typography](/typography): Text style scale and usage guidelines
+- [Text & Code](/text-code): Kbd (keyboard shortcut display), code blocks
+
+### Patterns
+- [Messaging](/messaging): Empty state pattern
+
+## Token Architecture
+
+Three-layer system:
+1. **Global tokens** — Raw CSS custom properties in `:root` (e.g., `--ui-blue: #5658F1`)
+2. **Semantic tokens** — Alias tokens via `var()` references (e.g., `--accent: var(--ui-blue)`)
+3. **Tailwind mappings** — `@theme inline` maps CSS vars to utility classes (e.g., `bg-accent` resolves to `var(--accent)`)
+
+Dark mode: `.dark` class on `<html>` overrides both global and semantic tokens.
+
+Machine-readable token files available in W3C DTCG format at `tokens/` in the repository.
+
+## Technical Stack
+
+- **Framework**: Next.js 16 (static export)
+- **Styling**: Tailwind CSS v4 with `@theme inline`
+- **Components**: shadcn/ui (Radix UI primitives + Tailwind)
+- **Icons**: Tabler Icons (`@tabler/icons-react`)
+- **Charts**: Recharts
+- **Fonts**: GT Super Display, Inter, JetBrains Mono
+
+## Source
+
+- Repository: https://github.com/FlintK12/flint-design
+- Component source: `flint-component-library/src/components/ui/`
+- Token source: `flint-component-library/src/app/globals.css`
+- DTCG tokens: `flint-component-library/tokens/`
+- Deployed: https://flintk12.github.io/flint-design/

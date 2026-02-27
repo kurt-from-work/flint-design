@@ -24,7 +24,7 @@ const uiCream = [
   { name: "Pale Cream", var: "brand-pale-cream", hex: "#FFFAF5" },
   { name: "Cream", var: "brand-cream", hex: "#FFF8F0" },
   { name: "Warm Cream", var: "warm-cream", hex: "#FFF0E0" },
-  { name: "Dark Cream", var: "dark-cream", hex: "#F5D5B8" },
+  { name: "Dark Cream", var: "dark-cream", hex: "#E6BE9F" },
 ];
 
 const uiBrown = [
@@ -75,6 +75,37 @@ const learningPastels = [
   { name: "Teal Tint", var: "learning-buttercup", hex: "#D4F5F5", usage: "Mathematics, logic, and problem-solving" },
 ];
 
+const statusColors = [
+  {
+    name: "Green",
+    var: "status-green",
+    light: "#0D9488",
+    dark: "#2DD4BF",
+    usage: "Success, completion, positive scores, and passing grades.",
+  },
+  {
+    name: "Yellow",
+    var: "status-yellow",
+    light: "#D97706",
+    dark: "#FBBF24",
+    usage: "Warnings, in-progress states, and needs-attention indicators.",
+  },
+  {
+    name: "Red",
+    var: "status-red",
+    light: "#BE123C",
+    dark: "#FB7185",
+    usage: "Errors, failing grades, overdue items, and critical alerts.",
+  },
+  {
+    name: "Blue",
+    var: "status-blue",
+    light: "#5658F1",
+    dark: "#8384F5",
+    usage: "Informational states, links, help indicators, and neutral status.",
+  },
+];
+
 const semanticTokens = [
   { name: "Background", var: "background", fg: "foreground" },
   { name: "Card", var: "card", fg: "card-foreground" },
@@ -95,99 +126,120 @@ const sidebarColors = [
 const themePairings = [
   {
     token: "background",
-    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
-    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    light: { label: "Warm White", hex: "#FEFCF9", var: "" },
+    dark: { label: "Dark Base", hex: "#1C1618", var: "" },
   },
   {
     token: "foreground",
-    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
-    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "card",
-    light: { label: "White", hex: "#FFFFFF", var: "brand-white" },
-    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
+    light: { label: "White", hex: "#FFFFFF", var: "" },
+    dark: { label: "Dark Card", hex: "#251E20", var: "" },
   },
   {
     token: "card-foreground",
-    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
-    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "popover",
-    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
-    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
+    light: { label: "White", hex: "#FFFFFF", var: "" },
+    dark: { label: "Dark Card", hex: "#251E20", var: "" },
   },
   {
     token: "popover-foreground",
-    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
-    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "primary",
-    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
-    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    light: { label: "Orange", hex: "#E84530", var: "" },
+    dark: { label: "Orange Light", hex: "#F05A3E", var: "" },
   },
   {
     token: "primary-foreground",
-    light: { label: "Warm White", hex: "#FFFCF9", var: "" },
-    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    light: { label: "White", hex: "#FFFFFF", var: "" },
+    dark: { label: "White", hex: "#FFFFFF", var: "" },
   },
   {
     token: "secondary",
-    light: { label: "Warm Cream", hex: "#FFF0E0", var: "warm-cream" },
-    dark: { label: "Brown", hex: "#3D2420", var: "" },
+    light: { label: "Warm Fill", hex: "#F4F1ED", var: "" },
+    dark: { label: "Dark Fill", hex: "#2E2528", var: "" },
   },
   {
     token: "secondary-foreground",
-    light: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
-    dark: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "muted",
-    light: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
-    dark: { label: "Brown", hex: "#331C18", var: "" },
+    light: { label: "Warm Fill", hex: "#F4F1ED", var: "" },
+    dark: { label: "Dark Fill", hex: "#2E2528", var: "" },
   },
   {
     token: "muted-foreground",
-    light: { label: "Muted Brown", hex: "#5A5347", var: "brand-brown" },
-    dark: { label: "Warm Gray", hex: "#C8B8A9", var: "" },
+    light: { label: "Muted Text", hex: "#5C5650", var: "" },
+    dark: { label: "Muted Text", hex: "#B0A89F", var: "" },
   },
   {
     token: "accent",
-    light: { label: "Indigo 500", hex: "#5658F1", var: "ui-blue" },
-    dark: { label: "Indigo 500", hex: "#5658F1", var: "ui-blue" },
+    light: { label: "Warm Fill", hex: "#F4F1ED", var: "" },
+    dark: { label: "Dark Fill", hex: "#2E2528", var: "" },
+  },
+  {
+    token: "accent-foreground",
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "destructive",
-    light: { label: "Red 500", hex: "#BE123C", var: "ui-red" },
-    dark: { label: "Red 500", hex: "#BE123C", var: "ui-red" },
+    light: { label: "Red", hex: "#BE123C", var: "" },
+    dark: { label: "Red Light", hex: "#E11D48", var: "" },
   },
   {
     token: "border",
-    light: { label: "Warm 10%", hex: "rgba(60,50,38,0.10)", var: "" },
-    dark: { label: "White 10%", hex: "rgba(255,255,255,0.1)", var: "" },
+    light: { label: "Warm Border", hex: "#E5DED6", var: "" },
+    dark: { label: "Dark Border", hex: "#4A3A35", var: "" },
+  },
+  {
+    token: "input-border",
+    light: { label: "Input Border", hex: "#9B9488", var: "ui-gray-400" },
+    dark: { label: "Input Border", hex: "#9B9488", var: "ui-gray-400" },
   },
   {
     token: "sidebar",
-    light: { label: "Brand Cream", hex: "#FFF8F0", var: "brand-cream" },
-    dark: { label: "Brand Dark", hex: "#160D0E", var: "brand-dark" },
+    light: { label: "Sidebar Light", hex: "#F6F3EE", var: "" },
+    dark: { label: "Dark Base", hex: "#181215", var: "" },
+  },
+  {
+    token: "sidebar-foreground",
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
   {
     token: "sidebar-accent",
-    light: { label: "Dark Cream", hex: "#F5D5B8", var: "dark-cream" },
-    dark: { label: "Deep Brown", hex: "#2E1614", var: "" },
+    light: { label: "Sidebar Accent", hex: "#F5EDE4", var: "" },
+    dark: { label: "Dark Card", hex: "#2E2528", var: "" },
+  },
+  {
+    token: "sidebar-accent-foreground",
+    light: { label: "Warm Black", hex: "#1A1210", var: "" },
+    dark: { label: "Warm Cream", hex: "#F5F0EB", var: "" },
   },
 ];
 
 const colorRoles = [
-  { scale: "Orange", role: "Primary", usage: "Primary actions, buttons, links, and interactive elements. The main call-to-action color across the interface." },
+  { scale: "Orange", role: "Primary", usage: "Primary actions, buttons, CTAs, links, and interactive elements. The main call-to-action color across the interface." },
   { scale: "Cream", role: "Light Tones", usage: "Light backgrounds, card surfaces, input fields, and content areas in light mode." },
   { scale: "Brown", role: "Dark Tones", usage: "Dark surfaces, card backgrounds in dark mode, borders, and secondary text on light backgrounds." },
-  { scale: "Gray", role: "Text", usage: "Body text, icons, dividers, placeholder text, and muted secondary content." },
+  { scale: "Gray", role: "Text & Neutrals", usage: "Body text, icons, dividers, placeholder text, muted secondary content, and input borders." },
   { scale: "Red", role: "Destructive", usage: "Error states, destructive actions, validation messages, and danger alerts." },
-  { scale: "Indigo", role: "Support", usage: "Informational elements, accent highlights, focus rings, and secondary actions." },
+  { scale: "Yellow", role: "Warning", usage: "Warning states, caution indicators, and attention-required alerts." },
   { scale: "Green", role: "Success", usage: "Success states, positive feedback, completion indicators, and progress markers." },
+  { scale: "Blue", role: "Informational", usage: "Informational elements, help indicators, and neutral status signals." },
 ];
 
 const tokenNaming = [
@@ -270,7 +322,6 @@ export default function ColorPage() {
         </p>
         <h1
           className="text-3xl font-bold tracking-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
         >
           Color
         </h1>
@@ -404,6 +455,14 @@ export default function ColorPage() {
         title="UI Color Scales"
         description="Functional color scales for daily UI use. Each scale provides light (100), hover, default (500), and dark (900) stops. The gray scale uses an extended 8-step range (50-700) for fine-grained text and neutral control."
       >
+        <div className="rounded-md border border-border bg-muted/50 px-4 py-3 text-xs text-muted-foreground mb-6">
+          <strong className="text-foreground">Note for engineers:</strong> Prefer semantic tokens
+          (e.g. <code className="font-mono">--primary</code>,{" "}
+          <code className="font-mono">--destructive</code>,{" "}
+          <code className="font-mono">--border</code>) over raw primitive variables whenever
+          possible. Primitives are retained for backward compatibility, but semantic tokens
+          ensure your components adapt correctly across light and dark themes.
+        </div>
         <div className="space-y-6">
           <ColorScaleRow colors={uiOrange} label="Orange (Primary)" />
           <ColorScaleRow colors={uiCream} label="Cream (Light Tones)" />
@@ -430,6 +489,39 @@ export default function ColorPage() {
               <div>
                 <p className="text-sm font-medium">{c.name}</p>
                 <p className="text-xs text-muted-foreground font-mono">{c.hex}</p>
+                <p className="text-[10px] text-muted-foreground/70 font-mono">--{c.var}</p>
+                <p className="text-xs text-muted-foreground mt-1">{c.usage}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </ShowcaseSection>
+
+      {/* Status Colors */}
+      <ShowcaseSection
+        title="Status Colors"
+        description="Dedicated status tokens for data visualization and contextual feedback. These are used for grades, scores, progress indicators, and alerts. Never use status colors for decoration — they are reserved for conveying meaning."
+      >
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {statusColors.map((c) => (
+            <div key={c.var} className="flex items-start gap-3">
+              <div className="flex gap-1 shrink-0 mt-0.5">
+                <div
+                  className="h-10 w-10 rounded-l-md border border-border"
+                  style={{ backgroundColor: c.light }}
+                  title="Light mode"
+                />
+                <div
+                  className="h-10 w-10 rounded-r-md border border-border"
+                  style={{ backgroundColor: c.dark }}
+                  title="Dark mode"
+                />
+              </div>
+              <div>
+                <p className="text-sm font-medium">{c.name}</p>
+                <p className="text-xs text-muted-foreground font-mono">
+                  Light: {c.light} / Dark: {c.dark}
+                </p>
                 <p className="text-[10px] text-muted-foreground/70 font-mono">--{c.var}</p>
                 <p className="text-xs text-muted-foreground mt-1">{c.usage}</p>
               </div>

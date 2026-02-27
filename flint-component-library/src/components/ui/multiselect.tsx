@@ -91,7 +91,7 @@ function Multiselect({
             {selectedOptions.map((opt) => (
               <Badge
                 key={opt.value}
-                variant="secondary"
+                variant="outline"
                 className="gap-1 pr-1"
               >
                 {variant === "list" && opt.icon && (

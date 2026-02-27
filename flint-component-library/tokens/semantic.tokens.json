@@ -1,0 +1,227 @@
+{
+  "semantic": {
+    "$description": "Semantic surface and foreground tokens — the shadcn/ui contract layer. These are the tokens components consume directly via Tailwind classes like bg-background, text-foreground, etc.",
+    "background": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Page background — main content area surface",
+      "$extensions": { "mode": { "dark": "{brand.dark}" } }
+    },
+    "foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Primary text color — headings and body text",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "card": {
+      "$value": "{brand.white}",
+      "$type": "color",
+      "$description": "Card surface — elevated content containers, modals",
+      "$extensions": { "mode": { "dark": "#2E1614" } }
+    },
+    "card-foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Text color on card surfaces",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "popover": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Popover and dropdown surface color",
+      "$extensions": { "mode": { "dark": "#2E1614" } }
+    },
+    "popover-foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Text on popover surfaces",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "primary": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Primary action color — default buttons, important links",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "primary-foreground": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Text on primary-colored elements",
+      "$extensions": { "mode": { "dark": "{brand.dark}" } }
+    },
+    "secondary": {
+      "$value": "#EBDAC8",
+      "$type": "color",
+      "$description": "Secondary action color — outline buttons, less prominent actions",
+      "$extensions": { "mode": { "dark": "#3D2420" } }
+    },
+    "secondary-hover": {
+      "$value": "#F7EDE2",
+      "$type": "color",
+      "$description": "Hover state for secondary elements",
+      "$extensions": { "mode": { "dark": "#4A2E28" } }
+    },
+    "secondary-foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Text on secondary-colored elements",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "muted": {
+      "$value": "#F0E4D4",
+      "$type": "color",
+      "$description": "Muted background — subtle section differentiation, disabled containers",
+      "$extensions": { "mode": { "dark": "#331C18" } }
+    },
+    "muted-foreground": {
+      "$value": "{brand.brown}",
+      "$type": "color",
+      "$description": "De-emphasized text — descriptions, help text, timestamps",
+      "$extensions": { "mode": { "dark": "#C8B8A9" } }
+    },
+    "accent": {
+      "$value": "{ui.blue.base}",
+      "$type": "color",
+      "$description": "Accent color — highlights, selected states, focus indicators. Resolves through ui.blue which has its own dark mode value."
+    },
+    "accent-foreground": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Text on accent-colored elements",
+      "$extensions": { "mode": { "dark": "#FFFEFB" } }
+    },
+    "destructive": {
+      "$value": "{ui.red.base}",
+      "$type": "color",
+      "$description": "Destructive action color — delete buttons, error states. Resolves through ui.red which has its own dark mode value."
+    },
+    "destructive-foreground": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Text on destructive-colored elements",
+      "$extensions": { "mode": { "dark": "#FFFEFB" } }
+    },
+    "border": {
+      "$value": "#3C32261A",
+      "$type": "color",
+      "$description": "Default border color — subtle warm-tinted separator",
+      "$extensions": { "mode": { "dark": "#FFFFFF1A" } }
+    },
+    "input": {
+      "$value": "#00000000",
+      "$type": "color",
+      "$description": "Input background — transparent by default, filled by input-background"
+    },
+    "input-border": {
+      "$value": "{ui.gray.400}",
+      "$type": "color",
+      "$description": "Input border color — visible field boundary",
+      "$extensions": { "mode": { "dark": "{ui.gray.500}" } }
+    },
+    "input-background": {
+      "$value": "{brand.white}",
+      "$type": "color",
+      "$description": "Input field fill color",
+      "$extensions": { "mode": { "dark": "#331C18" } }
+    },
+    "input-focus": {
+      "$value": "{ui.blue.base}",
+      "$type": "color",
+      "$description": "Input focus ring color — indicates keyboard focus"
+    },
+    "switch-background": {
+      "$value": "{ui.gray.100}",
+      "$type": "color",
+      "$description": "Switch track background in off state",
+      "$extensions": { "mode": { "dark": "#321314" } }
+    },
+    "ring": {
+      "$value": "{ui.blue.base}",
+      "$type": "color",
+      "$description": "Global focus ring color for all interactive elements"
+    }
+  },
+  "chart": {
+    "$description": "Data visualization palette — 5 harmonious colors for charts and graphs",
+    "1": {
+      "$value": "{ui.blue.base}",
+      "$type": "color",
+      "$description": "Chart primary — blue, use for main data series",
+      "$extensions": { "mode": { "dark": "{ui.blue.hover}" } }
+    },
+    "2": {
+      "$value": "{ui.green.base}",
+      "$type": "color",
+      "$description": "Chart secondary — green, use for positive/growth data",
+      "$extensions": { "mode": { "dark": "{ui.green.hover}" } }
+    },
+    "3": {
+      "$value": "{ui.red.base}",
+      "$type": "color",
+      "$description": "Chart tertiary — red, use for alerts/negative data",
+      "$extensions": { "mode": { "dark": "{ui.red.hover}" } }
+    },
+    "4": {
+      "$value": "{brand.brown}",
+      "$type": "color",
+      "$description": "Chart quaternary — brown, use for neutral comparison data",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "5": {
+      "$value": "{ui.blue.hover}",
+      "$type": "color",
+      "$description": "Chart quinary — light blue, use for supplementary series",
+      "$extensions": { "mode": { "dark": "{ui.orange.base}" } }
+    }
+  },
+  "sidebar": {
+    "$description": "Sidebar navigation chrome tokens — used by the app shell sidebar component",
+    "background": {
+      "$value": "{brand.cream}",
+      "$type": "color",
+      "$description": "Sidebar surface color",
+      "$extensions": { "mode": { "dark": "{brand.dark}" } }
+    },
+    "foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Sidebar text and icon color",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "primary": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Sidebar active/selected item color",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "primary-foreground": {
+      "$value": "#FFFCF9",
+      "$type": "color",
+      "$description": "Text on sidebar active items",
+      "$extensions": { "mode": { "dark": "{brand.dark}" } }
+    },
+    "accent": {
+      "$value": "{brand.dark-cream}",
+      "$type": "color",
+      "$description": "Sidebar hover state and secondary emphasis",
+      "$extensions": { "mode": { "dark": "#2E1614" } }
+    },
+    "accent-foreground": {
+      "$value": "{brand.dark}",
+      "$type": "color",
+      "$description": "Text on sidebar hover/accent elements",
+      "$extensions": { "mode": { "dark": "{brand.cream}" } }
+    },
+    "border": {
+      "$value": "{ui.gray.200}",
+      "$type": "color",
+      "$description": "Sidebar section dividers",
+      "$extensions": { "mode": { "dark": "#FFFFFF14" } }
+    },
+    "ring": {
+      "$value": "{ui.blue.base}",
+      "$type": "color",
+      "$description": "Sidebar focus ring for keyboard navigation"
+    }
+  }
+}

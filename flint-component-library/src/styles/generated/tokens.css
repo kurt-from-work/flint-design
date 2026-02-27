@@ -1,0 +1,101 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --flint-brand-orange: #e84530; /** Primary brand mark color — Flint orange. Use for brand identity only, not UI actions. */
+  --flint-brand-cream: #fff8f0; /** Primary brand background — warm cream. Main surface in light mode, text color in dark mode. */
+  --flint-brand-dark: #160d0e; /** Brand near-black with warm undertone. Primary text in light mode, background in dark mode. */
+  --flint-brand-dark-hover: #4a2426; /** Hover state for brand dark backgrounds. */
+  --flint-brand-dark-accent: #1e0a0a; /** Deepest dark accent for maximum contrast emphasis. */
+  --flint-brand-dark-cream: #e6be9f; /** Muted cream for sidebar accents and secondary surfaces. */
+  --flint-brand-white: #ffffff; /** Pure white — card backgrounds in light mode. */
+  --flint-brand-pale-cream: #fffaf5; /** Barely-there cream — subtle background differentiation. */
+  --flint-brand-warm-cream: #fff0e0; /** Warmer cream for highlighted sections and callouts. */
+  --flint-brand-brown: #5a5347; /** Warm brown — muted foreground text, descriptions, placeholders. */
+  --flint-brand-deep-brown: #24100f; /** Deep brown — darkest neutral in the brand palette. */
+  --flint-gradient-primary: linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%); /** Primary brand gradient — orange to rose to indigo. Use for hero sections and brand emphasis. */
+  --flint-gradient-primary-hover: linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%); /** Hover state of primary gradient — lighter version. */
+  --flint-ui-orange-100: #fbdabb; /** Orange tint — backgrounds, subtle fills, badges */
+  --flint-ui-orange-900: #7c2d12; /** Orange dark — text on light orange backgrounds */
+  --flint-ui-orange-base: #d4431a; /** Default UI orange — buttons, links, active states */
+  --flint-ui-orange-hover: #e84530; /** Orange hover state for interactive elements */
+  --flint-ui-red-100: #fecdd3; /** Red tint — error message backgrounds, alert fills */
+  --flint-ui-red-900: #881337; /** Red dark — text on light red backgrounds */
+  --flint-ui-red-base: #be123c; /** Default UI red — destructive buttons, error text, validation */
+  --flint-ui-red-hover: #e11d48; /** Red hover state */
+  --flint-ui-blue-100: #e0e0fc; /** Blue tint — focus ring backgrounds, selection highlights */
+  --flint-ui-blue-900: #3638c1; /** Blue dark — text on light blue backgrounds */
+  --flint-ui-blue-base: #5658f1; /** Default UI blue — accent, focus rings, links, active nav items */
+  --flint-ui-blue-hover: #8384f5; /** Blue hover state */
+  --flint-ui-green-100: #d1fae5; /** Green tint — success message backgrounds */
+  --flint-ui-green-900: #016450; /** Green dark — text on light green backgrounds */
+  --flint-ui-green-base: #047857; /** Default UI green — success indicators, progress bars, check marks */
+  --flint-ui-green-hover: #10b981; /** Green hover state */
+  --flint-ui-gray-50: #faf8f5; /** Lightest gray — subtle page section backgrounds */
+  --flint-ui-gray-100: #f1ece6; /** Light gray — secondary backgrounds, switch tracks, table headers */
+  --flint-ui-gray-200: #dfd9d1; /** Gray — borders, dividers, sidebar borders */
+  --flint-ui-gray-300: #c0b9ae; /** Mid-light gray — disabled states, inactive elements */
+  --flint-ui-gray-400: #9b9488; /** Mid gray — placeholder text, input borders, icons */
+  --flint-ui-gray-500: #756f63; /** Dark gray — secondary text, captions */
+  --flint-ui-gray-600: #524c42; /** Darker gray — body text alternative */
+  --flint-ui-gray-700: #342f28; /** Darkest gray — headings, emphasis text */
+  --flint-ui-violet-100: rgba(99, 102, 241, 0.1); /** Violet tint — subtle student accent backgrounds */
+  --flint-ui-violet-base: #6366f1; /** UI violet — student avatar accents, student-specific CTAs */
+  --flint-ui-violet-hover: #818cf8; /** Violet hover state */
+  --flint-learning-peach: #f9d5e5; /** Learning module warm peach — reading and literacy content */
+  --flint-learning-blue: #e0f7f7; /** Learning module cool blue — science and STEM content */
+  --flint-learning-green: #dcedc8; /** Learning module soft green — social studies and environment */
+  --flint-learning-mauve: #f2b8d6; /** Learning module mauve — arts and creative content */
+  --flint-learning-lavender: #e8eeff; /** Learning module lavender — math and logic content */
+  --flint-learning-buttercup: #d4f5f5; /** Learning module buttercup — general enrichment content */
+  --flint-sparky-100: rgba(242, 201, 76, 0.15); /** Sparky tint — AI message backgrounds, suggestion cards */
+  --flint-sparky-base: #f2c94c; /** Sparky gold — AI assistant identity color, chat bubbles, AI indicators */
+  --flint-sparky-border: rgba(242, 201, 76, 0.3); /** Sparky border — AI element borders, chat container outlines */
+  --flint-typography-font-family-display: 'GT Super Display', 'Libre Baskerville', Georgia, serif; /** Display font — headings, hero text, marketing copy. Falls back to Libre Baskerville (Google Fonts) when GT Super is unavailable. */
+  --flint-typography-font-family-body: 'Inter', system-ui, sans-serif; /** Body font — paragraphs, labels, UI text, form elements. */
+  --flint-typography-font-weight-normal: 400; /** Normal weight — body text, descriptions, form inputs */
+  --flint-typography-font-weight-medium: 500; /** Medium weight — labels, nav items, subtitles, table headers */
+  --flint-typography-font-size-base: 1rem; /** Base font size (16px) — root text sizing for the design system */
+  --flint-radius-sm: 0.25rem; /** Small radius (4px) — chips, tags, inner elements, small buttons */
+  --flint-radius-md: 0.375rem; /** Medium radius (6px) — standard buttons, inputs, form controls */
+  --flint-radius-lg: 0.5rem; /** Large radius (8px) — cards, dialogs, popovers, dropdown menus */
+  --flint-radius-xl: 0.75rem; /** Extra large radius (12px) — pills, large containers, hero sections */
+  --flint-semantic-background: #fffcf9; /** Page background — main content area surface */
+  --flint-semantic-popover: #fffcf9; /** Popover and dropdown surface color */
+  --flint-semantic-primary-foreground: #fffcf9; /** Text on primary-colored elements */
+  --flint-semantic-secondary: #ebdac8; /** Secondary action color — outline buttons, less prominent actions */
+  --flint-semantic-secondary-hover: #f7ede2; /** Hover state for secondary elements */
+  --flint-semantic-muted: #f0e4d4; /** Muted background — subtle section differentiation, disabled containers */
+  --flint-semantic-accent-foreground: #fffcf9; /** Text on accent-colored elements */
+  --flint-semantic-destructive-foreground: #fffcf9; /** Text on destructive-colored elements */
+  --flint-semantic-border: rgba(60, 50, 38, 0.1); /** Default border color — subtle warm-tinted separator */
+  --flint-semantic-input: rgba(0, 0, 0, 0); /** Input background — transparent by default, filled by input-background */
+  --flint-sidebar-primary-foreground: #fffcf9; /** Text on sidebar active items */
+  --flint-semantic-foreground: var(--flint-brand-dark); /** Primary text color — headings and body text */
+  --flint-semantic-card: var(--flint-brand-white); /** Card surface — elevated content containers, modals */
+  --flint-semantic-card-foreground: var(--flint-brand-dark); /** Text color on card surfaces */
+  --flint-semantic-popover-foreground: var(--flint-brand-dark); /** Text on popover surfaces */
+  --flint-semantic-primary: var(--flint-brand-dark); /** Primary action color — default buttons, important links */
+  --flint-semantic-secondary-foreground: var(--flint-brand-dark); /** Text on secondary-colored elements */
+  --flint-semantic-muted-foreground: var(--flint-brand-brown); /** De-emphasized text — descriptions, help text, timestamps */
+  --flint-semantic-accent: var(--flint-ui-blue-base); /** Accent color — highlights, selected states, focus indicators. Resolves through ui.blue which has its own dark mode value. */
+  --flint-semantic-destructive: var(--flint-ui-red-base); /** Destructive action color — delete buttons, error states. Resolves through ui.red which has its own dark mode value. */
+  --flint-semantic-input-border: var(--flint-ui-gray-400); /** Input border color — visible field boundary */
+  --flint-semantic-input-background: var(--flint-brand-white); /** Input field fill color */
+  --flint-semantic-input-focus: var(--flint-ui-blue-base); /** Input focus ring color — indicates keyboard focus */
+  --flint-semantic-switch-background: var(--flint-ui-gray-100); /** Switch track background in off state */
+  --flint-semantic-ring: var(--flint-ui-blue-base); /** Global focus ring color for all interactive elements */
+  --flint-chart-1: var(--flint-ui-blue-base); /** Chart primary — blue, use for main data series */
+  --flint-chart-2: var(--flint-ui-green-base); /** Chart secondary — green, use for positive/growth data */
+  --flint-chart-3: var(--flint-ui-red-base); /** Chart tertiary — red, use for alerts/negative data */
+  --flint-chart-4: var(--flint-brand-brown); /** Chart quaternary — brown, use for neutral comparison data */
+  --flint-chart-5: var(--flint-ui-blue-hover); /** Chart quinary — light blue, use for supplementary series */
+  --flint-sidebar-background: var(--flint-brand-cream); /** Sidebar surface color */
+  --flint-sidebar-foreground: var(--flint-brand-dark); /** Sidebar text and icon color */
+  --flint-sidebar-primary: var(--flint-brand-dark); /** Sidebar active/selected item color */
+  --flint-sidebar-accent: var(--flint-brand-dark-cream); /** Sidebar hover state and secondary emphasis */
+  --flint-sidebar-accent-foreground: var(--flint-brand-dark); /** Text on sidebar hover/accent elements */
+  --flint-sidebar-border: var(--flint-ui-gray-200); /** Sidebar section dividers */
+  --flint-sidebar-ring: var(--flint-ui-blue-base); /** Sidebar focus ring for keyboard navigation */
+}

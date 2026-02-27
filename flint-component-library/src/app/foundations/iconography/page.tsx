@@ -351,10 +351,7 @@ export default function IconographyPage() {
         <p className="text-xs font-semibold tracking-widest uppercase text-primary mb-2">
           Foundations
         </p>
-        <h1
-          className="text-3xl font-bold tracking-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
-        >
+        <h1 className="text-3xl font-bold tracking-tight mb-3">
           Iconography
         </h1>
         <p className="text-muted-foreground text-lg max-w-2xl">

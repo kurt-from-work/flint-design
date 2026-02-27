@@ -1,0 +1,73 @@
+{
+  "brand": {
+    "$description": "Immutable brand mark colors — same in light and dark modes",
+    "orange": {
+      "$value": "#E84530",
+      "$type": "color",
+      "$description": "Primary brand mark color — Flint orange. Use for brand identity only, not UI actions."
+    },
+    "cream": {
+      "$value": "#FFF8F0",
+      "$type": "color",
+      "$description": "Primary brand background — warm cream. Main surface in light mode, text color in dark mode."
+    },
+    "dark": {
+      "$value": "#160D0E",
+      "$type": "color",
+      "$description": "Brand near-black with warm undertone. Primary text in light mode, background in dark mode."
+    },
+    "dark-hover": {
+      "$value": "#4A2426",
+      "$type": "color",
+      "$description": "Hover state for brand dark backgrounds."
+    },
+    "dark-accent": {
+      "$value": "#1E0A0A",
+      "$type": "color",
+      "$description": "Deepest dark accent for maximum contrast emphasis."
+    },
+    "dark-cream": {
+      "$value": "#E6BE9F",
+      "$type": "color",
+      "$description": "Muted cream for sidebar accents and secondary surfaces."
+    },
+    "white": {
+      "$value": "#FFFFFF",
+      "$type": "color",
+      "$description": "Pure white — card backgrounds in light mode."
+    },
+    "pale-cream": {
+      "$value": "#FFFAF5",
+      "$type": "color",
+      "$description": "Barely-there cream — subtle background differentiation."
+    },
+    "warm-cream": {
+      "$value": "#FFF0E0",
+      "$type": "color",
+      "$description": "Warmer cream for highlighted sections and callouts."
+    },
+    "brown": {
+      "$value": "#5A5347",
+      "$type": "color",
+      "$description": "Warm brown — muted foreground text, descriptions, placeholders."
+    },
+    "deep-brown": {
+      "$value": "#24100F",
+      "$type": "color",
+      "$description": "Deep brown — darkest neutral in the brand palette."
+    }
+  },
+  "gradient": {
+    "$description": "Brand gradient definitions — decorative use only",
+    "primary": {
+      "$value": "linear-gradient(135deg, #E84530 0%, #E11D48 50%, #6366F1 100%)",
+      "$type": "other",
+      "$description": "Primary brand gradient — orange to rose to indigo. Use for hero sections and brand emphasis."
+    },
+    "primary-hover": {
+      "$value": "linear-gradient(135deg, #F97316 0%, #F43F5E 50%, #818CF8 100%)",
+      "$type": "other",
+      "$description": "Hover state of primary gradient — lighter version."
+    }
+  }
+}

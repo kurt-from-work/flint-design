@@ -12,10 +12,10 @@ const tokenLayers = [
     description:
       "Raw color, spacing, and font values defined as CSS custom properties. These are the actual hex codes, pixel values, and font stacks. Global tokens never change between themes.",
     examples: [
-      { token: "--brand-orange", value: "#F05023" },
-      { token: "--ui-blue", value: "#0369A1" },
-      { token: "--ui-gray-400", value: "#908A7D" },
-      { token: "--learning-lavender", value: "#C9C0E8" },
+      { token: "--brand-orange", value: "#E84530" },
+      { token: "--ui-gray-400", value: "#9B9488" },
+      { token: "--status-green", value: "#0D9488" },
+      { token: "--status-blue", value: "#5658F1" },
     ],
   },
   {
@@ -24,10 +24,10 @@ const tokenLayers = [
     description:
       "Mapped tokens that reference global tokens and swap values between light and dark mode. These are what components should use, because they adapt automatically when the theme changes.",
     examples: [
-      { token: "--background", value: "var(--brand-cream) / var(--dark-accent)" },
-      { token: "--primary", value: "var(--ui-orange) / var(--ui-orange-hover)" },
-      { token: "--card", value: "var(--brand-white) / var(--brand-deep-brown)" },
-      { token: "--muted", value: "#F7EBDA / var(--brand-brown)" },
+      { token: "--background", value: "#FEFCF9 / #1C1618" },
+      { token: "--primary", value: "#E84530 / #F05A3E" },
+      { token: "--card", value: "#FFFFFF / #2E2528" },
+      { token: "--muted-foreground", value: "#5C5650 / #B0A89F" },
     ],
   },
   {
@@ -54,6 +54,9 @@ const namingConventions = [
   { prefix: "--sidebar-*", layer: "Semantic", example: "--sidebar, --sidebar-accent", purpose: "Dedicated sidebar tokens allowing the nav to maintain a distinct visual identity." },
   { prefix: "--radius-*", layer: "Tailwind", example: "--radius-sm, --radius-lg", purpose: "Border radius scale derived from the base --radius token (0.5rem)." },
   { prefix: "--font-*", layer: "CSS", example: "--font-display, --font-mono", purpose: "Font family stacks for display, body, and monospace typefaces." },
+  { prefix: "--status-*", layer: "Global", example: "--status-green, --status-red", purpose: "Status tokens for data visualization and feedback (green, yellow, red, blue)." },
+  { prefix: "--input-*", layer: "Semantic", example: "--input-border, --input-focus", purpose: "Form input tokens for border, background, and focus ring styling." },
+  { prefix: "--z-index-*", layer: "Global", example: "--z-index-raised, --z-index-toast", purpose: "Z-index scale for layering (raised, app-backdrop, app-panel, toast)." },
 ];
 
 /* ── Page ── */
@@ -68,7 +71,6 @@ export default function TokensPage() {
         </p>
         <h1
           className="text-3xl font-bold tracking-tight mb-3"
-          style={{ fontFamily: "var(--font-display)" }}
         >
           Tokens
         </h1>
@@ -84,7 +86,7 @@ export default function TokensPage() {
         <h2 className="text-lg font-semibold mb-3">What are design tokens?</h2>
         <p className="text-sm text-muted-foreground mb-4 max-w-2xl">
           A design token is a named value that represents a design decision. Instead of
-          writing <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">#F05023</code> directly
+          writing <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">#E84530</code> directly
           in your code, you reference <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">var(--primary)</code> or
           use the Tailwind class <code className="font-mono text-xs bg-muted px-1 py-0.5 rounded">text-primary</code>.
           This abstraction means you can update every primary button in the system by changing
@@ -165,17 +167,17 @@ export default function TokensPage() {
             <div className="bg-muted/50 rounded-md p-3 space-y-1">
               <p className="text-xs font-semibold mb-2">Light mode (:root)</p>
               <div className="font-mono text-xs space-y-0.5">
-                <p>--background: <span className="text-muted-foreground">var(--brand-cream)</span></p>
-                <p>--foreground: <span className="text-muted-foreground">var(--brand-dark)</span></p>
-                <p>--card: <span className="text-muted-foreground">var(--brand-white)</span></p>
+                <p>--background: <span className="text-muted-foreground">#FEFCF9</span></p>
+                <p>--foreground: <span className="text-muted-foreground">#1A1210</span></p>
+                <p>--card: <span className="text-muted-foreground">#FFFFFF</span></p>
               </div>
             </div>
             <div className="bg-muted/50 rounded-md p-3 space-y-1">
               <p className="text-xs font-semibold mb-2">Dark mode (.dark)</p>
               <div className="font-mono text-xs space-y-0.5">
-                <p>--background: <span className="text-muted-foreground">var(--dark-accent)</span></p>
-                <p>--foreground: <span className="text-muted-foreground">var(--brand-cream)</span></p>
-                <p>--card: <span className="text-muted-foreground">var(--brand-deep-brown)</span></p>
+                <p>--background: <span className="text-muted-foreground">#1C1618</span></p>
+                <p>--foreground: <span className="text-muted-foreground">#F5F0EB</span></p>
+                <p>--card: <span className="text-muted-foreground">#2E2528</span></p>
               </div>
             </div>
           </div>
@@ -244,9 +246,9 @@ export default function TokensPage() {
             <p>import {"{"} flintTokens {"}"} from &quot;@/lib/flint-tokens&quot;;</p>
             <p>&nbsp;</p>
             <p className="text-muted-foreground">{"// Usage"}</p>
-            <p>flintTokens.colors.brand.orange  <span className="text-muted-foreground">// &quot;#F05023&quot;</span></p>
-            <p>flintTokens.colors.ui.gray[400]  <span className="text-muted-foreground">// &quot;#908A7D&quot;</span></p>
-            <p>flintTokens.colors.ui.blue[500]  <span className="text-muted-foreground">// &quot;#0369A1&quot;</span></p>
+            <p>flintTokens.colors.brand.orange  <span className="text-muted-foreground">// &quot;#E84530&quot;</span></p>
+            <p>flintTokens.colors.ui.gray[400]  <span className="text-muted-foreground">// &quot;#9B9488&quot;</span></p>
+            <p>flintTokens.colors.status.green  <span className="text-muted-foreground">// &quot;#0D9488&quot;</span></p>
           </div>
         </div>
       </ShowcaseSection>

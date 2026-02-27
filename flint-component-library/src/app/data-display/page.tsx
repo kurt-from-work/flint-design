@@ -93,10 +93,10 @@ export default function DataDisplayPage() {
                   <Badge
                     variant={
                       student.status === "Active"
-                        ? "default"
+                        ? "success"
                         : student.status === "Inactive"
-                        ? "secondary"
-                        : "outline"
+                        ? "outline"
+                        : "danger"
                     }
                   >
                     {student.status}
