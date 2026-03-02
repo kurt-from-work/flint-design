@@ -224,22 +224,22 @@ export function ChatBox({
           </DialogHeader>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <button className="flex items-center gap-3 p-4 rounded-lg bg-learning-blue/30 border-none cursor-pointer transition-colors hover:bg-learning-blue/50 text-left">
-              <Upload className="size-5 text-accent" /><span className="text-sm font-medium text-accent">Drag and drop file(s)</span>
+              <Upload className="size-5 text-primary" /><span className="text-sm font-medium text-primary">Drag and drop file(s)</span>
             </button>
             <button className="flex items-center gap-3 p-4 rounded-lg bg-learning-blue/30 border-none cursor-pointer transition-colors hover:bg-learning-blue/50 text-left">
-              <svg className="size-5" viewBox="0 0 24 24" fill="none"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="currentColor" className="text-accent" /></svg>
-              <span className="text-sm font-medium text-accent">Google Drive</span>
+              <svg className="size-5" viewBox="0 0 24 24" fill="none"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71L12 2z" fill="currentColor" className="text-primary" /></svg>
+              <span className="text-sm font-medium text-primary">Google Drive</span>
             </button>
             <button className="flex items-center gap-3 p-4 rounded-lg bg-learning-blue/30 border-none cursor-pointer transition-colors hover:bg-learning-blue/50 text-left">
-              <svg className="size-5" viewBox="0 0 24 24" fill="none"><path d="M19 13a5 5 0 0 0-5-5h-4a5 5 0 0 0 0 10h4" stroke="currentColor" strokeWidth="2" className="text-accent" /></svg>
-              <span className="text-sm font-medium text-accent">OneDrive</span>
+              <svg className="size-5" viewBox="0 0 24 24" fill="none"><path d="M19 13a5 5 0 0 0-5-5h-4a5 5 0 0 0 0 10h4" stroke="currentColor" strokeWidth="2" className="text-primary" /></svg>
+              <span className="text-sm font-medium text-primary">OneDrive</span>
             </button>
           </div>
           <div className="flex items-center justify-between gap-4 mt-2">
             <div className="flex items-center gap-2"><Paperclip className="size-4 text-muted-foreground" /><span className="text-sm font-medium text-foreground">All attachments</span></div>
             <div className="relative">
               <Search className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
-              <input type="text" placeholder="Search attachments" className="pl-8 pr-3 py-1.5 text-sm rounded-md border border-border bg-transparent outline-none focus:border-accent w-56" />
+              <input type="text" placeholder="Search attachments" className="pl-8 pr-3 py-1.5 text-sm rounded-md border border-border bg-transparent outline-none focus:border-primary w-56" />
             </div>
           </div>
           <div className="border border-dashed border-border rounded-lg py-8 flex items-center justify-center mt-1">

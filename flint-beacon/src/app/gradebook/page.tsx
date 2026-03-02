@@ -455,9 +455,15 @@ export default function GradebookPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {sorted.map(({ student, scores, average }) => (
-                <tr key={student.id} className="transition-colors hover:bg-secondary/20">
-                  <td className="px-4 py-2.5 sticky left-0 bg-card z-10">
+              {sorted.map(({ student, scores, average }, rowIdx) => (
+                <tr key={student.id} className={cn(
+                  'transition-colors hover:bg-secondary/20',
+                  rowIdx % 2 === 1 && 'bg-[var(--ui-gray-50)] dark:bg-[rgba(255,245,235,0.03)]'
+                )}>
+                  <td className={cn(
+                    'px-4 py-2.5 sticky left-0 z-10',
+                    rowIdx % 2 === 1 ? 'bg-[var(--ui-gray-50)] dark:bg-[rgba(255,245,235,0.03)]' : 'bg-card'
+                  )}>
                     <Link href={`/analytics/students/${student.id}`} className="flex items-center gap-2.5 no-underline">
                       {student.avatar ? (
                         // eslint-disable-next-line @next/next/no-img-element
@@ -481,7 +487,10 @@ export default function GradebookPage() {
                       onSave={gradebook.updateScore}
                     />
                   ))}
-                  <td className="px-4 py-2.5 text-center sticky right-0 bg-card z-10">
+                  <td className={cn(
+                    'px-4 py-2.5 text-center sticky right-0 z-10',
+                    rowIdx % 2 === 1 ? 'bg-[var(--ui-gray-50)] dark:bg-[rgba(255,245,235,0.03)]' : 'bg-card'
+                  )}>
                     <span className={cn(
                       'text-sm font-semibold',
                       average !== null

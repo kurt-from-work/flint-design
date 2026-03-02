@@ -166,7 +166,7 @@ export function Sidebar({
             </button>
             {!collapsed && (
               <button
-                className="w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent text-muted-foreground cursor-pointer transition-all duration-50 hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/10 flex-shrink-0 -mt-0.5"
+                className="w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent text-muted-foreground cursor-pointer transition-all duration-50 hover:bg-sidebar-hover hover:text-sidebar-foreground flex-shrink-0 -mt-0.5"
                 onClick={onToggle}
                 aria-label="Collapse sidebar"
               >
@@ -262,7 +262,7 @@ export function Sidebar({
                 {/* Add class button — teacher/admin only */}
                 {!isStudent && (
                   <button
-                    className="w-[18px] h-[18px] rounded flex items-center justify-center border-none bg-transparent text-muted-foreground cursor-pointer transition-all duration-50 hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/10"
+                    className="w-[18px] h-[18px] rounded flex items-center justify-center border-none bg-transparent text-muted-foreground cursor-pointer transition-all duration-50 hover:bg-sidebar-hover hover:text-sidebar-foreground"
                     onClick={() => setAddGroupOpen(!addGroupOpen)}
                     aria-label="Add class"
                     aria-expanded={addGroupOpen}
@@ -307,8 +307,8 @@ export function Sidebar({
                   aria-current={pathname === `/classes/${cls.id}` ? 'page' : undefined}
                   className={cn(
                     'flex items-center gap-2.5 py-2 px-3 rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-all duration-50 whitespace-nowrap overflow-hidden text-ellipsis mb-0.5',
-                    'hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/10',
-                    pathname === `/classes/${cls.id}` && 'bg-secondary text-foreground'
+                    'hover:bg-sidebar-hover hover:text-sidebar-foreground',
+                    pathname === `/classes/${cls.id}` && 'bg-sidebar-accent text-foreground font-semibold border-l-[3px] border-sidebar-active'
                   )}
                 >
                   <span className="text-sm w-[18px] inline-flex items-center justify-center flex-shrink-0 text-center">
@@ -396,7 +396,7 @@ export function Sidebar({
               <button
                 aria-label="User menu"
                 className={cn(
-                  'flex items-center gap-2.5 py-2 px-2.5 rounded-lg cursor-pointer transition-colors duration-50 w-full hover:bg-black/[0.06] dark:hover:bg-white/10 border-none bg-transparent data-[state=open]:bg-black/[0.06] dark:data-[state=open]:bg-white/10',
+                  'flex items-center gap-2.5 py-2 px-2.5 rounded-lg cursor-pointer transition-colors duration-50 w-full hover:bg-sidebar-hover border-none bg-transparent data-[state=open]:bg-sidebar-accent',
                   collapsed && 'justify-center'
                 )}
               >
@@ -521,8 +521,8 @@ interface NavItemProps {
 function NavItem({ href, icon: Icon, label, active, badge, action, collapsed, onClick }: NavItemProps) {
   const baseClasses = cn(
     'flex items-center gap-2.5 py-2 px-3 rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-all duration-50 whitespace-nowrap mb-0.5 border-none bg-transparent w-full text-left',
-    'hover:bg-black/[0.06] hover:text-foreground dark:hover:bg-white/10',
-    active && 'bg-secondary text-foreground',
+    'hover:bg-sidebar-hover hover:text-sidebar-foreground',
+    active && 'bg-sidebar-accent text-foreground font-semibold border-l-[3px] border-sidebar-active',
     collapsed && 'relative px-[11px]'
   )
 

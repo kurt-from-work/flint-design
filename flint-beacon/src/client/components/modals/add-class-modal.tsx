@@ -122,7 +122,7 @@ export function AddClassModal({ isOpen, onClose }: AddClassModalProps) {
           <div className="mb-4">
             <label htmlFor="class-goals" className="flex items-center gap-2 text-sm font-medium text-foreground mb-1.5">
               Learning goals and background
-              <span className="px-1.5 py-0.5 bg-learning-purple/20 text-learning-purple text-[11px] font-semibold rounded uppercase">
+              <span className="px-1.5 py-0.5 bg-learning-lavender/20 text-ui-violet text-[11px] font-semibold rounded uppercase">
                 Experimental
               </span>
             </label>

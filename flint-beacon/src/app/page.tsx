@@ -56,10 +56,10 @@ const recentIconMap: Record<string, React.ComponentType<{ className?: string }>>
 }
 
 const recentColorMap = {
-  peach: 'bg-learning-peach/60 text-learning-orange',
-  blue: 'bg-learning-blue/60 text-learning-blue-text',
-  green: 'bg-learning-green/60 text-learning-green-text',
-  purple: 'bg-learning-mauve/60 text-learning-purple',
+  peach: 'bg-learning-peach/60 text-ui-orange',
+  blue: 'bg-learning-blue/60 text-ui-blue',
+  green: 'bg-learning-green/60 text-ui-green',
+  purple: 'bg-learning-mauve/60 text-ui-violet',
 }
 
 /* ── Quick create actions ── */

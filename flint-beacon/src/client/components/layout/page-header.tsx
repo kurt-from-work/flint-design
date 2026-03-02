@@ -11,7 +11,7 @@ interface Breadcrumb {
 }
 
 interface PageHeaderProps {
-  /** Page title — renders as h1 with font-display */
+  /** Page title — renders as h1 */
   title: string
   /** Optional breadcrumb trail above the title */
   breadcrumbs?: Breadcrumb[]
