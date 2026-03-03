@@ -65,6 +65,13 @@ export function AppShell({ children }: AppShellProps) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [])
 
+  // Allow child pages to open Sparky via custom event
+  useEffect(() => {
+    const handleOpenSparky = () => setSparkyPanelOpen(true)
+    window.addEventListener('open-sparky', handleOpenSparky)
+    return () => window.removeEventListener('open-sparky', handleOpenSparky)
+  }, [])
+
   // Only the main sidebar supports collapse
   const showToggle = true
 

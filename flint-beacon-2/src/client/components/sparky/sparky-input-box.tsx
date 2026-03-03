@@ -21,6 +21,7 @@ import {
   PopoverTrigger,
   PopoverContent,
 } from '@/components/ui/popover'
+import { AddContextMenu, ContextChip, type ContextItem } from '@/client/components/chat/add-context-menu'
 import {
   Dialog,
   DialogContent,
@@ -63,6 +64,14 @@ export function SparkyInputBox({
   const [inputValue, setInputValue] = useState('')
   const inputRef = useRef<HTMLDivElement>(null)
   const [plusOpen, setPlusOpen] = useState(false)
+  const [contextItems, setContextItems] = useState<ContextItem[]>([])
+
+  const handleContextSelect = (item: ContextItem) => {
+    setContextItems((prev) => [...prev, item])
+  }
+  const handleContextRemove = (id: string) => {
+    setContextItems((prev) => prev.filter((i) => i.id !== id))
+  }
   const [attachOpen, setAttachOpen] = useState(false)
   const [cameraOpen, setCameraOpen] = useState(false)
   const [isRecording, setIsRecording] = useState(false)
@@ -169,6 +178,13 @@ export function SparkyInputBox({
             ))}
           </div>
         )}
+
+        <div className="flex flex-wrap items-center gap-1.5 px-4 pt-2 pb-0">
+          <AddContextMenu selected={contextItems} onSelect={handleContextSelect} onRemove={handleContextRemove} />
+          {contextItems.map((item) => (
+            <ContextChip key={item.id} item={item} onRemove={handleContextRemove} />
+          ))}
+        </div>
 
         <div ref={inputRef} className="chatbox-input px-4 py-3 min-h-[40px] text-base leading-relaxed outline-none bg-card" contentEditable role="textbox" aria-label={placeholder} aria-multiline="true" data-placeholder={placeholder} onInput={handleInput} onKeyDown={handleKeyDown} />
 

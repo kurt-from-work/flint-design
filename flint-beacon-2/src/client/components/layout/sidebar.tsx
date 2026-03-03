@@ -350,7 +350,7 @@ export function Sidebar({
         {/* Libraries (teacher only — admin/student have it inline) */}
         {showLibraries && libraryNavItems.map((item) => (
           <SidebarNavItem
-            key={item.href}
+            key={item.label}
             href={item.href}
             icon={iconMap[item.icon] || IconBooks}
             label={item.label}

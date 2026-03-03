@@ -280,7 +280,7 @@ export const adminMetrics: MetricData[] = [
 export const recentItems = [
   { icon: 'table' as const, type: 'Activity', title: 'Periodic Table Trends Quiz', time: '2 hours ago', color: 'peach' as const, href: '/activities', emoji: '⚗️' },
   { icon: 'calculator' as const, type: 'Activity', title: 'Stoichiometry Problem Set', time: '4 hours ago', color: 'blue' as const, href: '/activities', emoji: '🧪' },
-  { icon: 'message' as const, type: 'Brainstorm', title: 'Lab safety protocol review', time: '1 day ago', color: 'green' as const, href: '/chats/new', emoji: '🛡️' },
+  { icon: 'message' as const, type: 'Brainstorm', title: 'Lab safety protocol review', time: '1 day ago', color: 'green' as const, href: '/chats', emoji: '🛡️' },
   { icon: 'flask' as const, type: 'Activity', title: 'Acid-Base Titration Lab', time: '2 days ago', color: 'purple' as const, href: '/activities', emoji: '🧫' },
 ];
 

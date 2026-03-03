@@ -5,7 +5,7 @@ import { X, PanelRightClose, PanelRightOpen, ChevronDown, Plus, Table2, FileText
 import { cn } from '@/lib/utils'
 import { SparkyInputBox } from './sparky-input-box'
 import { useRole } from '@/client/components/role-context'
-import { sparkyGreetings, sparkyChatBoxPlaceholders, sparkyQuickActions } from '@/common/constants'
+import { sparkyGreetings, sparkyChatBoxPlaceholders } from '@/common/constants'
 import type { Role } from '@/common/types'
 
 interface SparkyPanelProps { isOpen: boolean; onClose: () => void; sidebarCollapsed: boolean }
@@ -64,7 +64,6 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
   const recentItems = recentItemsByRole[role]
   const greeting = sparkyGreetings[role]
   const placeholder = sparkyChatBoxPlaceholders[role]
-  const quickActions = sparkyQuickActions[role]
 
   // Reset conversation when role changes
   useEffect(() => {
@@ -84,11 +83,6 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
   const handleNewConversation = () => { setMessages([]); setCurrentConversation(null); setDropdownOpen(false) }
   const handleSelectConversation = (item: RecentItem) => { setCurrentConversation(item.title); setMessages([{ id: '1', role: 'assistant', content: `Continuing our conversation about "${item.title}"...` }]); setDropdownOpen(false) }
   const handleClose = () => { setIsExpanded(false); onClose() }
-
-  const chips = quickActions.map((qa) => ({
-    label: `${qa.emoji} ${qa.label}`,
-    onClick: () => handleSend(qa.label),
-  }))
 
   return (
     <>
@@ -151,7 +145,6 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
             showCamera={false}
             autoFocus={isOpen}
             className={cn(isExpanded && 'max-w-[72ch]')}
-            chips={messages.length === 0 ? chips : undefined}
           />
         </div>
       </aside>

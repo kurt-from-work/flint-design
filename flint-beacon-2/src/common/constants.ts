@@ -34,13 +34,13 @@ export const teacherNavItems: NavItem[] = [
 
 /** Settings entry point. */
 export const settingsNavItem: NavItem = {
-  href: '/settings/general', label: 'Settings & members', icon: 'Settings',
+  href: '/settings', label: 'Settings & members', icon: 'Settings',
 };
 
 /** Library links (teacher + admin). */
 export const libraryNavItems: NavItem[] = [
   { href: '/libraries', label: 'School library', icon: 'Library' },
-  { href: '/libraries/public', label: 'Public library', icon: 'Globe' },
+  { href: '/libraries', label: 'Public library', icon: 'Globe' },
 ];
 
 /** Primary sidebar links — admin (8 items per v4 IA, full class access). */
@@ -49,7 +49,7 @@ export const adminNavItems: NavItem[] = [
   { href: '/analytics', label: 'Analytics', icon: 'ChartBar' },
   { href: '/curriculum', label: 'Curriculum', icon: 'BookOpen' },
   { href: '/gradebook', label: 'Gradebook', icon: 'ClipboardList' },
-  { href: '/settings/general', label: 'Settings & members', icon: 'Settings' },
+  { href: '/settings', label: 'Settings & members', icon: 'Settings' },
   { href: '/libraries', label: 'School library', icon: 'Library' },
   { href: '/staff', label: 'Staff & members', icon: 'Users' },
 ];

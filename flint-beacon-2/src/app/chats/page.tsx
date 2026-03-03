@@ -18,12 +18,12 @@ import { StudentBlockedPage } from '@/client/components/student-blocked-page'
 import { EmptyState } from '@/client/components/empty-state'
 
 const mockConversations = [
-  { id: 'conv-1', title: 'AP Chemistry Lesson Plan — Unit 5', preview: 'Created a detailed lesson plan covering electrochemistry concepts with lab activities...', messageCount: 24, updatedAt: '2 hours ago', emoji: '\u2697\uFE0F' },
-  { id: 'conv-2', title: 'Grading Rubric for Lab Reports', preview: 'Developed a comprehensive rubric with criteria for hypothesis, methodology, analysis...', messageCount: 18, updatedAt: '5 hours ago', emoji: '\uD83D\uDCCB' },
-  { id: 'conv-3', title: 'Parent Email Templates', preview: 'Drafted email templates for mid-semester progress reports and parent-teacher conferences...', messageCount: 12, updatedAt: '1 day ago', emoji: '\uD83D\uDC8C' },
-  { id: 'conv-4', title: 'Biology Exam Review Questions', preview: 'Generated review questions covering cell division, genetics, and ecology for the midterm...', messageCount: 31, updatedAt: '1 day ago', emoji: '\uD83E\uDDEC' },
-  { id: 'conv-5', title: 'Differentiated Worksheet — Stoichiometry', preview: 'Created three levels of stoichiometry worksheets for advanced, on-level, and remedial groups...', messageCount: 15, updatedAt: '2 days ago', emoji: '\uD83D\uDCDD' },
-  { id: 'conv-6', title: 'Science Fair Judging Criteria', preview: 'Outlined judging rubric and scoring guidelines for the upcoming spring science fair...', messageCount: 8, updatedAt: '3 days ago', emoji: '\uD83D\uDD2C' },
+  { id: 'bs-1', title: 'AP Chemistry Lesson Plan — Unit 5', preview: 'Created a detailed lesson plan covering electrochemistry concepts with lab activities...', messageCount: 24, updatedAt: '2 hours ago', emoji: '\u2697\uFE0F' },
+  { id: 'bs-2', title: 'Grading Rubric for Lab Reports', preview: 'Developed a comprehensive rubric with criteria for hypothesis, methodology, analysis...', messageCount: 18, updatedAt: '5 hours ago', emoji: '\uD83D\uDCCB' },
+  { id: 'bs-3', title: 'Parent Email Templates', preview: 'Drafted email templates for mid-semester progress reports and parent-teacher conferences...', messageCount: 12, updatedAt: '1 day ago', emoji: '\uD83D\uDC8C' },
+  { id: 'bs-4', title: 'Biology Exam Review Questions', preview: 'Generated review questions covering cell division, genetics, and ecology for the midterm...', messageCount: 31, updatedAt: '1 day ago', emoji: '\uD83E\uDDEC' },
+  { id: 'bs-5', title: 'Differentiated Worksheet — Stoichiometry', preview: 'Created three levels of stoichiometry worksheets for advanced, on-level, and remedial groups...', messageCount: 15, updatedAt: '2 days ago', emoji: '\uD83D\uDCDD' },
+  { id: 'bs-6', title: 'Science Fair Judging Criteria', preview: 'Outlined judging rubric and scoring guidelines for the upcoming spring science fair...', messageCount: 8, updatedAt: '3 days ago', emoji: '\uD83D\uDD2C' },
 ]
 
 export default function BrainstormsPage() {
@@ -37,7 +37,7 @@ export default function BrainstormsPage() {
     return (
       <>
         <PageHeader title="Brainstorms" description="AI-powered conversations for lesson planning, grading, and creativity.">
-          <Button size="sm">
+          <Button size="sm" onClick={() => window.dispatchEvent(new Event('open-sparky'))}>
             <IconPlus className="size-4" stroke={1.75} />
             New brainstorm
           </Button>
@@ -69,7 +69,7 @@ export default function BrainstormsPage() {
   return (
     <>
       <PageHeader title="Brainstorms" description="AI-powered conversations for lesson planning, grading, and creativity.">
-        <Button size="sm">
+        <Button size="sm" onClick={() => window.dispatchEvent(new Event('open-sparky'))}>
           <IconPlus className="size-4" stroke={1.75} />
           New brainstorm
         </Button>
@@ -102,7 +102,7 @@ export default function BrainstormsPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((conv) => (
-            <a key={conv.id} href={`/chats/${conv.id}`} className="block no-underline">
+            <a key={conv.id} href={`/brainstorms/${conv.id}`} className="block no-underline">
               <Card variant="interactive">
                 <div className="flex items-center gap-2">
                   <span className="text-lg flex-shrink-0">{conv.emoji}</span>

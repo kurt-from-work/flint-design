@@ -37,6 +37,14 @@ const classScores: Record<string, number> = {
   'precalculus-honors-10': 81,
 }
 
+/* ── Teacher: Curriculum goals progress ── */
+
+const teacherCurriculumGoals = [
+  { name: 'AP Chemistry', coverage: 78, covered: 33, total: 42 },
+  { name: 'AP Biology', coverage: 68, covered: 26, total: 38 },
+  { name: 'Honors Biology', coverage: 85, covered: 23, total: 27 },
+]
+
 /* ── Admin: Department performance data ── */
 
 const departments = [
@@ -139,6 +147,29 @@ function TeacherAnalytics() {
               <span className="text-sm font-semibold text-foreground">{classScores[cls.id] || 80}%</span>
               <IconChevronRight className="size-4 text-muted-foreground" stroke={1.75} />
             </Link>
+          ))}
+        </div>
+
+        {/* Curriculum Goals Progress */}
+        <div className="flex items-center justify-between mb-3">
+          <h2 className="text-section-header">Curriculum Goals</h2>
+          <Link href="/curriculum" className="flex items-center gap-1 text-xs font-medium text-primary hover:underline no-underline">
+            View full analysis
+            <IconArrowRight className="size-3" stroke={1.75} />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
+          {teacherCurriculumGoals.map((goal) => (
+            <Card key={goal.name}>
+              <CardContent>
+                <p className="text-sm font-semibold text-foreground mb-1">{goal.name}</p>
+                <div className="flex items-center justify-between text-xs text-muted-foreground mb-2">
+                  <span>{goal.covered}/{goal.total} standards</span>
+                  <span className="font-semibold text-foreground">{goal.coverage}%</span>
+                </div>
+                <Progress value={goal.coverage} />
+              </CardContent>
+            </Card>
           ))}
         </div>
 

@@ -54,6 +54,8 @@ interface StudentProfile {
   // admin: grade trajectory
   gradeTrend: { label: string; value: number }[]
   prevEngagementScore: number
+  // admin: engagement trend comparison
+  engagementTrend: { label: string; student: number; schoolAvg: number }[]
 }
 
 const studentProfiles: Record<string, StudentProfile> = {
@@ -97,6 +99,14 @@ const studentProfiles: Record<string, StudentProfile> = {
       { label: 'Feb', value: 94 },
     ],
     prevEngagementScore: 85,
+    engagementTrend: [
+      { label: 'Sep', student: 78, schoolAvg: 72 },
+      { label: 'Oct', student: 82, schoolAvg: 74 },
+      { label: 'Nov', student: 85, schoolAvg: 73 },
+      { label: 'Dec', student: 80, schoolAvg: 71 },
+      { label: 'Jan', student: 90, schoolAvg: 75 },
+      { label: 'Feb', student: 92, schoolAvg: 76 },
+    ],
   },
   'eli-1': {
     id: 'eli-1',
@@ -135,6 +145,14 @@ const studentProfiles: Record<string, StudentProfile> = {
       { label: 'Feb', value: 87 },
     ],
     prevEngagementScore: 70,
+    engagementTrend: [
+      { label: 'Sep', student: 60, schoolAvg: 72 },
+      { label: 'Oct', student: 65, schoolAvg: 74 },
+      { label: 'Nov', student: 68, schoolAvg: 73 },
+      { label: 'Dec', student: 64, schoolAvg: 71 },
+      { label: 'Jan', student: 72, schoolAvg: 75 },
+      { label: 'Feb', student: 74, schoolAvg: 76 },
+    ],
   },
 }
 
@@ -575,6 +593,45 @@ export default function StudentProfileClient({ id }: { id: string }) {
                   {student.trend === 'up' && ' (improving)'}
                   {student.trend === 'stable' && ' (stable)'}
                   {student.trend === 'down' && ' (declining)'}
+                </p>
+              </CardContent>
+            </Card>
+
+            <h2 className="text-section-header mb-3">Engagement Trend</h2>
+            <Card className="mb-8">
+              <CardContent>
+                <div className="flex items-center gap-4 mb-4 text-xs">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-1.5 rounded-full bg-primary" />
+                    <span className="text-muted-foreground">{student.name}</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-1.5 rounded-full bg-muted-foreground/30" />
+                    <span className="text-muted-foreground">School Average</span>
+                  </div>
+                </div>
+                <div className="flex items-end gap-2 h-20">
+                  {student.engagementTrend.map((pt) => (
+                    <div key={pt.label} className="flex-1 flex flex-col items-center gap-0.5">
+                      <div className="w-full flex items-end justify-center gap-[2px]" style={{ height: '56px' }}>
+                        <div
+                          className="w-[40%] bg-primary rounded-sm"
+                          style={{ height: `${(pt.student / 100) * 56}px` }}
+                        />
+                        <div
+                          className="w-[40%] bg-muted-foreground/20 rounded-sm"
+                          style={{ height: `${(pt.schoolAvg / 100) * 56}px` }}
+                        />
+                      </div>
+                      <span className="text-[9px] text-muted-foreground">{pt.label}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="text-xs text-muted-foreground mt-3">
+                  {student.name}&apos;s engagement is {student.engagementScore > 76 ? 'above' : 'below'} the school average ({76}%).
+                  {student.engagementScore - student.prevEngagementScore > 0
+                    ? ` Up ${student.engagementScore - student.prevEngagementScore}% since last period.`
+                    : ''}
                 </p>
               </CardContent>
             </Card>

@@ -97,13 +97,6 @@ export default function HomePage() {
    ══════════════════════════════════════════════ */
 
 function TeacherHomepage({ greeting, userName }: { greeting: string; userName: string }) {
-  const [activeTab, setActiveTab] = useState('brainstorms')
-
-  const tabs = [
-    { id: 'brainstorms', label: 'Brainstorms', icon: IconMessageCircle },
-    { id: 'activities', label: 'Activities', icon: IconLayoutGrid },
-  ]
-
   const quickActions = [
     { label: 'Lesson plan', icon: IconNotes },
     { label: 'Rubric', icon: IconTable },
@@ -123,28 +116,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               {greeting}, {userName}
             </h1>
 
-            <div className="flex gap-5 mb-0">
-              {tabs.map((tab) => {
-                const TabIcon = tab.icon
-                return (
-                  <button
-                    key={tab.id}
-                    onClick={() => setActiveTab(tab.id)}
-                    className={cn(
-                      'flex items-center gap-1.5 pb-2.5 text-sm font-medium transition-colors border-b-[3px] -mb-px bg-transparent cursor-pointer',
-                      activeTab === tab.id
-                        ? 'border-primary text-foreground'
-                        : 'border-transparent text-muted-foreground hover:text-foreground'
-                    )}
-                  >
-                    <TabIcon className="size-4" stroke={1.75} />
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." className="rounded-t-none" />
+            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." />
 
             <div className="flex flex-wrap gap-2 mt-4">
               {quickActions.map((action) => {
@@ -759,9 +731,20 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
                 <IconSparkles className="size-6 text-primary flex-shrink-0 mt-0.5" stroke={1.75} />
                 <div>
                   <h3 className="text-sm font-semibold text-foreground mb-1">Sparky is your AI study buddy</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Ask Sparky to help with homework, explain tricky concepts, quiz you on material, or create study plans. Click the Sparky icon in the top-right corner to get started.
+                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">
+                    Ask Sparky to help with homework, explain tricky concepts, quiz you on material, or create study plans.
                   </p>
+                  <div className="flex flex-wrap gap-2">
+                    {['Explain photosynthesis to me', 'Quiz me on the periodic table', 'Help me outline my essay', 'Create a study plan'].map((prompt) => (
+                      <button
+                        key={prompt}
+                        onClick={() => document.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt } }))}
+                        className="px-3 py-1.5 rounded-full text-xs font-medium border border-border bg-card text-foreground cursor-pointer transition-all hover:bg-secondary hover:border-muted-foreground"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
             </Card>
@@ -938,7 +921,22 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
                         <p className="text-xs text-muted-foreground">{child.grade} grade · {child.classCount} classes</p>
                       </div>
                     </div>
-                    <p className="text-xs text-muted-foreground">No grades or activity data yet.</p>
+                    <div className="grid grid-cols-3 gap-3">
+                      <div>
+                        <div className="text-xs text-muted-foreground mb-0.5">Average</div>
+                        <span className="text-lg font-bold text-muted-foreground/50">—</span>
+                      </div>
+                      <div>
+                        <div className="text-xs text-muted-foreground mb-0.5">This week</div>
+                        <span className="text-lg font-bold text-muted-foreground/50">0</span>
+                        <span className="text-xs text-muted-foreground ml-1">activities</span>
+                      </div>
+                      <div>
+                        <div className="text-xs text-muted-foreground mb-0.5">Upcoming</div>
+                        <span className="text-lg font-bold text-muted-foreground/50">0</span>
+                        <span className="text-xs text-muted-foreground ml-1">due</span>
+                      </div>
+                    </div>
                   </Card>
                 </Link>
               ))}
