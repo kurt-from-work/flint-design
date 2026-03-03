@@ -3,9 +3,9 @@
   "configurations": [
     {
       "name": "beacon-dev",
-      "runtimeExecutable": "npx",
-      "runtimeArgs": ["next", "dev", "--port", "3002", "--webpack"],
-      "port": 3002
+      "runtimeExecutable": "bash",
+      "runtimeArgs": ["-c", "cd /Users/kurtjeske/Projects/flint-design/flint-beacon && node_modules/.bin/next dev --port 3000 --webpack"],
+      "port": 3000
     }
   ]
 }

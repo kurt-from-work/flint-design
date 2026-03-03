@@ -36,7 +36,7 @@ export function AddClassModal({ isOpen, onClose }: AddClassModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-class-title"
-        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[500px] max-h-[85vh] bg-brand-pale-cream rounded-2xl shadow-lg z-[1002] flex flex-col overflow-hidden"
+        className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-[500px] max-h-[85vh] bg-popover rounded-2xl shadow-lg z-[1002] flex flex-col overflow-hidden"
       >
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border flex-shrink-0">
@@ -60,7 +60,7 @@ export function AddClassModal({ isOpen, onClose }: AddClassModalProps) {
                 <div className="text-[13px] text-learning-blue/90 leading-relaxed">
                   A class can be your class, department, or extracurricular club. With classes, you can more easily organize your activities in Flint.
                 </div>
-                <button className="mt-2 px-3 py-1.5 bg-card border-none rounded-lg text-xs font-medium text-learning-blue cursor-pointer transition-all hover:bg-white/90">
+                <button className="mt-2 px-3 py-1.5 bg-card border-none rounded-lg text-xs font-medium text-learning-blue cursor-pointer transition-all hover:bg-secondary">
                   Learn more
                 </button>
               </div>

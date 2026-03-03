@@ -74,7 +74,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         role="dialog"
         aria-modal="true"
         aria-label="Search"
-        className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-[540px] bg-brand-pale-cream rounded-2xl shadow-lg z-[1002] overflow-hidden"
+        className="fixed top-20 left-1/2 -translate-x-1/2 w-[90%] max-w-[540px] bg-popover rounded-2xl shadow-lg z-[1002] overflow-hidden"
       >
         {/* Search Input */}
         <div className="p-4 relative">
