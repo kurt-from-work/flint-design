@@ -3,7 +3,7 @@
 import { useState, useRef, useEffect } from 'react'
 import { X, PanelRightClose, PanelRightOpen, ChevronDown, Plus, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, GraduationCap, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import { SparkyInputBox } from './sparky-input-box'
+import { ChatBox } from '@/client/components/chat/chat-box'
 import { useRole } from '@/client/components/role-context'
 import { sparkyGreetings, sparkyChatBoxPlaceholders } from '@/common/constants'
 import type { Role } from '@/common/types'
@@ -139,12 +139,11 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
           )}
         </div>
         <div className={cn('p-4', isExpanded && 'flex justify-center')}>
-          <SparkyInputBox
+          <ChatBox
             placeholder={placeholder}
-            onSubmit={handleSend}
-            showCamera={false}
+            onSend={handleSend}
             autoFocus={isOpen}
-            className={cn(isExpanded && 'max-w-[72ch]')}
+            className={cn(isExpanded && 'max-w-[72ch] w-full')}
           />
         </div>
       </aside>

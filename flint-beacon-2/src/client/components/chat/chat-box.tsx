@@ -4,7 +4,7 @@
 
 'use client'
 
-import { useState, useRef } from 'react'
+import { useState, useRef, useEffect } from 'react'
 import { IconPlus, IconPaperclip, IconCamera, IconMicrophone, IconArrowUp, IconX } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
@@ -15,6 +15,7 @@ interface ChatBoxProps {
   onSend?: (message: string) => void
   className?: string
   disabled?: boolean
+  autoFocus?: boolean
 }
 
 export function ChatBox({
@@ -22,12 +23,21 @@ export function ChatBox({
   onSend,
   className,
   disabled = false,
+  autoFocus = false,
 }: ChatBoxProps) {
   const [message, setMessage] = useState('')
   const [isListening, setIsListening] = useState(false)
   const [contextItems, setContextItems] = useState<ContextItem[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
   const imageInputRef = useRef<HTMLInputElement>(null)
+  const textareaRef = useRef<HTMLTextAreaElement>(null)
+
+  useEffect(() => {
+    if (autoFocus) {
+      const timer = setTimeout(() => textareaRef.current?.focus(), 250)
+      return () => clearTimeout(timer)
+    }
+  }, [autoFocus])
 
   const handleContextSelect = (item: ContextItem) => {
     setContextItems((prev) => [...prev, item])
@@ -71,6 +81,7 @@ export function ChatBox({
         ))}
       </div>
       <textarea
+        ref={textareaRef}
         value={message}
         onChange={(e) => setMessage(e.target.value)}
         onKeyDown={handleKeyDown}
