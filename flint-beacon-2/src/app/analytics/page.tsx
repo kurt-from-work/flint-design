@@ -215,11 +215,11 @@ function AdminAnalytics() {
           <table className="w-full">
             <thead>
               <tr className="bg-secondary/50">
-                <th className="text-left px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Department</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Avg Score</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] hidden sm:table-cell">Classes</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] hidden sm:table-cell">Teachers</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Trend</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Department</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Avg Score</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider hidden sm:table-cell">Classes</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider hidden sm:table-cell">Teachers</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Trend</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">

@@ -16,13 +16,14 @@ interface Props { classId: string }
 
 export default function ClassAnalyticsClient({ classId }: Props) {
   const { isStudent } = useRole()
+  const gradebook = useGradebook()
+
   if (isStudent) return <StudentBlockedPage />
 
   const cls = mockClasses.find((c) => c.id === classId) || mockClasses[0]
   const classStudents = mockStudents.filter((s) => s.classIds.includes(classId))
   const classActivities = beaconActivities.filter((a) => a.classIds.includes(classId))
   const activityIds = classActivities.map((a) => a.id)
-  const gradebook = useGradebook()
 
   const studentData = classStudents.map((s) => ({
     student: s,

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { IconPlus, IconBook, IconStar } from '@tabler/icons-react'
 import { PageHeader } from '@/client/components/layout/page-header'
 import { ContentArea } from '@/client/components/layout/content-area'
@@ -24,7 +25,7 @@ export default function LibrariesPage() {
       <ContentArea>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {mockLibraries.map((lib) => (
-            <a key={lib.id} href={`/libraries/${lib.id}`} className="block no-underline">
+            <Link key={lib.id} href={`/libraries/${lib.id}`} className="block no-underline">
               <Card variant="interactive">
                 <div className="flex items-center gap-3 mb-2">
                   <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center flex-shrink-0">
@@ -46,7 +47,7 @@ export default function LibrariesPage() {
                   </span>
                 </div>
               </Card>
-            </a>
+            </Link>
           ))}
         </div>
       </ContentArea>

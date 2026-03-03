@@ -92,7 +92,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
           <div className="flex items-center gap-2">
             <button className="flex items-center gap-2 bg-transparent border border-border rounded-full py-1 pl-1 pr-2.5 cursor-pointer transition-all hover:bg-secondary hover:border-muted-foreground" onClick={() => setDropdownOpen(!dropdownOpen)} aria-expanded={dropdownOpen} aria-label="Switch conversation">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/sparky.png" alt="Sparky" className="w-7 h-7 rounded-full object-cover" />
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`} alt="Sparky" className="w-7 h-7 rounded-full object-cover" />
               {currentConversation && <span className="text-sm font-medium text-foreground">{currentConversation}</span>}
               <ChevronDown className="size-3.5 text-muted-foreground" />
             </button>

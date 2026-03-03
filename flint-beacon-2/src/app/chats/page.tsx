@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import Link from 'next/link'
 import { IconPlus, IconMessageCircle, IconSearch, IconAdjustmentsHorizontal } from '@tabler/icons-react'
 import { PageHeader } from '@/client/components/layout/page-header'
 import { ContentArea } from '@/client/components/layout/content-area'
@@ -102,7 +103,7 @@ export default function BrainstormsPage() {
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((conv) => (
-            <a key={conv.id} href={`/brainstorms/${conv.id}`} className="block no-underline">
+            <Link key={conv.id} href={`/brainstorms/${conv.id}`} className="block no-underline">
               <Card variant="interactive">
                 <div className="flex items-center gap-2">
                   <span className="text-lg flex-shrink-0">{conv.emoji}</span>
@@ -117,7 +118,7 @@ export default function BrainstormsPage() {
                   <span>{conv.updatedAt}</span>
                 </div>
               </Card>
-            </a>
+            </Link>
           ))}
         </div>
       </ContentArea>

@@ -1,5 +1,6 @@
 'use client'
 
+import Link from 'next/link'
 import { IconPlus, IconMessageCircle } from '@tabler/icons-react'
 import { PageHeader } from '@/client/components/layout/page-header'
 import { ContentArea } from '@/client/components/layout/content-area'
@@ -26,7 +27,7 @@ export default function BrainstormsPage() {
   return (
     <>
       <PageHeader title="Brainstorms" description="AI-powered conversations for lesson planning and creativity.">
-        <Button>
+        <Button size="sm">
           <IconPlus className="size-4" stroke={1.75} />
           New brainstorm
         </Button>
@@ -34,7 +35,7 @@ export default function BrainstormsPage() {
       <ContentArea>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {mockBrainstorms.map((b) => (
-            <a key={b.id} href={`/brainstorms/${b.id}`} className="block no-underline">
+            <Link key={b.id} href={`/brainstorms/${b.id}`} className="block no-underline">
               <Card variant="interactive">
                 <h3 className="text-sm font-semibold text-foreground truncate">{b.title}</h3>
                 <p className="text-xs text-muted-foreground line-clamp-2 leading-normal">{b.preview}</p>
@@ -46,7 +47,7 @@ export default function BrainstormsPage() {
                   <span>{timeAgo(b.updatedAt)}</span>
                 </div>
               </Card>
-            </a>
+            </Link>
           ))}
         </div>
       </ContentArea>

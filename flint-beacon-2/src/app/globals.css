@@ -4,42 +4,9 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ─── GT Super Display Font ─── */
-@font-face {
-  font-family: 'GT Super Display';
-  src: url('/fonts/GT Super/GT-Super-Display-Regular.woff2') format('woff2');
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT Super Display';
-  src: url('/fonts/GT Super/GT-Super-Display-Regular-Italic.woff2') format('woff2');
-  font-weight: 400;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT Super Display';
-  src: url('/fonts/GT Super/GT-Super-Display-Medium.woff2') format('woff2');
-  font-weight: 500;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT Super Display';
-  src: url('/fonts/GT Super/GT-Super-Display-Bold.woff2') format('woff2');
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  font-family: 'GT Super Display';
-  src: url('/fonts/GT Super/GT-Super-Display-Bold-Italic.woff2') format('woff2');
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
+/* ─── GT Super Display Font ───
+   Loaded via next/font/local in layout.tsx → --font-gt-super-display CSS variable.
+   This handles basePath/assetPrefix automatically for static export. */
 
 /* ═══════════════════════════════════════════════════
    Flint v2 Design System
@@ -73,7 +40,7 @@
   --font-size: 16px;
 
   /* ── Font Families ── */
-  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-display: var(--font-gt-super-display, 'GT Super Display'), var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
   --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
 
   /* ── Brand Core (immutable brand marks — used by docs only) ── */
@@ -508,10 +475,10 @@
   --color-ui-violet-hover: var(--ui-violet-hover);
 
   /* Font families */
-  --font-display: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-display: var(--font-gt-super-display, 'GT Super Display'), var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
   --font-body: var(--font-inter, 'Inter'), system-ui, sans-serif;
   --font-sans: var(--font-inter, 'Inter'), system-ui, sans-serif;
-  --font-serif: 'GT Super Display', var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
+  --font-serif: var(--font-gt-super-display, 'GT Super Display'), var(--font-libre-baskerville, 'Libre Baskerville'), Georgia, serif;
   --font-mono: var(--font-geist-mono, 'Geist Mono'), ui-monospace, monospace;
 }
 
@@ -577,6 +544,29 @@
 /* ── Section header utility ── */
 .text-section-header {
   @apply text-xs font-semibold text-muted-foreground uppercase tracking-wider;
+}
+
+/* ── Table defaults (zebra striping + header standardization) ── */
+@layer base {
+  table {
+    @apply w-full text-sm;
+  }
+
+  thead th {
+    @apply text-xs font-semibold text-muted-foreground uppercase tracking-wider text-left;
+  }
+
+  tbody tr:nth-child(even) {
+    background-color: color-mix(in srgb, var(--secondary) 40%, transparent);
+  }
+
+  tbody tr {
+    @apply transition-colors;
+  }
+
+  tbody tr:hover {
+    background-color: color-mix(in srgb, var(--secondary) 70%, transparent);
+  }
 }
 
 /* ── Reduced motion ── */

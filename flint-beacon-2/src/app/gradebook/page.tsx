@@ -453,7 +453,7 @@ function TeacherGradebookView() {
                 <th className="text-left px-4 py-3 sticky left-0 bg-secondary/50 z-10 min-w-[180px]">
                   <button
                     onClick={() => handleSort('name')}
-                    className="flex items-center gap-1 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] bg-transparent border-none cursor-pointer hover:text-foreground"
+                    className="flex items-center gap-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider bg-transparent border-none cursor-pointer hover:text-foreground"
                   >
                     Student
                     <IconArrowsUpDown className="size-3" stroke={1.75} />
@@ -472,7 +472,7 @@ function TeacherGradebookView() {
                 <th className="text-center px-4 py-3 sticky right-0 bg-secondary/50 z-10 min-w-[80px]">
                   <button
                     onClick={() => handleSort('average')}
-                    className="flex items-center justify-center gap-1 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] bg-transparent border-none cursor-pointer hover:text-foreground mx-auto"
+                    className="flex items-center justify-center gap-1 text-xs font-semibold text-muted-foreground uppercase tracking-wider bg-transparent border-none cursor-pointer hover:text-foreground mx-auto"
                   >
                     Weighted Avg
                     <IconArrowsUpDown className="size-3" stroke={1.75} />
@@ -524,10 +524,10 @@ function TeacherGradebookView() {
         {/* Sparky suggestion */}
         <div className="mt-6 p-4 rounded-xl bg-secondary/30 border border-border flex items-start gap-3 max-w-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sparky.png" alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`} alt="Sparky" className="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-foreground mb-1">Sparky suggests</p>
-            <p className="text-[13px] text-muted-foreground leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Some students have missing submissions. Consider sending a reminder or extending deadlines.
               You can also scan printed worksheets using the camera to quickly enter grades.
             </p>
@@ -598,7 +598,7 @@ function TeacherGradebookView() {
             </div>
             <div className="p-3 rounded-lg bg-secondary/30 border border-border flex items-start gap-2">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/sparky.png" alt="" className="w-6 h-6 rounded-full object-cover flex-shrink-0 mt-0.5" />
+              <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`} alt="Sparky" className="w-6 h-6 rounded-full object-cover flex-shrink-0 mt-0.5" />
               <p className="text-[11px] text-muted-foreground leading-relaxed">
                 <strong className="text-foreground">How it works:</strong> Take a clear photo of a graded worksheet.
                 Sparky uses AI to extract student names and scores, then previews the results for you to confirm before importing.
@@ -924,14 +924,14 @@ function AdminGradebookView() {
           <table className="w-full min-w-[700px]">
             <thead>
               <tr className="bg-secondary/50">
-                <th className="text-left px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Class</th>
-                <th className="text-left px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Teacher</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Students</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Avg Score</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] hidden sm:table-cell">Highest</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px] hidden sm:table-cell">Lowest</th>
-                <th className="text-center px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]">Missing</th>
-                <th className="text-right px-4 py-3 text-[13px] font-semibold text-muted-foreground uppercase tracking-[0.5px]"></th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Class</th>
+                <th className="text-left px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Teacher</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Students</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Avg Score</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider hidden sm:table-cell">Highest</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider hidden sm:table-cell">Lowest</th>
+                <th className="text-center px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider">Missing</th>
+                <th className="text-right px-4 py-3 text-xs font-semibold text-muted-foreground uppercase tracking-wider"></th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
@@ -976,10 +976,10 @@ function AdminGradebookView() {
         {/* Sparky insight */}
         <div className="mt-6 p-4 rounded-xl bg-secondary/30 border border-border flex items-start gap-3 max-w-2xl">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/sparky.png" alt="" className="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5" />
+          <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`} alt="Sparky" className="w-8 h-8 rounded-full object-cover flex-shrink-0 mt-0.5" />
           <div>
             <p className="text-sm font-medium text-foreground mb-1">Sparky suggests</p>
-            <p className="text-[13px] text-muted-foreground leading-relaxed">
+            <p className="text-xs text-muted-foreground leading-relaxed">
               Biology has the most missing submissions ({adminGradeSummary.find(c => c.className === 'Biology')?.missingCount}) and the lowest average.
               Consider checking in with Ms. Torres about student engagement strategies.
             </p>
