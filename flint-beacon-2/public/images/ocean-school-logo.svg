@@ -1,0 +1,6 @@
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="48" height="48" rx="10" fill="#E84530"/>
+  <path d="M8 28C11 24 14 24 17 28C20 32 23 32 26 28C29 24 32 24 35 28C38 32 41 32 44 28" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M4 32C7 28 10 28 13 32C16 36 19 36 22 32C25 28 28 28 31 32C34 36 37 36 40 32" stroke="white" stroke-width="2.5" stroke-linecap="round" fill="none" opacity="0.35"/>
+  <text x="24" y="23" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="700" font-size="16" fill="white" letter-spacing="0.5">OS</text>
+</svg>

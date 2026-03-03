@@ -7,6 +7,7 @@ on:
       - "flint-component-library/**"
       - "flint-brand-update/**"
       - "flint-beacon/**"
+      - "flint-beacon-2/**"
       - ".github/workflows/deploy.yml"
   workflow_dispatch:
 
@@ -75,6 +76,19 @@ jobs:
           NODE_ENV: production
           NEXT_PUBLIC_BASE_PATH: /flint-design/beacon
 
+      # ── Build Beacon 2 ──
+      # Beacon 2 ships its own components/ui, hooks, and lib (no symlinks needed)
+      - name: Install Beacon 2 dependencies
+        working-directory: flint-beacon-2
+        run: npm ci
+
+      - name: Build Beacon 2
+        working-directory: flint-beacon-2
+        run: npx next build --webpack
+        env:
+          NODE_ENV: production
+          NEXT_PUBLIC_BASE_PATH: /flint-design/beacon2
+
       # ── Merge outputs ──
       - name: Merge static outputs
         run: |
@@ -84,6 +98,8 @@ jobs:
           cp -r flint-brand-update/out/* combined-out/brand-update/
           mkdir -p combined-out/beacon
           cp -r flint-beacon/out/* combined-out/beacon/
+          mkdir -p combined-out/beacon2
+          cp -r flint-beacon-2/out/* combined-out/beacon2/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
