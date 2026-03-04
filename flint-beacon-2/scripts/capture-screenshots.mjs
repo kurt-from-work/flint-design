@@ -182,19 +182,21 @@ async function hidePersonaSwitcher(page) {
 }
 
 /**
- * Remove viewport-height constraints so fullPage: true captures all content.
- * Strategy: measure true content height, resize viewport to fit, take a
- * viewport-sized screenshot. This avoids CSS overflow-x/overflow-y quirks
- * that cause horizontal bleed.
+ * Remove viewport-height constraints so fullPage captures all content.
+ * Strategy: unclip shell + main overflow → measure content height →
+ * resize viewport to match. The sidebar's h-screen (= 100vh) naturally
+ * fills the new viewport height, keeping the flex layout intact.
  */
 async function unclipAndResize(page) {
-  // 1. Unclip the vertical constraints so we can measure real height
+  // 1. Unclip vertical constraints so we can measure real content height
   const fullHeight = await page.evaluate(() => {
+    // Shell: remove fixed height, keep overflow-hidden for horizontal clipping
     const shell = document.querySelector('.h-screen.overflow-hidden')
     if (shell) {
       shell.style.height = 'auto'
       shell.style.minHeight = '100vh'
     }
+    // Main + content column: let content expand vertically
     const main = document.getElementById('main-content')
     if (main) {
       main.style.overflow = 'visible'
@@ -203,19 +205,13 @@ async function unclipAndResize(page) {
     if (contentCol) {
       contentCol.style.overflow = 'visible'
     }
-    // Sidebar: pin it so it doesn't stretch with the page
-    document.querySelectorAll('[class*="h-screen"]').forEach(el => {
-      if (el !== shell) {
-        el.style.height = '100vh'
-        el.style.position = 'sticky'
-        el.style.top = '0'
-        el.style.alignSelf = 'flex-start'
-      }
-    })
+    // Don't touch the sidebar — its h-screen = 100vh will match the
+    // resized viewport, and the flex layout stays intact.
     return document.documentElement.scrollHeight
   })
 
-  // 2. Resize viewport to full content height (keeps width at 1440)
+  // 2. Resize viewport to full content height (keeps width at 1440).
+  //    Sidebar's h-screen (100vh) stretches to match automatically.
   const height = Math.max(fullHeight, VIEWPORT.height)
   await page.setViewportSize({ width: VIEWPORT.width, height })
   await page.waitForTimeout(100)
