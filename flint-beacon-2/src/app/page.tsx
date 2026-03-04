@@ -338,11 +338,11 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
    ══════════════════════════════════════════════ */
 
 function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName: string }) {
-  const onboardingCards = [
-    { emoji: '📚', title: 'Create your first class', desc: 'Set up a class and invite students to get started.', href: '/classes', cta: 'Create class' },
-    { emoji: '📋', title: 'Upload your curriculum', desc: 'Add curriculum standards so Sparky can align activities.', href: '/curriculum', cta: 'Upload curriculum' },
-    { emoji: '🔬', title: 'Try an activity from the library', desc: 'Browse ready-made activities created by other teachers.', href: '/libraries', cta: 'Explore library' },
-    { emoji: '📊', title: 'Set up your gradebook', desc: 'Configure grading categories and weights for your classes.', href: '/gradebook', cta: 'Set up grades' },
+  const onboardingCards: { icon: TablerIcon; iconColor: string; title: string; desc: string; href: string; cta: string }[] = [
+    { icon: IconUsers, iconColor: 'text-primary', title: 'Create your first class', desc: 'Set up a class and invite students to get started.', href: '/classes', cta: 'Create class' },
+    { icon: IconBook, iconColor: 'text-status-blue', title: 'Upload your curriculum', desc: 'Add curriculum standards so Sparky can align activities.', href: '/curriculum', cta: 'Upload curriculum' },
+    { icon: IconFlask, iconColor: 'text-status-green', title: 'Try an activity from the library', desc: 'Browse ready-made activities created by other teachers.', href: '/libraries', cta: 'Explore library' },
+    { icon: IconChartBar, iconColor: 'text-status-yellow', title: 'Set up your gradebook', desc: 'Configure grading categories and weights for your classes.', href: '/gradebook', cta: 'Set up grades' },
   ]
 
   return (
@@ -358,19 +358,23 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
 
         <div className="animate-fade-up" style={{ animationDelay: '100ms' }}>
           <SectionHeader label="Get started" />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {onboardingCards.map((card) => (
-              <Link key={card.href} href={card.href} className="no-underline">
-                <Card variant="interactive" className="h-full gap-3">
-                  <span className="text-3xl">{card.emoji}</span>
-                  <h3 className="text-sm font-semibold text-foreground">{card.title}</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">{card.desc}</p>
-                  <span className="text-xs font-semibold text-primary mt-auto flex items-center gap-1">
-                    {card.cta} <IconArrowRight className="size-3" stroke={2} />
-                  </span>
-                </Card>
-              </Link>
-            ))}
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            {onboardingCards.map((card) => {
+              const CIcon = card.icon
+              return (
+                <Link key={card.href} href={card.href} className="no-underline">
+                  <div className={cn(
+                    'flex flex-col items-start gap-3 rounded-xl p-4 pt-5 min-h-[140px]',
+                    'border border-transparent hover:border-brand-dark-hover',
+                    'transition-all cursor-pointer bg-brand-deep-brown'
+                  )}>
+                    <CIcon className={cn('size-7', card.iconColor)} stroke={1.5} />
+                    <h3 className="text-sm font-semibold text-brand-cream">{card.title}</h3>
+                    <p className="text-xs text-brand-cream/60 leading-relaxed">{card.desc}</p>
+                  </div>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </div>
@@ -383,42 +387,17 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
    ══════════════════════════════════════════════ */
 
 function AdminHomepage({ greeting, userName }: { greeting: string; userName: string }) {
-  const metrics = [
-    { label: 'Total Students', value: adminSchoolMetrics.totalStudents, icon: IconUsers },
-    { label: 'Active Teachers', value: adminSchoolMetrics.activeTeachers, icon: IconSchool },
-    { label: 'Activities This Week', value: adminSchoolMetrics.activitiesThisWeek, icon: IconBolt },
-    { label: 'Avg Engagement', value: `${adminSchoolMetrics.avgEngagement}%`, icon: IconChartBar },
-  ]
-
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
-        <div className="mb-12 animate-fade-up">
+        <div className="mb-20 animate-fade-up">
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
             {greeting}, {userName}
           </h1>
           <SuggestionCards suggestions={homeSuggestions.admin} />
         </div>
 
-        {/* Metrics row */}
-        <div className="grid grid-cols-2 min-[1400px]:grid-cols-4 gap-4 mb-10 animate-fade-up" style={{ animationDelay: '80ms' }}>
-          {metrics.map((m) => {
-            const MIcon = m.icon
-            return (
-              <Link key={m.label} href="/analytics" className="no-underline">
-                <Card variant="interactive" className="gap-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <MIcon className="size-4 text-muted-foreground" stroke={1.75} />
-                    <span className="text-xs font-medium text-muted-foreground">{m.label}</span>
-                  </div>
-                  <span className="text-2xl font-bold text-foreground">{m.value}</span>
-                </Card>
-              </Link>
-            )
-          })}
-        </div>
-
-        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '150ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
             <div>
               <SectionHeader label="Areas needing attention" seeAllHref="/analytics" />
@@ -794,28 +773,30 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
 
           <div>
             <SectionHeader label="Try chatting with Sparky" />
-            <Card className="gap-3 bg-learning-peach/10 dark:bg-learning-peach/5">
-              <div className="flex items-start gap-3">
-                <IconSparkles className="size-6 text-primary flex-shrink-0 mt-0.5" stroke={1.75} />
-                <div>
-                  <h3 className="text-sm font-semibold text-foreground mb-1">Sparky is your AI study buddy</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed mb-3">
-                    Ask Sparky to help with homework, explain tricky concepts, quiz you on material, or create study plans.
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {['Explain photosynthesis to me', 'Quiz me on the periodic table', 'Help me outline my essay', 'Create a study plan'].map((prompt) => (
-                      <button
-                        key={prompt}
-                        onClick={() => document.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt } }))}
-                        className="px-3 py-1.5 rounded-full text-xs font-medium border border-border bg-card text-foreground cursor-pointer transition-all hover:bg-secondary hover:border-muted-foreground"
-                      >
-                        {prompt}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </Card>
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+              {([
+                { icon: IconDna, iconColor: 'text-primary', label: 'Explain photosynthesis to me' },
+                { icon: IconAtom, iconColor: 'text-status-blue', label: 'Quiz me on the periodic table' },
+                { icon: IconWriting, iconColor: 'text-status-green', label: 'Help me outline my essay' },
+                { icon: IconCalendar, iconColor: 'text-status-yellow', label: 'Create a study plan' },
+              ] as const).map((item) => {
+                const SIcon = item.icon
+                return (
+                  <button
+                    key={item.label}
+                    onClick={() => document.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: item.label } }))}
+                    className={cn(
+                      'flex flex-col items-start gap-3 rounded-xl p-4 pt-5 min-h-[120px]',
+                      'border border-transparent hover:border-brand-dark-hover',
+                      'transition-all cursor-pointer bg-brand-deep-brown text-left'
+                    )}
+                  >
+                    <SIcon className={cn('size-7', item.iconColor)} stroke={1.5} />
+                    <span className="text-sm text-brand-cream/80 leading-snug line-clamp-3">{item.label}</span>
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>

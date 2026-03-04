@@ -35,13 +35,13 @@ export const adminNavItems: NavItem[] = [
   { href: '/staff', label: 'Staff & members', icon: 'Users' },
 ];
 
-/** Primary sidebar links — student (5 items per v4 IA). */
+/** Primary sidebar links — student (6 items per v4 IA). */
 export const studentNavItems: NavItem[] = [
   { href: '/', label: 'Home', icon: 'Home' },
-  { href: '/activities', label: 'My Work', icon: 'Zap' },
-  { href: '/gradebook', label: 'My Grades', icon: 'ClipboardList' },
+  { href: '/activities', label: 'Assignments', icon: 'Zap' },
+  { href: '/libraries', label: 'Activities', icon: 'BookOpen' },
+  { href: '/gradebook', label: 'Grades', icon: 'ClipboardList' },
   { href: '/calendar', label: 'Calendar', icon: 'Calendar' },
-  { href: '/libraries', label: 'Libraries', icon: 'Library' },
 ];
 
 /** Primary sidebar links — parent (3 items). */
