@@ -181,10 +181,48 @@ async function hidePersonaSwitcher(page) {
   })
 }
 
+/** Remove viewport-height constraints so fullPage: true captures all content. */
+async function unclipLayout(page) {
+  await page.evaluate(() => {
+    // The root AppShell div: "flex h-screen overflow-hidden"
+    // Only unclip vertically — keep horizontal flex layout intact
+    const shell = document.querySelector('.h-screen.overflow-hidden')
+    if (shell) {
+      shell.style.height = 'auto'
+      shell.style.minHeight = '100vh'
+      shell.style.overflow = 'visible'
+      shell.style.overflowX = 'hidden'
+    }
+    // The <main> element scrolls internally — let it expand instead
+    const main = document.getElementById('main-content')
+    if (main) {
+      main.style.overflow = 'visible'
+      main.style.overflowX = 'hidden'
+    }
+    // The main content wrapper (flex-1 flex flex-col min-w-0 overflow-hidden)
+    // Keep flex-1 for width, just unclip vertical overflow
+    const contentCol = main?.parentElement
+    if (contentCol) {
+      contentCol.style.overflow = 'visible'
+      contentCol.style.overflowX = 'hidden'
+    }
+    // Sidebar: pin it so it doesn't stretch with the page
+    document.querySelectorAll('[class*="h-screen"]').forEach(el => {
+      if (el !== shell) {
+        el.style.height = '100vh'
+        el.style.position = 'sticky'
+        el.style.top = '0'
+        el.style.alignSelf = 'flex-start'
+      }
+    })
+  })
+}
+
 async function go(page, path) {
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(600)
   await hidePersonaSwitcher(page)
+  await unclipLayout(page)
   await page.waitForTimeout(200)
 }
 
@@ -193,6 +231,7 @@ async function clickTab(page, text) {
     await page.click(`button:has-text("${text}")`, { timeout: 3000 })
     await page.waitForTimeout(500)
     await hidePersonaSwitcher(page)
+    await unclipLayout(page)
   } catch {
     // Tab may not exist for this persona — silently continue
   }
@@ -219,9 +258,10 @@ async function openSparkyPanel(page) {
   }
 }
 
-async function capture(page, dir, name) {
+async function capture(page, dir, num, name) {
   mkdirSync(dir, { recursive: true })
-  const filePath = join(dir, `${name}.png`)
+  const prefix = String(num).padStart(2, '0')
+  const filePath = join(dir, `${prefix}_${name}.png`)
   await page.screenshot({ path: filePath, fullPage: true })
   return filePath
 }
@@ -256,6 +296,7 @@ async function main() {
 
       await setPersona(page, persona, userType)
 
+      let stepNum = 1
       for (const step of steps) {
         try {
           await go(page, step.path)
@@ -265,20 +306,24 @@ async function main() {
           if (step.sparky) {
             await openSparkyPanel(page)
           }
-          await capture(page, dir, step.name)
+          await capture(page, dir, stepNum, step.name)
           total++
+          const prefix = String(stepNum).padStart(2, '0')
           manifest.push({
             persona,
             userType,
             name: step.name,
+            filename: `${prefix}_${step.name}.png`,
             path: step.path,
             tab: step.tab || null,
             sparky: step.sparky || false,
           })
-          console.log(`  ✓ ${step.name}${step.sparky ? ' (Sparky panel)' : ''}`)
+          console.log(`  ✓ ${prefix}_${step.name}${step.sparky ? ' (Sparky panel)' : ''}`)
+          stepNum++
         } catch (err) {
           errors++
           console.log(`  ✗ ${step.name} — ${err.message.slice(0, 80)}`)
+          stepNum++
         }
       }
     }
@@ -303,7 +348,7 @@ async function main() {
     }
     const tabStr = entry.tab || '—'
     const sparkyStr = entry.sparky ? '✓' : '—'
-    md += `| \`${entry.name}.png\` | \`${entry.path}\` | ${tabStr} | ${sparkyStr} |\n`
+    md += `| \`${entry.filename}\` | \`${entry.path}\` | ${tabStr} | ${sparkyStr} |\n`
   }
 
   writeFileSync(join(ROOT, 'MANIFEST.md'), md)
