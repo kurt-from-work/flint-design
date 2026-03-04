@@ -181,30 +181,27 @@ async function hidePersonaSwitcher(page) {
   })
 }
 
-/** Remove viewport-height constraints so fullPage: true captures all content. */
-async function unclipLayout(page) {
-  await page.evaluate(() => {
-    // The root AppShell div: "flex h-screen overflow-hidden"
-    // Only unclip vertically — keep horizontal flex layout intact
+/**
+ * Remove viewport-height constraints so fullPage: true captures all content.
+ * Strategy: measure true content height, resize viewport to fit, take a
+ * viewport-sized screenshot. This avoids CSS overflow-x/overflow-y quirks
+ * that cause horizontal bleed.
+ */
+async function unclipAndResize(page) {
+  // 1. Unclip the vertical constraints so we can measure real height
+  const fullHeight = await page.evaluate(() => {
     const shell = document.querySelector('.h-screen.overflow-hidden')
     if (shell) {
       shell.style.height = 'auto'
       shell.style.minHeight = '100vh'
-      shell.style.overflow = 'visible'
-      shell.style.overflowX = 'hidden'
     }
-    // The <main> element scrolls internally — let it expand instead
     const main = document.getElementById('main-content')
     if (main) {
       main.style.overflow = 'visible'
-      main.style.overflowX = 'hidden'
     }
-    // The main content wrapper (flex-1 flex flex-col min-w-0 overflow-hidden)
-    // Keep flex-1 for width, just unclip vertical overflow
     const contentCol = main?.parentElement
     if (contentCol) {
       contentCol.style.overflow = 'visible'
-      contentCol.style.overflowX = 'hidden'
     }
     // Sidebar: pin it so it doesn't stretch with the page
     document.querySelectorAll('[class*="h-screen"]').forEach(el => {
@@ -215,14 +212,20 @@ async function unclipLayout(page) {
         el.style.alignSelf = 'flex-start'
       }
     })
+    return document.documentElement.scrollHeight
   })
+
+  // 2. Resize viewport to full content height (keeps width at 1440)
+  const height = Math.max(fullHeight, VIEWPORT.height)
+  await page.setViewportSize({ width: VIEWPORT.width, height })
+  await page.waitForTimeout(100)
 }
 
 async function go(page, path) {
   await page.goto(`${BASE}${path}`, { waitUntil: 'networkidle' })
   await page.waitForTimeout(600)
   await hidePersonaSwitcher(page)
-  await unclipLayout(page)
+  await unclipAndResize(page)
   await page.waitForTimeout(200)
 }
 
@@ -231,7 +234,7 @@ async function clickTab(page, text) {
     await page.click(`button:has-text("${text}")`, { timeout: 3000 })
     await page.waitForTimeout(500)
     await hidePersonaSwitcher(page)
-    await unclipLayout(page)
+    await unclipAndResize(page)
   } catch {
     // Tab may not exist for this persona — silently continue
   }
@@ -262,7 +265,10 @@ async function capture(page, dir, num, name) {
   mkdirSync(dir, { recursive: true })
   const prefix = String(num).padStart(2, '0')
   const filePath = join(dir, `${prefix}_${name}.png`)
-  await page.screenshot({ path: filePath, fullPage: true })
+  // Viewport is already sized to content — clip to exact viewport (no fullPage)
+  await page.screenshot({ path: filePath, fullPage: false })
+  // Reset viewport for next navigation
+  await page.setViewportSize(VIEWPORT)
   return filePath
 }
 
