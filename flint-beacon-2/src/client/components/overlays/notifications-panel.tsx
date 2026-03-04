@@ -1,13 +1,5 @@
 /**
- * @migration NotificationsPanel
- * @replaces Mantine Popover + Mantine Paper + Mantine ScrollArea (notifications dropdown)
- * @changes
- *   - Mantine Popover → positioned div (absolute) or shadcn Popover
- *   - Mantine ScrollArea → native overflow-y-auto
- *   - Mantine Paper → bg-card with border + shadow
- * @tokens
- *   - bg-card for panel background, border-border for edges
- *   - text-muted-foreground for timestamps
+ * v3 NotificationsPanel — Anchored top-right below the top bar
  */
 
 'use client'
@@ -36,10 +28,9 @@ interface NotificationsPanelProps {
   isOpen: boolean
   onClose: () => void
   className?: string
-  sidebarWidth?: number
 }
 
-export function NotificationsPanel({ isOpen, onClose, className, sidebarWidth = 231 }: NotificationsPanelProps) {
+export function NotificationsPanel({ isOpen, onClose, className }: NotificationsPanelProps) {
   if (!isOpen) return null
 
   return (
@@ -47,12 +38,11 @@ export function NotificationsPanel({ isOpen, onClose, className, sidebarWidth = 
       {/* Backdrop */}
       <div className="fixed inset-0 z-app-backdrop" onClick={onClose} />
 
-      {/* Panel */}
+      {/* Panel — anchored top-right below top bar */}
       <div
-        style={{ left: `${sidebarWidth + 24}px` }}
         className={cn(
-          'fixed top-2 w-80 bg-card border border-border rounded-xl shadow-lg z-app-panel overflow-hidden',
-          'max-md:!left-4 max-md:right-4 max-md:w-auto',
+          'fixed top-[52px] right-4 w-80 bg-card border border-border rounded-xl shadow-lg z-app-panel overflow-hidden',
+          'max-md:!right-4 max-md:left-4 max-md:w-auto max-md:top-[60px]',
           className
         )}
       >

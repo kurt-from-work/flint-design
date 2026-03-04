@@ -2,10 +2,10 @@
   "version": "0.0.1",
   "configurations": [
     {
-      "name": "beacon2-dev",
-      "runtimeExecutable": "bash",
-      "runtimeArgs": ["-c", "cd /Users/kurtjeske/Projects/flint-design/flint-beacon-2 && node_modules/.bin/next dev --port 3001 --webpack"],
-      "port": 3001
+      "name": "beacon2",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["next", "dev", "--port", "3002", "--webpack"],
+      "port": 3002
     }
   ]
 }

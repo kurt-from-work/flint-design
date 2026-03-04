@@ -21,7 +21,6 @@ import {
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
-import { ChatBox } from '@/client/components/chat/chat-box'
 import { InsightCard } from '@/client/components/cards/insight-card'
 import { GradientIcon } from '@/client/components/ui/gradient-icon'
 import { useRole } from '@/client/components/role-context'
@@ -184,19 +183,18 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-20 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
               {greeting}, {userName}
             </h1>
 
-            <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." />
             <SuggestionCards suggestions={homeSuggestions.teacher} />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10 animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
             {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
               <div>
@@ -230,14 +228,12 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
                   return (
                     <Link key={activity.id} href={`/activities/${activity.id}/overview`} className="no-underline">
                       <Card variant="interactive" className="gap-2">
-                        <div className="flex items-center justify-between">
-                          <h3 className="text-sm font-semibold text-foreground">{activity.title}</h3>
-                          {activity.dueDate && <span className="text-xs text-muted-foreground">Due {activity.dueDate}</span>}
-                        </div>
+                        <h3 className="text-sm font-semibold text-foreground">{activity.title}</h3>
                         <div className="flex items-center gap-3 text-xs text-muted-foreground flex-wrap">
                           {classes.map((c, ci) => (
                             <span key={c?.id || ci} className="flex items-center gap-1"><span>{c?.emoji}</span><span>{c?.name}</span></span>
                           ))}
+                          {activity.dueDate && <><span>·</span><span>Due {activity.dueDate}</span></>}
                         </div>
                         <div className="flex items-center gap-2 mt-1">
                           <div className="flex-1 h-1.5 bg-secondary rounded-full overflow-hidden">
@@ -331,14 +327,13 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
               Welcome to Flint, {userName}! 🎉
             </h1>
             <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
-            <ChatBox placeholder="Ask Sparky to help you create a lesson plan, rubric, or worksheet..." />
             <SuggestionCards suggestions={homeSuggestions.teacherNew} />
           </div>
         </div>
@@ -379,19 +374,18 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-12 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
               {greeting}, {userName}
             </h1>
-            <ChatBox placeholder="Ask Sparky about school performance, generate reports..." />
             <SuggestionCards suggestions={homeSuggestions.admin} />
           </div>
         </div>
 
         {/* Metrics row */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-10 animate-fade-up" style={{ animationDelay: '80ms' }}>
+        <div className="grid grid-cols-2 min-[1400px]:grid-cols-4 gap-4 mb-10 animate-fade-up" style={{ animationDelay: '80ms' }}>
           {metrics.map((m) => {
             const MIcon = m.icon
             return (
@@ -408,7 +402,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10 animate-fade-up" style={{ animationDelay: '150ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '150ms' }}>
           <div className="space-y-8">
             <div>
               <SectionHeader label="Areas needing attention" seeAllHref="/analytics" />
@@ -552,14 +546,13 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
               Welcome to Flint, {userName}! 🎉
             </h1>
             <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
-            <ChatBox placeholder="Ask Sparky about school setup, generating reports..." />
             <SuggestionCards suggestions={homeSuggestions.adminNew} />
           </div>
         </div>
@@ -609,18 +602,17 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-24 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
               {greeting}, {userName}
             </h1>
-            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
             <SuggestionCards suggestions={homeSuggestions.student} />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10 animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
             <div>
               <SectionHeader label="Assigned to you" seeAllHref="/activities" />
@@ -639,17 +631,14 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
                       <Link key={assignment.id} href={`/activities/${assignment.activityId}/overview`} className="no-underline">
                         <Card variant="interactive" className="gap-2">
                           <div className="flex items-center justify-between">
-                            <div className="flex items-center gap-2">
-                              <span className="text-base">{assignment.classEmoji}</span>
-                              <h3 className="text-sm font-semibold text-foreground">{assignment.title}</h3>
-                            </div>
-                            <Badge className="text-xs">{assignment.status === 'in-progress' ? 'In Progress' : 'Not Started'}</Badge>
+                            <Badge variant={assignment.status === 'in-progress' ? 'default' : 'outline'} className="text-xs">{assignment.status === 'in-progress' ? 'In Progress' : 'Not Started'}</Badge>
+                            <span className={cn('text-xs flex-shrink-0', isUrgent ? 'text-status-red font-semibold' : 'text-muted-foreground')}>Due in {daysUntilDue} days</span>
                           </div>
-                          <div className="flex items-center gap-3 text-xs text-muted-foreground">
-                            <span>{assignment.className}</span>
-                            <span>·</span>
-                            <span className={cn(isUrgent ? 'text-status-red font-semibold' : '')}>Due in {daysUntilDue} days</span>
+                          <div className="flex items-center gap-2">
+                            <span className="text-base flex-shrink-0">{assignment.classEmoji}</span>
+                            <h3 className="text-sm font-semibold text-foreground">{assignment.title}</h3>
                           </div>
+                          <span className="text-xs text-muted-foreground">{assignment.className}</span>
                         </Card>
                       </Link>
                     )
@@ -665,16 +654,20 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
                   {completedAssignments.map((assignment) => (
                     <Link key={assignment.id} href={`/activities/${assignment.activityId}/overview`} className="no-underline">
                       <Card variant="interactive" className="py-3 gap-0">
-                        <div className="flex items-center justify-between">
-                          <div className="flex items-center gap-2">
-                            <div className="w-5 h-5 rounded-full bg-status-green/15 flex items-center justify-center flex-shrink-0">
-                              <IconCheck className="size-3 text-status-green" stroke={2} />
-                            </div>
-                            <span className="text-sm">{assignment.classEmoji}</span>
-                            <span className="text-sm font-medium text-foreground">{assignment.title}</span>
-                            <span className="text-xs text-muted-foreground">· {assignment.className}</span>
+                        <div className="flex items-start gap-2">
+                          <div className="w-5 h-5 rounded-full bg-status-green/15 flex items-center justify-center flex-shrink-0 mt-0.5">
+                            <IconCheck className="size-3 text-status-green" stroke={2} />
                           </div>
-                          <span className="text-xs font-medium text-status-green">Completed</span>
+                          <div className="flex-1 min-w-0">
+                            <div className="flex items-center gap-1.5">
+                              <span className="text-sm flex-shrink-0">{assignment.classEmoji}</span>
+                              <span className="text-sm font-medium text-foreground truncate">{assignment.title}</span>
+                            </div>
+                            <div className="flex items-center gap-2 mt-0.5">
+                              <span className="text-xs text-muted-foreground">{assignment.className}</span>
+                              <span className="text-xs font-medium text-status-green">· Completed</span>
+                            </div>
+                          </div>
                         </div>
                       </Card>
                     </Link>
@@ -758,7 +751,7 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
@@ -767,7 +760,6 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
             <p className="text-base text-muted-foreground mb-6">
               You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
             </p>
-            <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
             <SuggestionCards suggestions={homeSuggestions.studentNew} />
           </div>
         </div>
@@ -830,19 +822,18 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
 
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-12 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
               {greeting}, {userName}
             </h1>
-            <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
             <SuggestionCards suggestions={homeSuggestions.parent} />
           </div>
         </div>
 
         {/* Children summary cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 animate-fade-up" style={{ animationDelay: '80ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-2 gap-4 mb-10 animate-fade-up" style={{ animationDelay: '80ms' }}>
           {parentChildSummaries.map((child) => {
             const Trend = TrendIcon[child.trend]
             return (
@@ -882,7 +873,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
           })}
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_340px] gap-10 animate-fade-up" style={{ animationDelay: '150ms' }}>
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '150ms' }}>
           <div className="space-y-8">
             <div>
               <SectionHeader label="Upcoming deadlines" />
@@ -959,7 +950,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
 function ParentNewHomepage({ greeting, userName }: { greeting: string; userName: string }) {
   return (
     <div>
-      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-14 max-w-[1100px] mx-auto">
+      <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
           <div className="max-w-[700px] mx-auto">
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
@@ -968,7 +959,6 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
             <p className="text-base text-muted-foreground mb-6">
               You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
             </p>
-            <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
             <SuggestionCards suggestions={homeSuggestions.parentNew} />
           </div>
         </div>

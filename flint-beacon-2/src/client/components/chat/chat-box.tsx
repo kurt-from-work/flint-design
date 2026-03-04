@@ -8,7 +8,6 @@ import { useState, useRef, useEffect } from 'react'
 import { IconPlus, IconPaperclip, IconCamera, IconMicrophone, IconArrowUp, IconX } from '@tabler/icons-react'
 import { cn } from '@/lib/utils'
 import { Button } from '@/components/ui/button'
-import { AddContextMenu, ContextChip, type ContextItem } from './add-context-menu'
 
 interface ChatBoxProps {
   placeholder?: string
@@ -27,7 +26,6 @@ export function ChatBox({
 }: ChatBoxProps) {
   const [message, setMessage] = useState('')
   const [isListening, setIsListening] = useState(false)
-  const [contextItems, setContextItems] = useState<ContextItem[]>([])
   const fileInputRef = useRef<HTMLInputElement>(null)
   const imageInputRef = useRef<HTMLInputElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -38,13 +36,6 @@ export function ChatBox({
       return () => clearTimeout(timer)
     }
   }, [autoFocus])
-
-  const handleContextSelect = (item: ContextItem) => {
-    setContextItems((prev) => [...prev, item])
-  }
-  const handleContextRemove = (id: string) => {
-    setContextItems((prev) => prev.filter((i) => i.id !== id))
-  }
 
   const handleFileSelect = (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files
@@ -74,12 +65,6 @@ export function ChatBox({
         className
       )}
     >
-      <div className="flex flex-wrap items-center gap-1.5 px-4 pt-3 pb-0">
-        <AddContextMenu selected={contextItems} onSelect={handleContextSelect} onRemove={handleContextRemove} />
-        {contextItems.map((item) => (
-          <ContextChip key={item.id} item={item} onRemove={handleContextRemove} />
-        ))}
-      </div>
       <textarea
         ref={textareaRef}
         value={message}
@@ -88,7 +73,7 @@ export function ChatBox({
         placeholder={placeholder}
         disabled={disabled || isListening}
         rows={2}
-        className="min-h-[60px] max-h-[120px] w-full resize-none border-0 bg-transparent px-4 pt-2 pb-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
+        className="min-h-[60px] max-h-[120px] w-full resize-none border-0 bg-transparent px-4 pt-3 pb-1 text-sm text-foreground outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50"
       />
       <div className="flex items-center justify-between gap-1 px-3 pb-2.5">
         {/* ── Left side ── */}

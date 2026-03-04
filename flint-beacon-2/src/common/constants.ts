@@ -6,8 +6,6 @@ import type {
   ChildLink,
   FlintClass,
   NavItem,
-  ParentProfile,
-  SettingsTab,
   TermItem,
   UserProfile,
 } from './types';
@@ -16,31 +14,16 @@ import type {
 // Navigation
 // ---------------------------------------------------------------------------
 
-/** Action items (not page nav — trigger overlays). */
-export const actionNavItems: NavItem[] = [
-  { href: '/notifications', label: 'Notifications', icon: 'Bell' },
-  { href: '/search', label: 'Search', icon: 'Search' },
-];
-
 /** Primary sidebar links — teacher (10 items per v4 IA). */
 export const teacherNavItems: NavItem[] = [
   { href: '/', label: 'Home', icon: 'Home' },
   { href: '/chats', label: 'Brainstorms', icon: 'MessageSquare' },
-  { href: '/activities', label: 'My activities', icon: 'Zap' },
+  { href: '/activities', label: 'Activities', icon: 'Zap' },
   { href: '/analytics', label: 'Analytics', icon: 'ChartBar' },
   { href: '/gradebook', label: 'Gradebook', icon: 'ClipboardList' },
   { href: '/curriculum', label: 'Curriculum', icon: 'BookOpen' },
+  { href: '/libraries', label: 'Libraries', icon: 'Library' },
 ];
-
-/** Settings entry point. */
-export const settingsNavItem: NavItem = {
-  href: '/settings', label: 'Settings & members', icon: 'Settings',
-};
-
-/** Library link (single nav item — school/public toggle lives on the page). */
-export const libraryNavItem: NavItem = {
-  href: '/libraries', label: 'Libraries', icon: 'Library',
-};
 
 /** Primary sidebar links — admin (8 items per v4 IA, full class access). */
 export const adminNavItems: NavItem[] = [
@@ -48,7 +31,6 @@ export const adminNavItems: NavItem[] = [
   { href: '/analytics', label: 'Analytics', icon: 'ChartBar' },
   { href: '/curriculum', label: 'Curriculum', icon: 'BookOpen' },
   { href: '/gradebook', label: 'Gradebook', icon: 'ClipboardList' },
-  { href: '/settings', label: 'Settings & members', icon: 'Settings' },
   { href: '/libraries', label: 'Libraries', icon: 'Library' },
   { href: '/staff', label: 'Staff & members', icon: 'Users' },
 ];

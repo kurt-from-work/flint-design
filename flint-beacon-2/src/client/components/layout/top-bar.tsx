@@ -1,12 +1,11 @@
 /**
- * v2 TopBar — Simplified breadcrumbs + Sparky icon button (right)
+ * v3 TopBar — Breadcrumbs (left) + Search / Notifications / Sparky (right)
  */
 
 'use client'
 
 import { usePathname } from 'next/navigation'
-import Image from 'next/image'
-import { IconHome, IconBolt } from '@tabler/icons-react'
+import { IconHome, IconBolt, IconSearch, IconBell } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
 
 interface BreadcrumbSegment {
@@ -22,7 +21,7 @@ function buildBreadcrumbs(pathname: string): BreadcrumbSegment[] {
   const segments = pathname.split('/').filter(Boolean)
 
   if (segments[0] === 'activities') {
-    const crumbs: BreadcrumbSegment[] = [{ label: 'My activities', icon: IconBolt }]
+    const crumbs: BreadcrumbSegment[] = [{ label: 'Activities', icon: IconBolt }]
     if (segments.length >= 3) {
       const sub = segments[2]
       if (sub === 'overview') crumbs.push({ label: 'Overview' })
@@ -36,10 +35,12 @@ function buildBreadcrumbs(pathname: string): BreadcrumbSegment[] {
 }
 
 interface TopBarProps {
-  onSparkyClick?: () => void
+  onSearchClick?: () => void
+  onNotificationsClick?: () => void
+  notificationCount?: number
 }
 
-export function TopBar({ onSparkyClick }: TopBarProps) {
+export function TopBar({ onSearchClick, onNotificationsClick, notificationCount = 0 }: TopBarProps) {
   const pathname = usePathname()
   const crumbs = buildBreadcrumbs(pathname)
   const RootIcon = crumbs[0]?.icon
@@ -74,21 +75,30 @@ export function TopBar({ onSparkyClick }: TopBarProps) {
         })}
       </nav>
 
-      {/* ── Right: Sparky icon ── */}
-      <button
-        onClick={onSparkyClick}
-        aria-label="Open Sparky AI assistant"
-        className="flex-shrink-0 w-7 h-7 rounded-full bg-transparent border-none cursor-pointer transition-opacity hover:opacity-80 p-0"
-      >
-        <Image
-          src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
-          alt="Sparky"
-          width={28}
-          height={28}
-          className="rounded-full"
-          unoptimized
-        />
-      </button>
+      {/* ── Right: Search + Notifications + Sparky ── */}
+      <div className="flex items-center gap-1 flex-shrink-0">
+        {/* Search */}
+        <button
+          onClick={onSearchClick}
+          aria-label="Search"
+          className="w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          <IconSearch className="size-[18px]" stroke={1.75} />
+        </button>
+
+        {/* Notifications */}
+        <button
+          onClick={onNotificationsClick}
+          aria-label="Notifications"
+          className="relative w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+        >
+          <IconBell className="size-[18px]" stroke={1.75} />
+          {notificationCount > 0 && (
+            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
+          )}
+        </button>
+
+      </div>
     </header>
   )
 }

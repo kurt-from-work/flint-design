@@ -1,23 +1,18 @@
 /**
- * @migration AppShell
- * @replaces Mantine AppShell + Mantine Navbar + Mantine Header
- * @changes
- *   - Mantine AppShell → flex layout with sidebar + top bar + main content
- *   - Mantine AppShell.Navbar → custom Sidebar component (expandable/collapsible)
- *   - Mantine AppShell.Header → TopBar with breadcrumb + "Hey Sparky!" button
- *   - Mantine AppShell.Main → <main> with flex-1
- *   - Toggle button straddles the sidebar/content dividing line (matches production)
- *   - Settings & Chats routes swap sidebar for section-specific nav
- * @tokens
- *   - bg-background → main content background (light/dark aware)
- *   - bg-sidebar → sidebar surface token
+ * v3 AppShell — Sidebar (with built-in collapse toggle) + TopBar with actions
+ *
+ * Changes from v2:
+ *   - Collapse toggle moved inside Sidebar header zone (no straddling button)
+ *   - Search/Notifications/Sparky now in TopBar right side
+ *   - Mobile top bar: Flint logo (orange) + hamburger left, search/bell/Sparky right
  */
 
 'use client'
 
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
-import { IconMenu2, IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
+import Image from 'next/image'
+import { IconMenu2, IconSearch, IconBell } from '@tabler/icons-react'
 import { Sidebar } from './sidebar'
 import { TopBar } from './top-bar'
 import { SearchModal } from '@/client/components/overlays/search-modal'
@@ -26,7 +21,6 @@ import { PersonaSwitcher } from '@/client/components/persona-switcher'
 import { SparkyPanel } from '@/client/components/sparky/sparky-panel'
 import { FlintLogo } from '@/client/components/icons/flint-logo'
 import { cn } from '@/lib/utils'
-import { SIDEBAR_WIDTH, workspace } from '@/common/constants'
 
 interface AppShellProps {
   children: React.ReactNode
@@ -72,20 +66,12 @@ export function AppShell({ children }: AppShellProps) {
     return () => window.removeEventListener('open-sparky', handleOpenSparky)
   }, [])
 
-  // Only the main sidebar supports collapse
-  const showToggle = true
-
   const sidebarContent = (
     <Sidebar
-      onSearchClick={() => setSearchOpen(true)}
-      onNotificationsClick={() => setNotificationsOpen(!notificationsOpen)}
       collapsed={sidebarCollapsed}
+      onToggleCollapse={() => setSidebarCollapsed(!sidebarCollapsed)}
     />
   )
-
-  const currentWidth = showToggle
-    ? (sidebarCollapsed ? SIDEBAR_WIDTH.collapsed : SIDEBAR_WIDTH.expanded)
-    : SIDEBAR_WIDTH.expanded
 
   return (
     <div className="flex h-screen overflow-hidden">
@@ -105,28 +91,9 @@ export function AppShell({ children }: AppShellProps) {
         />
       )}
 
-      {/* Desktop sidebar + toggle wrapper */}
-      <div className="hidden md:block flex-shrink-0 relative">
+      {/* Desktop sidebar */}
+      <div className="hidden md:block flex-shrink-0">
         {sidebarContent}
-
-        {/* Panel toggle button — straddles the sidebar border */}
-        {showToggle && (
-          <button
-            onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
-            aria-label={sidebarCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-            className="absolute z-[1] w-[30px] h-[30px] rounded-lg flex items-center justify-center bg-card border border-sidebar-border cursor-pointer transition-[left] duration-200 ease-in-out hover:bg-secondary"
-            style={{
-              top: 7,
-              left: currentWidth - 15,
-            }}
-          >
-            {sidebarCollapsed ? (
-              <IconChevronRight className="size-5 text-muted-foreground" stroke={1.75} />
-            ) : (
-              <IconChevronLeft className="size-5 text-muted-foreground" stroke={1.75} />
-            )}
-          </button>
-        )}
       </div>
 
       {/* Mobile sidebar (slides in from left) */}
@@ -139,11 +106,11 @@ export function AppShell({ children }: AppShellProps) {
         {sidebarContent}
       </div>
 
-      {/* Main content area */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden">
-        {/* Mobile top bar (hamburger + school icon | Flint logo) */}
-        <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-border bg-sidebar flex-shrink-0">
-          {/* Left: hamburger + school icon */}
+      {/* Main content area — always shifted for Sparky panel on desktop */}
+      <div className="flex-1 flex flex-col min-w-0 overflow-hidden lg:mr-[400px]">
+        {/* Mobile top bar: hamburger + Flint logo (left) | search + bell + Sparky (right) */}
+        <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-border bg-background flex-shrink-0">
+          {/* Left: hamburger + Flint logo */}
           <div className="flex items-center gap-2">
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -152,44 +119,63 @@ export function AppShell({ children }: AppShellProps) {
             >
               <IconMenu2 className="size-5" stroke={1.75} />
             </button>
-            {workspace.logo ? (
-              <img
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}${workspace.logo}`}
-                alt={workspace.name}
-                className="w-6 h-6 rounded-md flex-shrink-0"
-              />
-            ) : (
-              <div
-                className="w-6 h-6 rounded-md flex-shrink-0"
-                style={{ backgroundColor: workspace.color }}
-                aria-label={workspace.name}
-              />
-            )}
+            <FlintLogo size={20} className="text-primary" />
           </div>
-          {/* Right: Flint spark mark */}
-          <FlintLogo size={20} className="text-foreground" />
+          {/* Right: search + bell + Sparky */}
+          <div className="flex items-center gap-1">
+            <button
+              onClick={() => setSearchOpen(true)}
+              aria-label="Search"
+              className="w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground hover:bg-secondary hover:text-foreground"
+            >
+              <IconSearch className="size-[18px]" stroke={1.75} />
+            </button>
+            <button
+              onClick={() => setNotificationsOpen(!notificationsOpen)}
+              aria-label="Notifications"
+              className="relative w-8 h-8 rounded-lg flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground hover:bg-secondary hover:text-foreground"
+            >
+              <IconBell className="size-[18px]" stroke={1.75} />
+              <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
+            </button>
+            <button
+              onClick={() => setSparkyPanelOpen(true)}
+              aria-label="Open Sparky AI assistant"
+              className="flex-shrink-0 w-7 h-7 rounded-full bg-transparent border-none cursor-pointer transition-opacity hover:opacity-80 p-0 ml-0.5"
+            >
+              <Image
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
+                alt="Sparky"
+                width={28}
+                height={28}
+                className="rounded-full"
+                unoptimized
+              />
+            </button>
+          </div>
         </div>
 
         {/* Desktop top bar */}
-        <TopBar onSparkyClick={() => setSparkyPanelOpen(true)} />
+        <TopBar
+          onSearchClick={() => setSearchOpen(true)}
+          onNotificationsClick={() => setNotificationsOpen(!notificationsOpen)}
+          notificationCount={3}
+        />
 
         {/* Page content */}
         <main
           id="main-content"
-          className={cn(
-            'flex-1 overflow-y-auto bg-background transition-[margin-right] duration-250 ease-in-out',
-            sparkyPanelOpen && 'lg:mr-[400px]'
-          )}
+          className="flex-1 overflow-y-auto bg-background"
         >
           {children}
         </main>
       </div>
 
-      {/* Search modal (⌘K) */}
+      {/* Search modal (Cmd+K) */}
       <SearchModal isOpen={searchOpen} onClose={() => setSearchOpen(false)} />
 
       {/* Notifications panel */}
-      <NotificationsPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} sidebarWidth={currentWidth} />
+      <NotificationsPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} />
 
       {/* Sparky AI panel */}
       <SparkyPanel isOpen={sparkyPanelOpen} onClose={() => setSparkyPanelOpen(false)} sidebarCollapsed={sidebarCollapsed} />
