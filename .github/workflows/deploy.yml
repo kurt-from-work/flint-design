@@ -100,11 +100,8 @@ jobs:
           cp -r flint-beacon/out/* combined-out/beacon/
           mkdir -p combined-out/beacon2
           cp -r flint-beacon-2/out/* combined-out/beacon2/
-          # Copy PRD 2 screenshot gallery
-          mkdir -p combined-out/beacon2/screenshots/prd2
-          cp flint-beacon-2/screenshots/prd2/gallery.html combined-out/beacon2/screenshots/prd2/
-          cp flint-beacon-2/screenshots/prd2/*.png combined-out/beacon2/screenshots/prd2/
-          cp flint-beacon-2/screenshots/prd2/MANIFEST.md combined-out/beacon2/screenshots/prd2/
+          # Copy organized screenshots
+          cp -r flint-beacon-2/screenshots combined-out/beacon2/screenshots
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
