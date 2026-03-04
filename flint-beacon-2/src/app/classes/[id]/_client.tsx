@@ -103,7 +103,7 @@ function InstructorClassView({ classId, isAdmin }: { classId: string; isAdmin: b
                 'px-4 py-2 rounded-lg text-sm font-medium border-none cursor-pointer transition-colors',
                 tab === t
                   ? 'bg-sidebar-accent text-foreground'
-                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
               )}
             >
               {t.charAt(0).toUpperCase() + t.slice(1)}
@@ -464,7 +464,7 @@ function StudentClassView({ classId }: { classId: string }) {
                 'px-4 py-2 rounded-lg text-sm font-medium border-none cursor-pointer transition-colors',
                 tab === t
                   ? 'bg-sidebar-accent text-foreground'
-                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
               )}
             >
               {t === 'grades' ? 'My Grades' : t === 'assignments' ? 'Assignments' : 'Overview'}

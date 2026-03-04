@@ -248,7 +248,7 @@ export function Sidebar({
               className={cn(
                 'flex items-center rounded-lg cursor-pointer transition-all duration-50 w-full border-none bg-transparent',
                 collapsed ? 'justify-center py-2 px-0' : 'gap-2.5 py-2 px-4',
-                'text-[13px] font-medium text-muted-foreground hover:bg-sidebar-hover hover:text-sidebar-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground mb-0.5'
+                'text-[13px] font-medium text-muted-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground mb-0.5'
               )}
             >
               {user.avatar ? (
@@ -388,7 +388,7 @@ export function Sidebar({
                   collapsed ? 'justify-center py-2 px-0' : 'gap-2.5 py-2 px-4',
                   pathname === `/classes/${cls.id}`
                     ? 'text-foreground font-semibold bg-sidebar-accent border-l-[3px] border-sidebar-active'
-                    : 'hover:bg-sidebar-hover hover:text-sidebar-foreground'
+                    : 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                 )}
               >
                 <span className="text-base min-w-[20px] inline-flex items-center justify-center flex-shrink-0 text-center leading-none transition-transform duration-150 ease-out group-hover/nav:scale-[1.03]">
@@ -432,7 +432,7 @@ function SidebarNavItem({
     collapsed ? 'justify-center py-2 px-0 w-full' : 'gap-2.5 py-2 px-4 w-full text-left',
     active
       ? 'text-foreground font-semibold border-l-[3px] border-sidebar-active bg-sidebar-accent'
-      : 'hover:bg-sidebar-hover hover:text-sidebar-foreground'
+      : 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
   )
 
   const content = (

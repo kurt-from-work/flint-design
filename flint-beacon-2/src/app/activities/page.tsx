@@ -153,7 +153,7 @@ export default function ActivitiesPage() {
                 'w-8 h-8 flex items-center justify-center rounded-lg border-none cursor-pointer transition-colors',
                 viewMode === 'grid'
                   ? 'bg-sidebar-accent text-foreground'
-                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
               )}
               aria-label="Grid view"
               aria-pressed={viewMode === 'grid'}
@@ -166,7 +166,7 @@ export default function ActivitiesPage() {
                 'w-8 h-8 flex items-center justify-center rounded-lg border-none cursor-pointer transition-colors',
                 viewMode === 'list'
                   ? 'bg-sidebar-accent text-foreground'
-                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-hover hover:text-foreground'
+                  : 'bg-transparent text-muted-foreground hover:bg-sidebar-accent hover:text-foreground'
               )}
               aria-label="List view"
               aria-pressed={viewMode === 'list'}
