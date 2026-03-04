@@ -37,11 +37,10 @@ export const settingsNavItem: NavItem = {
   href: '/settings', label: 'Settings & members', icon: 'Settings',
 };
 
-/** Library links (teacher + admin). */
-export const libraryNavItems: NavItem[] = [
-  { href: '/libraries', label: 'School library', icon: 'Library' },
-  { href: '/libraries', label: 'Public library', icon: 'Globe' },
-];
+/** Library link (single nav item — school/public toggle lives on the page). */
+export const libraryNavItem: NavItem = {
+  href: '/libraries', label: 'Libraries', icon: 'Library',
+};
 
 /** Primary sidebar links — admin (8 items per v4 IA, full class access). */
 export const adminNavItems: NavItem[] = [

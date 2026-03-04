@@ -84,10 +84,6 @@ function InstructorClassView({ classId, isAdmin }: { classId: string; isAdmin: b
       <PageHeader
         title={`${cls.emoji} ${cls.name}`}
         description={`${cls.grade} · ${cls.subject} · ${cls.teacher}`}
-        breadcrumbs={[
-          { label: 'Classes', href: '/classes' },
-          { label: cls.name },
-        ]}
       />
       <ContentArea>
         {/* Admin notice */}
@@ -456,10 +452,6 @@ function StudentClassView({ classId }: { classId: string }) {
       <PageHeader
         title={`${cls.emoji} ${cls.name}`}
         description={`${cls.grade} · ${cls.subject} · ${cls.teacher}`}
-        breadcrumbs={[
-          { label: 'Classes', href: '/classes' },
-          { label: cls.name },
-        ]}
       />
       <ContentArea>
         {/* Tab bar */}

@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTheme } from 'next-themes'
 import {
   IconBell,
   IconSettings,
@@ -280,6 +281,7 @@ export default function SettingsPage() {
   if (isStudent || isParent) return <StudentBlockedPage />
 
   const [tab, setTab] = useState<Tab>('general')
+  const { theme, setTheme } = useTheme()
 
   return (
     <>
@@ -335,6 +337,16 @@ export default function SettingsPage() {
                   disabled
                 />
                 <p className="text-xs text-muted-foreground mt-1">Contact your admin to change your email.</p>
+              </div>
+              <div className="flex items-center justify-between py-3 px-4 rounded-xl border border-border">
+                <div>
+                  <p className="text-sm font-medium text-foreground">Dark mode</p>
+                  <p className="text-xs text-muted-foreground">Switch between light and dark appearance</p>
+                </div>
+                <Switch
+                  checked={theme === 'dark'}
+                  onCheckedChange={(checked) => setTheme(checked ? 'dark' : 'light')}
+                />
               </div>
               <Button>Save changes</Button>
             </div>

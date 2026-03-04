@@ -20,6 +20,9 @@ import type {
   SparkyRecommendation,
   Student,
   StudentAssignment,
+  ContentBlock,
+  RubricEntry,
+  BuilderChatMessage,
 } from './types';
 
 // ---------------------------------------------------------------------------
@@ -1376,3 +1379,93 @@ export const curriculumStandardsDetail: Record<string, CurriculumStandard[]> = {
     { id: 'ene-4b', code: 'ENE-4.B', title: 'Entropy & Gibbs Free Energy', description: 'Predict the thermodynamic favorability of a process.', coveredByActivities: 0, activityNames: [], mastery: null },
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Activity Builder — mock data
+// ---------------------------------------------------------------------------
+
+export const mockContentBlocks: ContentBlock[] = [
+  {
+    id: 'cb-1',
+    type: 'document',
+    title: 'Lab Safety Guidelines',
+    content: 'Always wear safety goggles and a lab coat when working with chemicals. Never eat or drink in the laboratory. Know the location of safety equipment including the eyewash station, fire extinguisher, and emergency shower.',
+  },
+  {
+    id: 'cb-2',
+    type: 'code',
+    title: 'pH Calculation Formula',
+    content: 'def calculate_ph(concentration):\n    import math\n    if concentration <= 0:\n        raise ValueError("Concentration must be positive")\n    return -math.log10(concentration)\n\n# Example: 0.01 M HCl\nprint(f"pH = {calculate_ph(0.01)}")',
+    language: 'python',
+  },
+  {
+    id: 'cb-3',
+    type: 'equation',
+    title: 'Henderson-Hasselbalch Equation',
+    content: 'pH = pKₐ + log([A⁻] / [HA])',
+  },
+  {
+    id: 'cb-4',
+    type: 'whiteboard',
+    title: 'Titration Curve Diagram',
+    content: '',
+  },
+];
+
+export const mockRubricEntries: RubricEntry[] = [
+  { id: 'r-1', criterion: 'Understanding', description: 'Demonstrates understanding of acid-base concepts and titration principles', maxPoints: 25 },
+  { id: 'r-2', criterion: 'Application', description: 'Correctly applies formulas and calculations to solve titration problems', maxPoints: 25 },
+  { id: 'r-3', criterion: 'Communication', description: 'Explains reasoning clearly using proper chemistry terminology', maxPoints: 25 },
+  { id: 'r-4', criterion: 'Engagement', description: 'Actively participates, asks clarifying questions, and explores concepts', maxPoints: 25 },
+];
+
+export const mockBuilderChat: BuilderChatMessage[] = [
+  {
+    id: 'bc-1',
+    role: 'assistant',
+    content: "Hey! I'm ready to help you build a new activity. What subject and topic should we focus on?",
+  },
+  {
+    id: 'bc-2',
+    role: 'user',
+    content: 'I want to create a chemistry activity about acid-base titrations for my AP Chemistry class.',
+  },
+  {
+    id: 'bc-3',
+    role: 'assistant',
+    content: "Great choice! I'll set up an acid-base titration activity. Let me configure the basics and add some reference materials.",
+    toolCall: { type: 'update_name', label: 'Updated activity: Acid-Base Titration Lab' },
+  },
+  {
+    id: 'bc-4',
+    role: 'assistant',
+    content: "I've added a lab safety document students should review before starting.",
+    toolCall: { type: 'create_block', label: 'Created document: Lab Safety Guidelines' },
+  },
+  {
+    id: 'bc-5',
+    role: 'assistant',
+    content: "Here's a pH calculation formula they can reference during the activity.",
+    toolCall: { type: 'create_block', label: 'Created code block: pH Calculation Formula' },
+  },
+  {
+    id: 'bc-6',
+    role: 'assistant',
+    content: 'And the Henderson-Hasselbalch equation as a quick reference.',
+    toolCall: { type: 'create_block', label: 'Created equation: Henderson-Hasselbalch' },
+  },
+  {
+    id: 'bc-7',
+    role: 'assistant',
+    content: "I've also set up a 4-criterion grading rubric worth 100 points total. The activity is ready to preview on the right — want me to adjust anything?",
+    toolCall: { type: 'create_rubric', label: 'Created rubric with 4 criteria (100 pts total)' },
+  },
+];
+
+export const mockBuilderSuggestions = [
+  'Add a whiteboard for diagrams',
+  'Set mastery threshold to 80%',
+  'Assign to AP Chemistry',
+  'Change the grading rubric',
+  'Generate practice problems',
+];

@@ -1,17 +1,12 @@
 'use client'
 
-import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
   IconMessageCircle,
-  IconLayoutGrid,
   IconBolt,
   IconClock,
   IconCheck,
-  IconNotes,
-  IconTable,
-  IconTextCaption,
   IconArrowRight,
   IconUsers,
   IconChartBar,
@@ -56,6 +51,75 @@ const upcomingEvents = [
   { title: 'Spring Science Fair', date: 'Mar 15', emoji: '🔬', className: 'All classes', urgent: false },
 ]
 
+/* ── Contextual suggestion chips per persona ── */
+const homeSuggestions = {
+  teacher: [
+    "Grade the Cell Division lab reports for Honors Bio",
+    "Create a stoichiometry practice quiz for tomorrow",
+    "Write report card comments for AP Chemistry",
+    "Differentiate my worksheet for ESL students",
+  ],
+  teacherNew: [
+    "Help me plan my first chemistry lesson",
+    "Create a grading rubric for lab reports",
+    "What activities work well for 10th graders?",
+    "Import my curriculum standards",
+  ],
+  admin: [
+    "Which teachers haven\u2019t created activities this week?",
+    "Summarize student engagement trends for February",
+    "Draft a parent newsletter about our AI program",
+    "Show me classes with declining test scores",
+  ],
+  adminNew: [
+    "Help me configure our school grading policy",
+    "What reports can I generate for the school board?",
+    "How do I invite teachers to the workspace?",
+    "Show me a sample analytics dashboard",
+  ],
+  student: [
+    "Quiz me on periodic table trends for Friday",
+    "Help me outline my AP English essay",
+    "Explain cell division for tomorrow\u2019s lab report",
+    "Create a study plan for my chemistry midterm",
+  ],
+  studentNew: [
+    "Quiz me on what I learned in chemistry today",
+    "Help me organize my study schedule this week",
+    "Explain how Flint activities work",
+    "What can you help me with?",
+  ],
+  parent: [
+    "How did Paris do on her biology lab this week?",
+    "What\u2019s Eli struggling with in 7th grade math?",
+    "Summarize both kids\u2019 grades for February",
+    "Are there any deadlines I should know about?",
+  ],
+  parentNew: [
+    "How is Paris doing in her classes overall?",
+    "What assignments does Eli have coming up?",
+    "Show me Paris\u2019s recent teacher feedback",
+    "What can Sparky tell me as a parent?",
+  ],
+} as const
+
+function SuggestionChips({ suggestions }: { suggestions: readonly string[] }) {
+  return (
+    <div className="flex flex-wrap gap-2 mt-4">
+      {suggestions.map((label) => (
+        <button
+          key={label}
+          className="px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground
+            border border-border hover:border-border-hover hover:text-foreground
+            transition-colors cursor-pointer bg-transparent"
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  )
+}
+
 export default function HomePage() {
   const { role, user, isNewUser } = useRole()
 
@@ -97,13 +161,6 @@ export default function HomePage() {
    ══════════════════════════════════════════════ */
 
 function TeacherHomepage({ greeting, userName }: { greeting: string; userName: string }) {
-  const quickActions = [
-    { label: 'Lesson plan', icon: IconNotes },
-    { label: 'Rubric', icon: IconTable },
-    { label: 'Worksheet', icon: IconLayoutGrid },
-    { label: 'Simplify text', icon: IconTextCaption },
-  ]
-
   const activeActivities = beaconActivities.filter((a) => a.status === 'active')
   const assignedToGroups = activeActivities.filter((a) => a.classIds.length > 0).slice(0, 4)
 
@@ -117,21 +174,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
             </h1>
 
             <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." />
-
-            <div className="flex flex-wrap gap-2 mt-4">
-              {quickActions.map((action) => {
-                const ChipIcon = action.icon
-                return (
-                  <button
-                    key={action.label}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground border border-border hover:border-border-hover hover:text-foreground transition-colors cursor-pointer bg-transparent"
-                  >
-                    <ChipIcon className="size-3.5" stroke={1.75} />
-                    {action.label}
-                  </button>
-                )
-              })}
-            </div>
+            <SuggestionChips suggestions={homeSuggestions.teacher} />
           </div>
         </div>
 
@@ -278,6 +321,7 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
             </h1>
             <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Ocean School. Let&apos;s get you set up.</p>
             <ChatBox placeholder="Ask Sparky to help you create a lesson plan, rubric, or worksheet..." />
+            <SuggestionChips suggestions={homeSuggestions.teacherNew} />
           </div>
         </div>
 
@@ -324,6 +368,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky about school performance, generate reports..." />
+            <SuggestionChips suggestions={homeSuggestions.admin} />
           </div>
         </div>
 
@@ -497,6 +542,7 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
             </h1>
             <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Ocean School set up.</p>
             <ChatBox placeholder="Ask Sparky about school setup, generating reports..." />
+            <SuggestionChips suggestions={homeSuggestions.adminNew} />
           </div>
         </div>
 
@@ -552,6 +598,7 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
+            <SuggestionChips suggestions={homeSuggestions.student} />
           </div>
         </div>
 
@@ -703,6 +750,7 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
               You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
             </p>
             <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
+            <SuggestionChips suggestions={homeSuggestions.studentNew} />
           </div>
         </div>
 
@@ -771,6 +819,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
+            <SuggestionChips suggestions={homeSuggestions.parent} />
           </div>
         </div>
 
@@ -902,6 +951,7 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
               You&apos;re connected to Paris and Eli&apos;s accounts at Ocean School.
             </p>
             <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
+            <SuggestionChips suggestions={homeSuggestions.parentNew} />
           </div>
         </div>
 

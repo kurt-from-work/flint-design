@@ -40,11 +40,6 @@ export default function StudentAnalyticsClient({ studentId }: Props) {
       <PageHeader
         title={student.name}
         description={`${student.grade} · ${student.email || ''}`}
-        breadcrumbs={[
-          { label: 'Analytics', href: '/analytics' },
-          { label: 'Students' },
-          { label: student.name },
-        ]}
       />
       <ContentArea>
         {/* Student header */}

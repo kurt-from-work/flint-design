@@ -47,10 +47,6 @@ export default function ClassAnalyticsClient({ classId }: Props) {
       <PageHeader
         title={`${cls.emoji} ${cls.name}`}
         description={`${cls.grade} · ${cls.subject}`}
-        breadcrumbs={[
-          { label: 'Analytics', href: '/analytics' },
-          { label: cls.name },
-        ]}
       />
       <ContentArea>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">

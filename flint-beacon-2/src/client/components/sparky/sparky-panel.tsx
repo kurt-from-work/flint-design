@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from 'react'
 import { X, PanelRightClose, PanelRightOpen, ChevronDown, Plus, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, GraduationCap, Users } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { ChatBox } from '@/client/components/chat/chat-box'
+import { ChatMessage } from '@/client/components/chat/chat-message'
 import { useRole } from '@/client/components/role-context'
 import { sparkyGreetings, sparkyChatBoxPlaceholders } from '@/common/constants'
 import type { Role } from '@/common/types'
@@ -54,7 +55,7 @@ const colorMap = { peach: 'bg-learning-peach/30 text-ui-orange-900', blue: 'bg-l
 interface Message { id: string; role: 'user' | 'assistant'; content: string }
 
 export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelProps) {
-  const { role } = useRole()
+  const { role, user } = useRole()
   const [isExpanded, setIsExpanded] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
@@ -129,12 +130,17 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
         </div>
         <div ref={contentRef} className={cn('flex-1 overflow-y-auto p-4', isExpanded && 'flex flex-col items-center [&>*]:w-full [&>*]:max-w-[72ch]')}>
           {messages.length === 0 ? (
-            <div className="flex p-4"><div className="bg-secondary px-4 py-3 rounded-xl rounded-tl-sm text-sm text-foreground max-w-[80%]">{greeting}</div></div>
+            <ChatMessage role="assistant" content={greeting} className="p-4" />
           ) : (
             messages.map((message) => (
-              <div key={message.id} className={cn('flex mb-4', message.role === 'user' && 'justify-end')}>
-                <div className={cn('px-4 py-3 rounded-2xl text-sm leading-relaxed max-w-[90%]', message.role === 'assistant' ? 'bg-secondary text-foreground rounded-tl-sm' : 'bg-foreground text-background rounded-tr-sm')}>{message.content}</div>
-              </div>
+              <ChatMessage
+                key={message.id}
+                role={message.role}
+                content={message.content}
+                avatar={message.role === 'user' ? user.avatar : undefined}
+                name={message.role === 'user' ? user.name : 'Sparky'}
+                className="mb-4"
+              />
             ))
           )}
         </div>

@@ -19,10 +19,6 @@ export default function PracticePage() {
     <>
       <PageHeader
         title="Practice Session"
-        breadcrumbs={[
-          { label: 'My Work', href: '/activities' },
-          { label: 'Practice' },
-        ]}
       />
       <ContentArea>
         <div className="max-w-2xl mx-auto space-y-6">

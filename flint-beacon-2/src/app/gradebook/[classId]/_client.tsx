@@ -296,10 +296,6 @@ export default function GradebookClassClient({ classId }: Props) {
       <PageHeader
         title={`${selectedClass.emoji} ${selectedClass.name}`}
         description={`${selectedClass.grade} · ${selectedClass.subject} · ${classStudents.length} students`}
-        breadcrumbs={[
-          { label: 'Gradebook', href: '/gradebook' },
-          { label: selectedClass.name },
-        ]}
       >
         <Button variant="secondary" onClick={() => setDistributeModalOpen(true)}>
           <IconSend className="size-4" stroke={1.75} />

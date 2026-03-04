@@ -51,8 +51,8 @@ interface StudentProfile {
   engagementScore: number
   sessionsThisMonth: number
   avgTimePerSession: string
-  // admin: grade trajectory
-  gradeTrend: { label: string; value: number }[]
+  // admin: grade trajectory (value = student score, schoolAvg = school avg that month)
+  gradeTrend: { label: string; value: number; schoolAvg: number }[]
   prevEngagementScore: number
   // admin: engagement trend comparison
   engagementTrend: { label: string; student: number; schoolAvg: number }[]
@@ -91,12 +91,12 @@ const studentProfiles: Record<string, StudentProfile> = {
     sessionsThisMonth: 34,
     avgTimePerSession: '18 min',
     gradeTrend: [
-      { label: 'Sep', value: 91 },
-      { label: 'Oct', value: 93 },
-      { label: 'Nov', value: 94 },
-      { label: 'Dec', value: 92 },
-      { label: 'Jan', value: 96 },
-      { label: 'Feb', value: 94 },
+      { label: 'Sep', value: 91, schoolAvg: 85 },
+      { label: 'Oct', value: 93, schoolAvg: 85 },
+      { label: 'Nov', value: 94, schoolAvg: 84 },
+      { label: 'Dec', value: 92, schoolAvg: 84 },
+      { label: 'Jan', value: 96, schoolAvg: 86 },
+      { label: 'Feb', value: 94, schoolAvg: 85 },
     ],
     prevEngagementScore: 85,
     engagementTrend: [
@@ -137,12 +137,12 @@ const studentProfiles: Record<string, StudentProfile> = {
     sessionsThisMonth: 19,
     avgTimePerSession: '12 min',
     gradeTrend: [
-      { label: 'Sep', value: 82 },
-      { label: 'Oct', value: 84 },
-      { label: 'Nov', value: 86 },
-      { label: 'Dec', value: 85 },
-      { label: 'Jan', value: 88 },
-      { label: 'Feb', value: 87 },
+      { label: 'Sep', value: 82, schoolAvg: 85 },
+      { label: 'Oct', value: 84, schoolAvg: 85 },
+      { label: 'Nov', value: 86, schoolAvg: 84 },
+      { label: 'Dec', value: 85, schoolAvg: 84 },
+      { label: 'Jan', value: 88, schoolAvg: 86 },
+      { label: 'Feb', value: 87, schoolAvg: 85 },
     ],
     prevEngagementScore: 70,
     engagementTrend: [
@@ -178,7 +178,6 @@ function StudentOwnProfile({ student }: { student: StudentProfile }) {
     <>
       <PageHeader
         title="My Profile"
-        breadcrumbs={[{ label: 'Home', href: '/' }, { label: 'My Profile' }]}
       />
       <ContentArea>
         {/* Identity card */}
@@ -498,16 +497,12 @@ export default function StudentProfileClient({ id }: { id: string }) {
   // Student sees their own profile
   if (isStudent) return <StudentOwnProfile student={student} />
 
-  const breadcrumbs = isParent
-    ? [{ label: 'Home', href: '/' }, { label: student.name }]
-    : [{ label: 'Analytics', href: '/analytics' }, { label: student.name }]
-
   const ctx = studentLearningContext[id]
   const visibleGoals = ctx?.goals.filter((g) => g.visibleToStudent) ?? []
 
   return (
     <>
-      <PageHeader title={student.name} breadcrumbs={breadcrumbs}>
+      <PageHeader title={student.name}>
         {isParent && (
           <Button size="sm" variant="outline">
             <IconMessageCircle className="size-4" stroke={1.75} />
@@ -571,22 +566,28 @@ export default function StudentProfileClient({ id }: { id: string }) {
             <Card className="mb-8">
               <CardContent>
                 {/* CSS-only sparkline-style trend visualization */}
-                <div className="flex items-end gap-1 h-16 mb-3">
-                  {student.gradeTrend.map((pt) => (
-                    <div key={pt.label} className="flex-1 flex flex-col items-center gap-1">
-                      <span className="text-[10px] font-medium text-foreground">{pt.value}%</span>
-                      <div
-                        className="w-full bg-primary/20 rounded-sm min-h-[4px]"
-                        style={{ height: `${(pt.value - 70) * 2}px` }}
-                      >
+                <div className="flex items-end gap-1 h-32 mb-3">
+                  {student.gradeTrend.map((pt) => {
+                    const aboveAvg = pt.value >= pt.schoolAvg
+                    return (
+                      <div key={pt.label} className="flex-1 flex flex-col items-center gap-1">
+                        <span className={cn(
+                          'text-[10px] font-medium',
+                          aboveAvg ? 'text-status-green' : 'text-destructive'
+                        )}>
+                          {pt.value}%
+                        </span>
                         <div
-                          className="w-full h-full bg-primary rounded-sm"
-                          style={{ opacity: pt.value >= 90 ? 1 : pt.value >= 80 ? 0.7 : 0.4 }}
+                          className={cn(
+                            'w-full rounded-sm min-h-[4px]',
+                            aboveAvg ? 'bg-status-green' : 'bg-destructive'
+                          )}
+                          style={{ height: `${(pt.value - 70) * 3}px` }}
                         />
+                        <span className="text-[9px] text-muted-foreground">{pt.label}</span>
                       </div>
-                      <span className="text-[9px] text-muted-foreground">{pt.label}</span>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
                 <p className="text-xs text-muted-foreground">
                   Semester average trend: {student.gradeTrend[0]?.value}% → {student.gradeTrend[student.gradeTrend.length - 1]?.value}%
@@ -602,30 +603,40 @@ export default function StudentProfileClient({ id }: { id: string }) {
               <CardContent>
                 <div className="flex items-center gap-4 mb-4 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <div className="w-3 h-1.5 rounded-full bg-primary" />
-                    <span className="text-muted-foreground">{student.name}</span>
+                    <div className="w-3 h-1.5 rounded-full bg-status-green" />
+                    <span className="text-muted-foreground">Above avg</span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-3 h-1.5 rounded-full bg-destructive" />
+                    <span className="text-muted-foreground">Below avg</span>
                   </div>
                   <div className="flex items-center gap-1.5">
                     <div className="w-3 h-1.5 rounded-full bg-muted-foreground/30" />
                     <span className="text-muted-foreground">School Average</span>
                   </div>
                 </div>
-                <div className="flex items-end gap-2 h-20">
-                  {student.engagementTrend.map((pt) => (
-                    <div key={pt.label} className="flex-1 flex flex-col items-center gap-0.5">
-                      <div className="w-full flex items-end justify-center gap-[2px]" style={{ height: '56px' }}>
-                        <div
-                          className="w-[40%] bg-primary rounded-sm"
-                          style={{ height: `${(pt.student / 100) * 56}px` }}
-                        />
-                        <div
-                          className="w-[40%] bg-muted-foreground/20 rounded-sm"
-                          style={{ height: `${(pt.schoolAvg / 100) * 56}px` }}
-                        />
+                <div className="flex items-end gap-2 h-32">
+                  {student.engagementTrend.map((pt) => {
+                    const aboveAvg = pt.student >= pt.schoolAvg
+                    return (
+                      <div key={pt.label} className="flex-1 flex flex-col items-center gap-0.5">
+                        <div className="w-full flex items-end justify-center gap-[2px]" style={{ height: '96px' }}>
+                          <div
+                            className={cn(
+                              'w-[40%] rounded-sm',
+                              aboveAvg ? 'bg-status-green' : 'bg-destructive'
+                            )}
+                            style={{ height: `${(pt.student / 100) * 96}px` }}
+                          />
+                          <div
+                            className="w-[40%] bg-muted-foreground/20 rounded-sm"
+                            style={{ height: `${(pt.schoolAvg / 100) * 96}px` }}
+                          />
+                        </div>
+                        <span className="text-[9px] text-muted-foreground">{pt.label}</span>
                       </div>
-                      <span className="text-[9px] text-muted-foreground">{pt.label}</span>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
                 <p className="text-xs text-muted-foreground mt-3">
                   {student.name}&apos;s engagement is {student.engagementScore > 76 ? 'above' : 'below'} the school average ({76}%).

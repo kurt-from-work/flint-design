@@ -19,11 +19,6 @@ export default function ActivityEditClient({ activityId }: Props) {
     <>
       <PageHeader
         title="Edit Activity"
-        breadcrumbs={[
-          { label: 'Activities', href: '/activities' },
-          { label: activity.name, href: `/activities/${activity.id}/overview` },
-          { label: 'Edit' },
-        ]}
       />
       <ContentArea>
         <div className="max-w-lg space-y-6">

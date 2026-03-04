@@ -31,11 +31,6 @@ export default function ActivityShareClient({ activityId }: Props) {
     <>
       <PageHeader
         title="Share Activity"
-        breadcrumbs={[
-          { label: 'Activities', href: '/activities' },
-          { label: activity.name, href: `/activities/${activityId}/overview` },
-          { label: 'Share' },
-        ]}
       />
       <ContentArea>
         <div className="max-w-lg space-y-8">

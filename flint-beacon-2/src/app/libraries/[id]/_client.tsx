@@ -28,10 +28,6 @@ export default function LibraryDetailClient({ libraryId }: Props) {
       <PageHeader
         title={library.title}
         description={`${library.subject} · ${library.activityCount} activities · by ${library.author}`}
-        breadcrumbs={[
-          { label: 'Libraries', href: '/libraries' },
-          { label: library.title },
-        ]}
       />
       <ContentArea>
         <div className="max-w-2xl space-y-2">

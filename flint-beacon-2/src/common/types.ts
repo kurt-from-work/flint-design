@@ -336,3 +336,27 @@ export interface ParentMessage {
   lastMessageAt: string;
   unread: boolean;
 }
+
+/* ── Activity Builder ── */
+
+export interface ContentBlock {
+  id: string
+  type: 'document' | 'code' | 'whiteboard' | 'equation'
+  title: string
+  content: string
+  language?: string
+}
+
+export interface RubricEntry {
+  id: string
+  criterion: string
+  description: string
+  maxPoints: number
+}
+
+export interface BuilderChatMessage {
+  id: string
+  role: 'user' | 'assistant'
+  content: string
+  toolCall?: { type: string; label: string }
+}

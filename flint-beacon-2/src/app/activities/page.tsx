@@ -74,10 +74,12 @@ export default function ActivitiesPage() {
       <>
         <PageHeader title={config.title} description={config.desc}>
           {config.showCreate && (
-            <Button size="sm">
-              <IconPlus className="size-4" stroke={1.75} />
-              Create activity
-            </Button>
+            <Link href="/activities/new">
+              <Button size="sm">
+                <IconPlus className="size-4" stroke={1.75} />
+                Create activity
+              </Button>
+            </Link>
           )}
         </PageHeader>
         <ContentArea>
@@ -86,7 +88,7 @@ export default function ActivitiesPage() {
             title="You haven't created any activities yet"
             description="Start from scratch or browse the library to find activities other teachers have shared."
             actions={[
-              { label: 'Create activity', href: '/activities', variant: 'default' },
+              { label: 'Create activity', href: '/activities/new', variant: 'default' },
               { label: 'Browse library', href: '/libraries', variant: 'outline' },
             ]}
           />
@@ -106,10 +108,12 @@ export default function ActivitiesPage() {
             </Button>
           )}
           {config.showCreate && (
-            <Button size="sm">
-              <IconPlus className="size-4" stroke={1.75} />
-              Create activity
-            </Button>
+            <Link href="/activities/new">
+              <Button size="sm">
+                <IconPlus className="size-4" stroke={1.75} />
+                Create activity
+              </Button>
+            </Link>
           )}
         </div>
       </PageHeader>

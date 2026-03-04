@@ -54,7 +54,7 @@ import {
   studentNavItems,
   parentNavItems,
   settingsNavItem,
-  libraryNavItems,
+  libraryNavItem,
   workspace,
   workspaces,
   mockClasses,
@@ -348,16 +348,15 @@ export function Sidebar({
         )}
 
         {/* Libraries (teacher only — admin/student have it inline) */}
-        {showLibraries && libraryNavItems.map((item) => (
+        {showLibraries && (
           <SidebarNavItem
-            key={item.label}
-            href={item.href}
-            icon={iconMap[item.icon] || IconBooks}
-            label={item.label}
-            active={pathname === item.href || pathname.startsWith(item.href + '/')}
+            href={libraryNavItem.href}
+            icon={iconMap[libraryNavItem.icon] || IconBooks}
+            label={libraryNavItem.label}
+            active={pathname === libraryNavItem.href || pathname.startsWith(libraryNavItem.href + '/')}
             collapsed={collapsed}
           />
-        ))}
+        )}
 
         {/* Classes section (not shown for parent) */}
         {showClasses && (

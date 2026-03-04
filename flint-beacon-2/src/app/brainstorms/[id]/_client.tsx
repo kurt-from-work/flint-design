@@ -26,10 +26,6 @@ export default function BrainstormDetailClient({ brainstormId }: BrainstormDetai
     <>
       <PageHeader
         title={brainstorm.title}
-        breadcrumbs={[
-          { label: 'Brainstorms', href: '/brainstorms' },
-          { label: brainstorm.title },
-        ]}
       />
       <ContentArea>
         <div className="max-w-2xl mx-auto space-y-6">
