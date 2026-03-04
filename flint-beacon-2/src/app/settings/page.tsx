@@ -316,7 +316,7 @@ export default function SettingsPage() {
                 <label className="block text-sm font-medium text-foreground mb-1.5">School Name</label>
                 <input
                   type="text"
-                  defaultValue="Ocean School"
+                  defaultValue="Chilton Preparatory"
                   className="w-full py-2.5 px-3 border border-border rounded-lg text-sm text-foreground bg-card outline-none focus:border-border-hover"
                 />
               </div>

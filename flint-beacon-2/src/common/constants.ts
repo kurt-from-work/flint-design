@@ -74,8 +74,8 @@ export const parentNavItems: NavItem[] = [
 // ---------------------------------------------------------------------------
 
 export const workspace = {
-  id: 'ocean-school',
-  name: 'Ocean School',
+  id: 'chilton-prep',
+  name: 'Chilton Preparatory',
   logo: '/images/ocean-school-logo.svg',
   color: '#E84530',
 } as const;
@@ -83,7 +83,7 @@ export const workspace = {
 export const workspaces = [
   { id: 'pingry', name: 'The Pingry School', color: '#6366F1' },
   { id: 'orchard', name: 'Orchard Academy', color: '#dc2626' },
-  { id: 'ocean-school', name: 'Ocean School', color: '#E84530' },
+  { id: 'chilton-prep', name: 'Chilton Preparatory', color: '#E84530' },
 ] as const;
 
 // ---------------------------------------------------------------------------
@@ -95,20 +95,20 @@ export const teacherUser: UserProfile = {
   id: 'user-1',
   name: 'Max Medina',
   initials: 'MM',
-  email: 'max.medina@oceanschool.edu',
+  email: 'max.medina@chiltonprep.edu',
   avatar:
     'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face',
   role: 'teacher',
 };
 
-/** Admin persona (Dr. Sarah Chen — Principal). */
+/** Admin persona (Hanlin Charleston — Principal). */
 export const adminUser: UserProfile = {
   id: 'admin-1',
-  name: 'Dr. Sarah Chen',
-  initials: 'SC',
-  email: 'sarah.chen@oceanschool.edu',
+  name: 'Hanlin Charleston',
+  initials: 'HC',
+  email: 'hanlin.charleston@chiltonprep.edu',
   avatar:
-    'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=128&h=128&fit=crop&crop=face',
+    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face',
   role: 'admin',
 };
 
@@ -117,7 +117,7 @@ export const studentUser: UserProfile = {
   id: 'stu-1',
   name: 'Paris Geller',
   initials: 'PG',
-  email: 'paris.geller@oceanschool.edu',
+  email: 'paris.geller@chiltonprep.edu',
   avatar:
     'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=128&h=128&fit=crop&crop=face',
   role: 'student',
@@ -295,7 +295,7 @@ export const sparkyQuickActions = {
 
 export const sparkyGreetings = {
   teacher: 'Hey! What would you like to work on today?',
-  admin: 'Hi Dr. Chen! How can I help with school operations today?',
+  admin: 'Hi Hanlin! How can I help with school operations today?',
   student: 'Hey Paris! What would you like to learn today?',
   parent: 'Hi David! Ask me anything about Paris or Eli.',
 } as const;

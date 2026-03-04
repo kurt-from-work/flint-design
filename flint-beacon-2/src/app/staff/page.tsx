@@ -106,7 +106,7 @@ export default function StaffPage() {
     <>
       <PageHeader
         title="Staff & Members"
-        description={`${staffMembers.length} staff members at Ocean School.`}
+        description={`${staffMembers.length} staff members at Chilton Preparatory.`}
       >
         <Button size="sm">
           <IconUserPlus className="size-4" stroke={1.75} />

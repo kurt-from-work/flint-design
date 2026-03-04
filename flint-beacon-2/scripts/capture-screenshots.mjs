@@ -3,6 +3,7 @@
  * Structure: screenshots/{persona}/{returning|new}/{page-name}.png
  *
  * Full-page captures, persona switcher hidden, tab interactions included.
+ * Includes a Sparky panel screenshot for each persona (returning only).
  *
  * Usage:
  *   1. Dev server on port 3002:  npx next dev --port 3002 --webpack
@@ -10,7 +11,7 @@
  */
 
 import { chromium } from 'playwright'
-import { mkdirSync, writeFileSync } from 'fs'
+import { mkdirSync, writeFileSync, rmSync } from 'fs'
 import { join } from 'path'
 
 const BASE = 'http://localhost:3002'
@@ -18,10 +19,11 @@ const ROOT = join(import.meta.dirname, '..', 'screenshots')
 const VIEWPORT = { width: 1440, height: 900 }
 
 /* ── Flow definitions per persona ─────────────────────────────── */
-// { name, path, tab? } — `tab` clicks a button after navigation
+// { name, path, tab?, sparky? } — `tab` clicks a button, `sparky` opens Sparky panel
 
 const teacherReturning = [
   { name: 'home', path: '/' },
+  { name: 'home-sparky', path: '/', sparky: true },
   { name: 'activities', path: '/activities' },
   { name: 'activity-new', path: '/activities/new' },
   { name: 'activity-overview', path: '/activities/act-1/overview' },
@@ -69,6 +71,7 @@ const teacherNew = [
 
 const adminReturning = [
   { name: 'home', path: '/' },
+  { name: 'home-sparky', path: '/', sparky: true },
   { name: 'analytics', path: '/analytics' },
   { name: 'analytics-class', path: '/analytics/honors-chemistry-10' },
   { name: 'analytics-student', path: '/analytics/students/stu-1' },
@@ -103,6 +106,7 @@ const adminNew = [
 
 const studentReturning = [
   { name: 'home', path: '/' },
+  { name: 'home-sparky', path: '/', sparky: true },
   { name: 'activities', path: '/activities' },
   { name: 'activity-overview', path: '/activities/act-1/overview' },
   { name: 'activities-practice', path: '/activities/practice' },
@@ -124,6 +128,7 @@ const studentNew = [
 
 const parentReturning = [
   { name: 'home', path: '/' },
+  { name: 'home-sparky', path: '/', sparky: true },
   { name: 'student-paris', path: '/students/stu-1' },
   { name: 'student-eli', path: '/students/eli-1' },
 ]
@@ -161,7 +166,6 @@ async function hidePersonaSwitcher(page) {
   await page.evaluate(() => {
     const switcher = document.querySelector('[class*="fixed"][class*="bottom"]')
     if (switcher) switcher.style.display = 'none'
-    // Also try the specific selector
     const el = document.querySelector('.fixed.bottom-5.left-1\\/2')
     if (el) el.style.display = 'none'
   })
@@ -184,6 +188,27 @@ async function clickTab(page, text) {
   }
 }
 
+async function openSparkyPanel(page) {
+  try {
+    // Click the Sparky button in the top bar
+    await page.click('button[aria-label*="Sparky"], button:has(img[alt="Sparky"])', { timeout: 3000 })
+    await page.waitForTimeout(800)
+    await hidePersonaSwitcher(page)
+  } catch {
+    // Try alternate selector
+    try {
+      const sparkyBtn = await page.$('button >> img[alt="Sparky"]')
+      if (sparkyBtn) {
+        await sparkyBtn.click()
+        await page.waitForTimeout(800)
+        await hidePersonaSwitcher(page)
+      }
+    } catch {
+      console.log('    (could not open Sparky panel)')
+    }
+  }
+}
+
 async function capture(page, dir, name) {
   mkdirSync(dir, { recursive: true })
   const filePath = join(dir, `${name}.png`)
@@ -194,6 +219,11 @@ async function capture(page, dir, name) {
 /* ── Main ─────────────────────────────────────────────────────── */
 
 async function main() {
+  // Clean old screenshots
+  console.log('\n🗑️  Deleting old screenshots...')
+  rmSync(ROOT, { recursive: true, force: true })
+  mkdirSync(ROOT, { recursive: true })
+
   const browser = await chromium.launch({ headless: true })
   const context = await browser.newContext({
     viewport: VIEWPORT,
@@ -205,14 +235,14 @@ async function main() {
   let errors = 0
   const manifest = []
 
-  console.log('\n\uD83D\uDCF8 Screenshot Capture\n')
+  console.log('\n📸 Screenshot Capture\n')
   console.log(`   Structure: screenshots/{persona}/{returning|new}/{page}.png`)
-  console.log(`   Viewport:  ${VIEWPORT.width}\u00D7${VIEWPORT.height} \u00B7 light mode \u00B7 full-page\n`)
+  console.log(`   Viewport:  ${VIEWPORT.width}×${VIEWPORT.height} · light mode · full-page\n`)
 
   for (const [persona, flows] of Object.entries(FLOWS)) {
     for (const [userType, steps] of Object.entries(flows)) {
       const dir = join(ROOT, persona, userType)
-      console.log(`\n\u2500\u2500 ${persona} / ${userType} (${steps.length} pages) \u2500\u2500`)
+      console.log(`\n── ${persona} / ${userType} (${steps.length} pages) ──`)
 
       await setPersona(page, persona, userType)
 
@@ -222,6 +252,9 @@ async function main() {
           if (step.tab) {
             await clickTab(page, step.tab)
           }
+          if (step.sparky) {
+            await openSparkyPanel(page)
+          }
           await capture(page, dir, step.name)
           total++
           manifest.push({
@@ -230,11 +263,12 @@ async function main() {
             name: step.name,
             path: step.path,
             tab: step.tab || null,
+            sparky: step.sparky || false,
           })
-          console.log(`  \u2713 ${step.name}`)
+          console.log(`  ✓ ${step.name}${step.sparky ? ' (Sparky panel)' : ''}`)
         } catch (err) {
           errors++
-          console.log(`  \u2717 ${step.name} \u2014 ${err.message.slice(0, 80)}`)
+          console.log(`  ✗ ${step.name} — ${err.message.slice(0, 80)}`)
         }
       }
     }
@@ -244,7 +278,7 @@ async function main() {
   const date = new Date().toISOString().split('T')[0]
   let md = `# Screenshot Manifest\n\n`
   md += `**Generated:** ${date}  \n`
-  md += `**Viewport:** ${VIEWPORT.width}\u00D7${VIEWPORT.height} \u00B7 light mode \u00B7 full-page  \n`
+  md += `**Viewport:** ${VIEWPORT.width}×${VIEWPORT.height} · light mode · full-page  \n`
   md += `**Total:** ${total} screenshots  \n`
   md += `**Script:** \`scripts/capture-screenshots.mjs\`\n`
 
@@ -253,20 +287,21 @@ async function main() {
     const section = `${entry.persona} / ${entry.userType}`
     if (section !== currentSection) {
       md += `\n## ${section}\n\n`
-      md += `| Screenshot | Route | Tab |\n`
-      md += `|-----------|-------|-----|\n`
+      md += `| Screenshot | Route | Tab | Sparky |\n`
+      md += `|-----------|-------|-----|--------|\n`
       currentSection = section
     }
-    const tabStr = entry.tab || '\u2014'
-    md += `| \`${entry.name}.png\` | \`${entry.path}\` | ${tabStr} |\n`
+    const tabStr = entry.tab || '—'
+    const sparkyStr = entry.sparky ? '✓' : '—'
+    md += `| \`${entry.name}.png\` | \`${entry.path}\` | ${tabStr} | ${sparkyStr} |\n`
   }
 
   writeFileSync(join(ROOT, 'MANIFEST.md'), md)
-  console.log(`\n\uD83D\uDCC4 MANIFEST.md written`)
+  console.log(`\n📄 MANIFEST.md written`)
 
   await browser.close()
 
-  console.log(`\n\u2705 Done! ${total} screenshots captured (${errors} errors)`)
+  console.log(`\n✅ Done! ${total} screenshots captured (${errors} errors)`)
   console.log(`   ${ROOT}\n`)
 }
 

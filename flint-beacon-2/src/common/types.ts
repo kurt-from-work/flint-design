@@ -24,13 +24,16 @@ export interface Activity {
   emoji: string;
   name: string;
   description: string;
+  subject?: string;
   creatorName: string;
   creatorAvatar: string | null;
   createdAt: string;
   groupName?: string;
   groupEmoji?: string;
+  classIds?: string[];
   assignmentLabel?: string;
   assignmentVariant?: 'blue' | 'green';
+  dueDate?: string;
   visibility: 'unlisted' | 'open' | 'private';
   sessionCount: number;
   chatPreview: string;

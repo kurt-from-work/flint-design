@@ -52,68 +52,89 @@ const upcomingEvents = [
 ]
 
 /* ── Contextual suggestion chips per persona ── */
-const homeSuggestions = {
+interface Suggestion {
+  label: string
+  icon: string
+  color: string
+}
+
+const suggestionColors = [
+  'bg-blue-500/10 text-blue-600 dark:text-blue-400',
+  'bg-amber-500/10 text-amber-600 dark:text-amber-400',
+  'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
+  'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+] as const
+
+const homeSuggestions: Record<string, Suggestion[]> = {
   teacher: [
-    "Grade the Cell Division lab reports for Honors Bio",
-    "Create a stoichiometry practice quiz for tomorrow",
-    "Write report card comments for AP Chemistry",
-    "Differentiate my worksheet for ESL students",
+    { label: "Grade the Cell Division lab reports for Honors Bio", icon: "\u270f\ufe0f", color: suggestionColors[0] },
+    { label: "Create a stoichiometry practice quiz for tomorrow", icon: "\ud83e\uddea", color: suggestionColors[1] },
+    { label: "Write report card comments for AP Chemistry", icon: "\ud83d\udcdd", color: suggestionColors[2] },
+    { label: "Differentiate my worksheet for ESL students", icon: "\ud83c\udfaf", color: suggestionColors[3] },
   ],
   teacherNew: [
-    "Help me plan my first chemistry lesson",
-    "Create a grading rubric for lab reports",
-    "What activities work well for 10th graders?",
-    "Import my curriculum standards",
+    { label: "Help me plan my first chemistry lesson", icon: "\ud83e\uddea", color: suggestionColors[0] },
+    { label: "Create a grading rubric for lab reports", icon: "\ud83d\udccb", color: suggestionColors[1] },
+    { label: "What activities work well for 10th graders?", icon: "\ud83d\udca1", color: suggestionColors[2] },
+    { label: "Import my curriculum standards", icon: "\ud83d\udce5", color: suggestionColors[3] },
   ],
   admin: [
-    "Which teachers haven\u2019t created activities this week?",
-    "Summarize student engagement trends for February",
-    "Draft a parent newsletter about our AI program",
-    "Show me classes with declining test scores",
+    { label: "Which teachers haven\u2019t created activities this week?", icon: "\ud83d\udcca", color: suggestionColors[0] },
+    { label: "Summarize student engagement trends for February", icon: "\ud83d\udcc8", color: suggestionColors[1] },
+    { label: "Draft a parent newsletter about our AI program", icon: "\u2709\ufe0f", color: suggestionColors[2] },
+    { label: "Show me classes with declining test scores", icon: "\ud83d\uddd3\ufe0f", color: suggestionColors[3] },
   ],
   adminNew: [
-    "Help me configure our school grading policy",
-    "What reports can I generate for the school board?",
-    "How do I invite teachers to the workspace?",
-    "Show me a sample analytics dashboard",
+    { label: "Help me configure our school grading policy", icon: "\u2699\ufe0f", color: suggestionColors[0] },
+    { label: "What reports can I generate for the school board?", icon: "\ud83d\udcca", color: suggestionColors[1] },
+    { label: "How do I invite teachers to the workspace?", icon: "\ud83d\udc65", color: suggestionColors[2] },
+    { label: "Show me a sample analytics dashboard", icon: "\ud83d\udcc8", color: suggestionColors[3] },
   ],
   student: [
-    "Quiz me on periodic table trends for Friday",
-    "Help me outline my AP English essay",
-    "Explain cell division for tomorrow\u2019s lab report",
-    "Create a study plan for my chemistry midterm",
+    { label: "Quiz me on periodic table trends for Friday", icon: "\u269b\ufe0f", color: suggestionColors[0] },
+    { label: "Help me outline my AP English essay", icon: "\ud83d\udcdd", color: suggestionColors[1] },
+    { label: "Explain cell division for tomorrow\u2019s lab report", icon: "\ud83e\uddec", color: suggestionColors[2] },
+    { label: "Create a study plan for my chemistry midterm", icon: "\ud83d\udcc5", color: suggestionColors[3] },
   ],
   studentNew: [
-    "Quiz me on what I learned in chemistry today",
-    "Help me organize my study schedule this week",
-    "Explain how Flint activities work",
-    "What can you help me with?",
+    { label: "Quiz me on what I learned in chemistry today", icon: "\ud83e\uddea", color: suggestionColors[0] },
+    { label: "Help me organize my study schedule this week", icon: "\ud83d\udcc5", color: suggestionColors[1] },
+    { label: "Explain how Flint activities work", icon: "\ud83d\udca1", color: suggestionColors[2] },
+    { label: "What can you help me with?", icon: "\u2728", color: suggestionColors[3] },
   ],
   parent: [
-    "How did Paris do on her biology lab this week?",
-    "What\u2019s Eli struggling with in 7th grade math?",
-    "Summarize both kids\u2019 grades for February",
-    "Are there any deadlines I should know about?",
+    { label: "How did Paris do on her biology lab this week?", icon: "\ud83e\uddec", color: suggestionColors[0] },
+    { label: "What\u2019s Eli struggling with in 7th grade math?", icon: "\ud83d\udcca", color: suggestionColors[1] },
+    { label: "Summarize both kids\u2019 grades for February", icon: "\ud83d\udccb", color: suggestionColors[2] },
+    { label: "Are there any deadlines I should know about?", icon: "\ud83d\udcc5", color: suggestionColors[3] },
   ],
   parentNew: [
-    "How is Paris doing in her classes overall?",
-    "What assignments does Eli have coming up?",
-    "Show me Paris\u2019s recent teacher feedback",
-    "What can Sparky tell me as a parent?",
+    { label: "How is Paris doing in her classes overall?", icon: "\ud83c\udf93", color: suggestionColors[0] },
+    { label: "What assignments does Eli have coming up?", icon: "\ud83d\udcc5", color: suggestionColors[1] },
+    { label: "Show me Paris\u2019s recent teacher feedback", icon: "\ud83d\udcac", color: suggestionColors[2] },
+    { label: "What can Sparky tell me as a parent?", icon: "\u2728", color: suggestionColors[3] },
   ],
-} as const
+}
 
-function SuggestionChips({ suggestions }: { suggestions: readonly string[] }) {
+function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
   return (
-    <div className="flex flex-wrap gap-2 mt-4">
-      {suggestions.map((label) => (
+    <div className="grid grid-cols-2 gap-3 mt-5">
+      {suggestions.map((s) => (
         <button
-          key={label}
-          className="px-3.5 py-1.5 rounded-full text-xs font-medium text-muted-foreground
-            border border-border hover:border-border-hover hover:text-foreground
-            transition-colors cursor-pointer bg-transparent"
+          key={s.label}
+          className="flex items-center gap-3 rounded-xl border border-border p-3.5
+            hover:border-border-hover hover:bg-secondary/40
+            transition-colors cursor-pointer bg-transparent text-left"
         >
-          {label}
+          <span className={cn(
+            'flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-base',
+            s.color
+          )}>
+            {s.icon}
+          </span>
+          <span className="text-sm text-muted-foreground leading-snug line-clamp-2">
+            {s.label}
+          </span>
         </button>
       ))}
     </div>
@@ -174,7 +195,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
             </h1>
 
             <ChatBox placeholder="Ask Sparky to create a lesson plan, rubric, or worksheet..." />
-            <SuggestionChips suggestions={homeSuggestions.teacher} />
+            <SuggestionCards suggestions={homeSuggestions.teacher} />
           </div>
         </div>
 
@@ -319,9 +340,9 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
               Welcome to Flint, {userName}! 🎉
             </h1>
-            <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Ocean School. Let&apos;s get you set up.</p>
+            <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
             <ChatBox placeholder="Ask Sparky to help you create a lesson plan, rubric, or worksheet..." />
-            <SuggestionChips suggestions={homeSuggestions.teacherNew} />
+            <SuggestionCards suggestions={homeSuggestions.teacherNew} />
           </div>
         </div>
 
@@ -368,7 +389,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky about school performance, generate reports..." />
-            <SuggestionChips suggestions={homeSuggestions.admin} />
+            <SuggestionCards suggestions={homeSuggestions.admin} />
           </div>
         </div>
 
@@ -540,9 +561,9 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
             <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
               Welcome to Flint, {userName}! 🎉
             </h1>
-            <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Ocean School set up.</p>
+            <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
             <ChatBox placeholder="Ask Sparky about school setup, generating reports..." />
-            <SuggestionChips suggestions={homeSuggestions.adminNew} />
+            <SuggestionCards suggestions={homeSuggestions.adminNew} />
           </div>
         </div>
 
@@ -598,7 +619,7 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
-            <SuggestionChips suggestions={homeSuggestions.student} />
+            <SuggestionCards suggestions={homeSuggestions.student} />
           </div>
         </div>
 
@@ -750,7 +771,7 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
               You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
             </p>
             <ChatBox placeholder="Ask Sparky for help with homework, explain a concept, or quiz you..." />
-            <SuggestionChips suggestions={homeSuggestions.studentNew} />
+            <SuggestionCards suggestions={homeSuggestions.studentNew} />
           </div>
         </div>
 
@@ -819,7 +840,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
               {greeting}, {userName}
             </h1>
             <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
-            <SuggestionChips suggestions={homeSuggestions.parent} />
+            <SuggestionCards suggestions={homeSuggestions.parent} />
           </div>
         </div>
 
@@ -948,10 +969,10 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
               Welcome to Flint, {userName}! 🎉
             </h1>
             <p className="text-base text-muted-foreground mb-6">
-              You&apos;re connected to Paris and Eli&apos;s accounts at Ocean School.
+              You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
             </p>
             <ChatBox placeholder="Ask Sparky about your children's progress, upcoming deadlines..." />
-            <SuggestionChips suggestions={homeSuggestions.parentNew} />
+            <SuggestionCards suggestions={homeSuggestions.parentNew} />
           </div>
         </div>
 

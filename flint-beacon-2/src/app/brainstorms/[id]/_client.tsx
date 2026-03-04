@@ -5,6 +5,7 @@ import { IconSend } from '@tabler/icons-react'
 import { PageHeader } from '@/client/components/layout/page-header'
 import { ContentArea } from '@/client/components/layout/content-area'
 import { Button } from '@/components/ui/button'
+import { ChatMessage } from '@/client/components/chat/chat-message'
 import { mockBrainstorms } from '@/common/mock-data'
 
 interface BrainstormDetailClientProps {
@@ -30,15 +31,7 @@ export default function BrainstormDetailClient({ brainstormId }: BrainstormDetai
       <ContentArea>
         <div className="max-w-2xl mx-auto space-y-6">
           {mockMessages.map((msg) => (
-            <div key={msg.id} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-              <div className={`max-w-[85%] rounded-xl px-4 py-3 ${
-                msg.role === 'user'
-                  ? 'bg-foreground text-background'
-                  : 'bg-secondary/70 text-foreground'
-              }`}>
-                <p className="text-sm leading-relaxed whitespace-pre-line">{msg.content}</p>
-              </div>
-            </div>
+            <ChatMessage key={msg.id} role={msg.role} content={msg.content} />
           ))}
 
           {/* Input */}
