@@ -36,8 +36,8 @@ const mockResults = {
     { id: 'grp-1', name: '6th Grade Math', emoji: '6️⃣', members: 13 },
   ],
   users: [
-    { id: 'usr-1', name: 'Lulu Gao', email: 'lulu.gao@oceanschool.edu', role: 'student' },
-    { id: 'usr-2', name: 'Thomas Steinman', email: 'thomas.steinman@oceanschool.edu', role: 'admin' },
+    { id: 'usr-1', name: 'Lulu Gao', email: 'lulu.gao@chiltonprep.edu', role: 'student' },
+    { id: 'usr-2', name: 'Thomas Steinman', email: 'thomas.steinman@chiltonprep.edu', role: 'admin' },
   ],
   activities: [
     { id: 'act-1', name: 'French Daily Routines Flashcards', emoji: '🇫🇷' },

@@ -233,7 +233,7 @@ function AdminIntegrationsTab() {
                     <Badge variant="success">Connected</Badge>
                   </div>
                   <p className="text-xs text-muted-foreground">
-                    Connected to max.medina@oceanschool.edu
+                    Connected to max.medina@chiltonprep.edu
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Used for curriculum document uploads and shared resources.
@@ -332,7 +332,7 @@ export default function SettingsPage() {
                 <label className="block text-sm font-medium text-foreground mb-1.5">Email</label>
                 <input
                   type="email"
-                  defaultValue="max.medina@oceanschool.edu"
+                  defaultValue="max.medina@chiltonprep.edu"
                   className="w-full py-2.5 px-3 border border-border rounded-lg text-sm text-muted-foreground bg-secondary/50 outline-none"
                   disabled
                 />
