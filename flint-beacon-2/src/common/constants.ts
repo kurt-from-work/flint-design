@@ -49,7 +49,7 @@ export const adminNavItems: NavItem[] = [
   { href: '/curriculum', label: 'Curriculum', icon: 'BookOpen' },
   { href: '/gradebook', label: 'Gradebook', icon: 'ClipboardList' },
   { href: '/settings', label: 'Settings & members', icon: 'Settings' },
-  { href: '/libraries', label: 'School library', icon: 'Library' },
+  { href: '/libraries', label: 'Libraries', icon: 'Library' },
   { href: '/staff', label: 'Staff & members', icon: 'Users' },
 ];
 
@@ -59,7 +59,7 @@ export const studentNavItems: NavItem[] = [
   { href: '/activities', label: 'My Work', icon: 'Zap' },
   { href: '/gradebook', label: 'My Grades', icon: 'ClipboardList' },
   { href: '/calendar', label: 'Calendar', icon: 'Calendar' },
-  { href: '/libraries', label: 'School library', icon: 'Library' },
+  { href: '/libraries', label: 'Libraries', icon: 'Library' },
 ];
 
 /** Primary sidebar links — parent (3 items). */
