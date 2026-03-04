@@ -251,7 +251,7 @@ export function Sidebar({
                       'group/nav flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-[background-color,color] duration-100 whitespace-nowrap overflow-hidden text-ellipsis mb-0.5',
                       collapsed ? 'justify-center py-2 px-0' : 'gap-2.5 py-2 px-4',
                       pathname === `/classes/${cls.id}`
-                        ? 'text-foreground font-semibold bg-sidebar-accent border-l-[3px] border-sidebar-active'
+                        ? 'text-foreground font-semibold bg-sidebar-accent'
                         : 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
                     )}
                   >
@@ -275,7 +275,7 @@ export function Sidebar({
         </div>
 
         {/* ── Sticky footer: school + user ── */}
-        <div className="flex-shrink-0 border-t border-sidebar-border">
+        <div className="flex-shrink-0 border-t border-sidebar-border shadow-[0_-2px_8px_-2px_rgba(0,0,0,0.06)]">
           {/* School row */}
           <div className="relative" ref={schoolDropdownRef}>
             <Tooltip>
@@ -480,7 +480,7 @@ function SidebarNavItem({
     'group/nav flex items-center rounded-lg text-[13px] font-medium text-muted-foreground no-underline cursor-pointer transition-[background-color,color] duration-100 whitespace-nowrap mb-0.5 border-none bg-transparent',
     collapsed ? 'justify-center py-2 px-0 w-full' : 'gap-2.5 py-2 px-4 w-full text-left',
     active
-      ? 'text-foreground font-semibold border-l-[3px] border-sidebar-active bg-sidebar-accent'
+      ? 'text-foreground font-semibold bg-sidebar-accent'
       : 'hover:bg-sidebar-accent hover:text-sidebar-accent-foreground'
   )
 

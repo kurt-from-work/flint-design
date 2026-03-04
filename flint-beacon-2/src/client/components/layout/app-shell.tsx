@@ -36,6 +36,7 @@ export function AppShell({ children }: AppShellProps) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [sparkyPanelOpen, setSparkyPanelOpen] = useState(false)
+  const [pendingSparkyPrompt, setPendingSparkyPrompt] = useState<string | null>(null)
 
   // Close mobile menu on route change
   useEffect(() => {
@@ -59,9 +60,15 @@ export function AppShell({ children }: AppShellProps) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [])
 
-  // Allow child pages to open Sparky via custom event
+  // Allow child pages to open Sparky via custom event (optionally with a prompt)
   useEffect(() => {
-    const handleOpenSparky = () => setSparkyPanelOpen(true)
+    const handleOpenSparky = (e: Event) => {
+      setSparkyPanelOpen(true)
+      const detail = (e as CustomEvent<{ prompt?: string }>).detail
+      if (detail?.prompt) {
+        setPendingSparkyPrompt(detail.prompt)
+      }
+    }
     window.addEventListener('open-sparky', handleOpenSparky)
     return () => window.removeEventListener('open-sparky', handleOpenSparky)
   }, [])
@@ -178,7 +185,13 @@ export function AppShell({ children }: AppShellProps) {
       <NotificationsPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} />
 
       {/* Sparky AI panel */}
-      <SparkyPanel isOpen={sparkyPanelOpen} onClose={() => setSparkyPanelOpen(false)} sidebarCollapsed={sidebarCollapsed} />
+      <SparkyPanel
+        isOpen={sparkyPanelOpen}
+        onClose={() => setSparkyPanelOpen(false)}
+        sidebarCollapsed={sidebarCollapsed}
+        pendingPrompt={pendingSparkyPrompt}
+        onPromptConsumed={() => setPendingSparkyPrompt(null)}
+      />
 
       {/* Persona switcher (floating bottom-center) */}
       <PersonaSwitcher />

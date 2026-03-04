@@ -618,3 +618,37 @@
     filter: drop-shadow(0 0 10px var(--color-primary));
   }
 }
+
+/* ── Rotating tip crossfade ── */
+@keyframes tip-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes tip-fade-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-4px); }
+}
+.animate-tip-in { animation: tip-fade-in 600ms var(--ease-default) both; }
+.animate-tip-out { animation: tip-fade-out 600ms var(--ease-default) both; }
+
+/* ── Card-to-Sparky interaction ── */
+@keyframes wiggle {
+  0%, 100% { transform: translateX(0); }
+  15% { transform: translateX(-3px) rotate(-1deg); }
+  30% { transform: translateX(2px) rotate(0.5deg); }
+  45% { transform: translateX(-2px) rotate(-0.5deg); }
+  60% { transform: translateX(1px); }
+}
+@keyframes thought-bubble {
+  0% { opacity: 0; transform: scale(0.7); }
+  20% { opacity: 1; transform: scale(1); }
+  80% { opacity: 1; transform: scale(1); }
+  100% { opacity: 0; transform: scale(0.7); }
+}
+@keyframes text-stream {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-wiggle { animation: wiggle 500ms var(--ease-default); }
+.animate-thought-bubble { animation: thought-bubble 500ms var(--ease-default) both; }
+.animate-text-stream { animation: text-stream 400ms var(--ease-default) both; }

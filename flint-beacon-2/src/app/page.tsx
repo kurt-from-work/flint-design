@@ -32,6 +32,18 @@ import {
   IconDna,
   IconCalendar,
   IconMessage,
+  IconLink,
+  IconUpload,
+  IconVideo,
+  IconNotebook,
+  IconRocket,
+  IconWaveSine,
+  IconBinaryTree,
+  IconCards,
+  IconQuestionMark,
+  IconChartInfographic,
+  IconTable,
+  IconFileAnalytics,
 } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { Card } from '@/components/ui/card'
@@ -88,10 +100,10 @@ const homeSuggestions: Record<string, Suggestion[]> = {
     { label: "Differentiate my worksheet for ESL students", icon: IconTarget, iconColor: quickStartIconColors[3] },
   ],
   teacherNew: [
-    { label: "Help me plan my first chemistry lesson", icon: IconFlask, iconColor: quickStartIconColors[0] },
-    { label: "Create a grading rubric for lab reports", icon: IconClipboard, iconColor: quickStartIconColors[1] },
-    { label: "What activities work well for 10th graders?", icon: IconBulb, iconColor: quickStartIconColors[2] },
-    { label: "Import my curriculum standards", icon: IconFileImport, iconColor: quickStartIconColors[3] },
+    { label: "Help me build my first activity for class", icon: IconRocket, iconColor: quickStartIconColors[0] },
+    { label: "Add my classes and import student rosters", icon: IconUsers, iconColor: quickStartIconColors[1] },
+    { label: "Upload my syllabus so Sparky knows my curriculum", icon: IconNotebook, iconColor: quickStartIconColors[2] },
+    { label: "Show me what Sparky can create for teachers", icon: IconSparkles, iconColor: quickStartIconColors[3] },
   ],
   admin: [
     { label: "Which teachers haven\u2019t created activities this week?", icon: IconChartBar, iconColor: quickStartIconColors[0] },
@@ -100,10 +112,10 @@ const homeSuggestions: Record<string, Suggestion[]> = {
     { label: "Show me classes with declining test scores", icon: IconCalendarEvent, iconColor: quickStartIconColors[3] },
   ],
   adminNew: [
-    { label: "Help me configure our school grading policy", icon: IconSettings, iconColor: quickStartIconColors[0] },
-    { label: "What reports can I generate for the school board?", icon: IconChartBar, iconColor: quickStartIconColors[1] },
-    { label: "How do I invite teachers to the workspace?", icon: IconUsers, iconColor: quickStartIconColors[2] },
-    { label: "Show me a sample analytics dashboard", icon: IconPresentation, iconColor: quickStartIconColors[3] },
+    { label: "Connect our LMS so Flint can sync rosters automatically", icon: IconLink, iconColor: quickStartIconColors[0] },
+    { label: "Upload our curriculum and pedagogy documents", icon: IconUpload, iconColor: quickStartIconColors[1] },
+    { label: "Invite teachers to the Chilton workspace", icon: IconUsers, iconColor: quickStartIconColors[2] },
+    { label: "Walk me through configuring the workspace", icon: IconSettings, iconColor: quickStartIconColors[3] },
   ],
   student: [
     { label: "Quiz me on periodic table trends for Friday", icon: IconAtom, iconColor: quickStartIconColors[0] },
@@ -112,10 +124,10 @@ const homeSuggestions: Record<string, Suggestion[]> = {
     { label: "Create a study plan for my chemistry midterm", icon: IconCalendar, iconColor: quickStartIconColors[3] },
   ],
   studentNew: [
-    { label: "Quiz me on what I learned in chemistry today", icon: IconFlask, iconColor: quickStartIconColors[0] },
-    { label: "Help me organize my study schedule this week", icon: IconCalendar, iconColor: quickStartIconColors[1] },
-    { label: "Explain how Flint activities work", icon: IconBulb, iconColor: quickStartIconColors[2] },
-    { label: "What can you help me with?", icon: IconSparkles, iconColor: quickStartIconColors[3] },
+    { label: "Create a video overview of how Flint works", icon: IconVideo, iconColor: quickStartIconColors[0] },
+    { label: "Help me with my homework \u2014 I'll upload it", icon: IconUpload, iconColor: quickStartIconColors[1] },
+    { label: "Build a study guide and quiz me on it", icon: IconClipboard, iconColor: quickStartIconColors[2] },
+    { label: "What cool things can you do, Sparky?", icon: IconSparkles, iconColor: quickStartIconColors[3] },
   ],
   parent: [
     { label: "How did Paris do on her biology lab this week?", icon: IconDna, iconColor: quickStartIconColors[0] },
@@ -141,6 +153,7 @@ function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
           return (
             <button
               key={s.label}
+              onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: s.label } }))}
               className={cn(
                 'flex flex-col items-start gap-3 rounded-xl p-4 pt-5 min-h-[120px]',
                 'border border-transparent hover:border-brand-dark-hover',
@@ -151,6 +164,56 @@ function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
               <span className="text-sm text-brand-cream/80 leading-snug line-clamp-3">
                 {s.label}
               </span>
+            </button>
+          )
+        })}
+      </div>
+    </div>
+  )
+}
+
+/* ── Capability cards — what Sparky can create ── */
+interface CapabilityItem {
+  label: string
+  icon: TablerIcon
+  teacherPrompt: string
+  studentPrompt: string
+}
+
+const capabilityCards: CapabilityItem[] = [
+  { label: 'Audio Overview', icon: IconWaveSine, teacherPrompt: 'Create an audio overview for my class about ', studentPrompt: 'Create an audio overview about ' },
+  { label: 'Video Overview', icon: IconVideo, teacherPrompt: 'Create a video overview for my class about ', studentPrompt: 'Create a video overview about ' },
+  { label: 'Mind Map', icon: IconBinaryTree, teacherPrompt: 'Create a mind map for my students about ', studentPrompt: 'Create a mind map about ' },
+  { label: 'Reports', icon: IconFileAnalytics, teacherPrompt: 'Generate a report on ', studentPrompt: 'Help me write a report about ' },
+  { label: 'Flashcards', icon: IconCards, teacherPrompt: 'Create flashcards for my students on ', studentPrompt: 'Create flashcards to help me study ' },
+  { label: 'Quiz', icon: IconQuestionMark, teacherPrompt: 'Create a quiz for my class on ', studentPrompt: 'Quiz me on ' },
+  { label: 'Infographic', icon: IconChartInfographic, teacherPrompt: 'Create an infographic for my class about ', studentPrompt: 'Create an infographic about ' },
+  { label: 'Slide Deck', icon: IconPresentation, teacherPrompt: 'Create a slide deck for my class on ', studentPrompt: 'Create a slide deck about ' },
+  { label: 'Data Table', icon: IconTable, teacherPrompt: 'Create a data table about ', studentPrompt: 'Create a data table about ' },
+]
+
+function CapabilityCards({ role }: { role: 'student' | 'teacher' }) {
+  return (
+    <div className="mt-6">
+      <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">
+        Sparky can create
+      </span>
+      <div className="grid grid-cols-3 gap-2 mt-3">
+        {capabilityCards.map((item) => {
+          const CIcon = item.icon
+          const prompt = role === 'student' ? item.studentPrompt : item.teacherPrompt
+          return (
+            <button
+              key={item.label}
+              onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: `${prompt}[topic]` } }))}
+              className={cn(
+                'flex items-center gap-2.5 rounded-xl px-3.5 py-3',
+                'border border-transparent hover:border-brand-dark-hover',
+                'transition-all cursor-pointer bg-brand-deep-brown text-left'
+              )}
+            >
+              <CIcon className="size-5 text-brand-cream/60 flex-shrink-0" stroke={1.5} />
+              <span className="text-xs text-brand-cream/80 leading-tight">{item.label}</span>
             </button>
           )
         })}
@@ -212,6 +275,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
           </h1>
 
           <SuggestionCards suggestions={homeSuggestions.teacher} />
+          <CapabilityCards role="teacher" />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -354,6 +418,7 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
           </h1>
           <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
           <SuggestionCards suggestions={homeSuggestions.teacherNew} />
+          <CapabilityCards role="teacher" />
         </div>
 
         <div className="animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -601,6 +666,7 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
             {greeting}, {userName}
           </h1>
           <SuggestionCards suggestions={homeSuggestions.student} />
+          <CapabilityCards role="student" />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -751,6 +817,7 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
             You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
           </p>
           <SuggestionCards suggestions={homeSuggestions.studentNew} />
+          <CapabilityCards role="student" />
         </div>
 
         <div className="space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -784,7 +851,7 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
                 return (
                   <button
                     key={item.label}
-                    onClick={() => document.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: item.label } }))}
+                    onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: item.label } }))}
                     className={cn(
                       'flex flex-col items-start gap-3 rounded-xl p-4 pt-5 min-h-[120px]',
                       'border border-transparent hover:border-brand-dark-hover',

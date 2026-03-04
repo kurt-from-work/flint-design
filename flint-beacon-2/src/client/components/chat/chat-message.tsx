@@ -34,6 +34,7 @@ interface ChatMessageProps {
   avatar?: string | null
   name?: string
   className?: string
+  animation?: 'wiggle' | 'thought-bubble' | 'text-stream'
 }
 
 export function ChatMessage({
@@ -42,11 +43,25 @@ export function ChatMessage({
   avatar,
   name,
   className,
+  animation,
 }: ChatMessageProps) {
   const isUser = role === 'user'
+  const animationClass = animation === 'wiggle' ? 'animate-wiggle'
+    : animation === 'thought-bubble' ? 'animate-thought-bubble'
+    : animation === 'text-stream' ? 'animate-text-stream'
+    : ''
+
+  // Thought bubble: render as just a centered emoji, no bubble chrome
+  if (animation === 'thought-bubble') {
+    return (
+      <div className={cn('flex flex-col', animationClass, className)}>
+        <span className="text-2xl">{content}</span>
+      </div>
+    )
+  }
 
   return (
-    <div className={cn('flex flex-col', isUser && 'items-end', className)}>
+    <div className={cn('flex flex-col', isUser && 'items-end', animationClass, className)}>
       {isUser ? (
         /* ── User message: bubble + optional avatar ── */
         <div className="flex gap-3 flex-row-reverse items-start">

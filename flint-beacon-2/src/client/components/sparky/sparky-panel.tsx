@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useCallback } from 'react'
 import { ChevronDown, Sparkles, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, Users } from 'lucide-react'
 import { IconPencilPlus } from '@tabler/icons-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
@@ -10,11 +10,17 @@ import { ChatMessage } from '@/client/components/chat/chat-message'
 import { useRole } from '@/client/components/role-context'
 import type { Role } from '@/common/types'
 
-interface SparkyPanelProps { isOpen: boolean; onClose: () => void; sidebarCollapsed: boolean }
+interface SparkyPanelProps {
+  isOpen: boolean
+  onClose: () => void
+  sidebarCollapsed: boolean
+  pendingPrompt?: string | null
+  onPromptConsumed?: () => void
+}
 
 interface RecentItem { id: string; icon: 'table' | 'file' | 'message' | 'clipboard' | 'chart' | 'book' | 'users'; color: 'peach' | 'blue' | 'green' | 'purple'; title: string; type: string; time: string }
 
-interface Message { id: string; role: 'user' | 'assistant'; content: string }
+interface Message { id: string; role: 'user' | 'assistant'; content: string; animation?: 'wiggle' | 'thought-bubble' | 'text-stream' }
 
 interface MockSession { name: string; messages: Message[] }
 
@@ -125,21 +131,98 @@ const iconMap = {
 }
 const colorMap = { peach: 'bg-learning-peach/30 text-ui-orange-900', blue: 'bg-learning-blue/30 text-ui-blue-900', green: 'bg-learning-green/30 text-ui-green-900', purple: 'bg-learning-lavender/30 text-brand-brown' }
 
-const sparkyResponses = [
-  "I'd be happy to help with that! Let me think about the best approach...",
-  "Great question! Let me look into that for you...",
-  "Sure thing \u2014 here's what I'm thinking...",
-  "Absolutely! Let me work on that...",
-  "Good idea! Let me help you with that...",
+/* ── Tip messages that rotate below the chatbox ── */
+const tipMessages = [
+  'Use / to add an action and @ to describe a member',
+  'Drag any file here and Sparky will analyze it',
+  'Sparky can now generate videos on any subject',
+  'Tell Sparky if you need it to remember something forever',
+  'Use Command+K to search or just ask Sparky',
 ]
 
-export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelProps) {
+/* ── Role-aware mock responses for capability cards + quick starts ── */
+const capabilityResponses: Record<string, Record<Role, string>> = {
+  'audio overview': {
+    teacher: "I'll create an audio overview for your class! What topic should I cover, and how long should it be?",
+    student: "I'll create an audio overview for you! What topic would you like me to explain?",
+    admin: "I can generate audio overviews for your school. What topic should it cover?",
+    parent: "I can create an audio overview on any topic. What would you like to learn about?",
+  },
+  'video overview': {
+    teacher: "Let's make a video overview! Tell me the topic and I'll create an engaging visual walkthrough for your students.",
+    student: "A video overview, nice choice! What topic should I make it about?",
+    admin: "I can create video overviews for the school. What topic and audience?",
+    parent: "I can create a video overview on any topic. What are you curious about?",
+  },
+  'mind map': {
+    teacher: "I'll build a mind map to help your students visualize the connections. What's the central topic?",
+    student: "Mind maps are great for seeing the big picture! What topic should I map out for you?",
+    admin: "I can create organizational mind maps. What concept should be at the center?",
+    parent: "I'll create a mind map to help visualize ideas. What topic?",
+  },
+  'report': {
+    teacher: "I can generate a report with data and analysis. What should the report cover?",
+    student: "I'll help you write a report! What's the topic and any requirements from your teacher?",
+    admin: "I'll draft a report for you. What data or topic should it cover?",
+    parent: "I can summarize information into a report. What would you like to know about?",
+  },
+  'flashcard': {
+    teacher: "I'll create a flashcard set for your students! What topic and how many cards?",
+    student: "Flashcards are perfect for memorization! What subject should I create them for?",
+    admin: "I can create flashcard sets for any subject. What topic?",
+    parent: "I can create study flashcards. What topic should they cover?",
+  },
+  'quiz': {
+    teacher: "I'll build a quiz for your class! What topic, and what format \u2014 multiple choice, short answer, or mixed?",
+    student: "Let's do a quiz! What topic should I test you on, and how hard should I make it?",
+    admin: "I can generate quizzes for any subject. What topic and difficulty level?",
+    parent: "I can create a practice quiz. What subject should it cover?",
+  },
+  'infographic': {
+    teacher: "I'll design an infographic for your class! What topic should it visualize?",
+    student: "Infographics make complex topics click! What should I visualize for you?",
+    admin: "I can create data-driven infographics. What should it display?",
+    parent: "I'll create a visual infographic. What topic interests you?",
+  },
+  'slide deck': {
+    teacher: "I'll put together a slide deck for your lesson! What's the topic and how many slides?",
+    student: "I'll create a slide deck for you! What topic is your presentation on?",
+    admin: "I can build a presentation deck. What's the topic and audience?",
+    parent: "I'll create a slide deck. What topic should it cover?",
+  },
+  'data table': {
+    teacher: "I'll create a data table for your class! What data should it organize?",
+    student: "A data table will help organize your information! What data should I structure?",
+    admin: "I can create data tables and comparisons. What data should I organize?",
+    parent: "I'll create a structured data table. What information should it contain?",
+  },
+}
+
+const genericResponses = [
+  "Great question! Let me help you with that. Can you give me a bit more detail?",
+  "I'd love to help! Let me think about the best approach for this...",
+  "Sure thing \u2014 here's what I'm thinking. Let me work on that for you...",
+  "Absolutely! Let me pull that together. One moment...",
+  "Good idea! Let me help you with that right away...",
+]
+
+function getContextualResponse(prompt: string, role: Role): string {
+  const lower = prompt.toLowerCase()
+  for (const [key, responses] of Object.entries(capabilityResponses)) {
+    if (lower.includes(key)) return responses[role]
+  }
+  return genericResponses[Math.floor(Math.random() * genericResponses.length)]
+}
+
+export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, onPromptConsumed }: SparkyPanelProps) {
   const { role, user, isNewUser } = useRole()
   const [isExpanded, setIsExpanded] = useState(false)
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [currentConversation, setCurrentConversation] = useState<string | null>(null)
   const contentRef = useRef<HTMLDivElement>(null)
+  const [tipIndex, setTipIndex] = useState(0)
+  const [tipPhase, setTipPhase] = useState<'in' | 'out'>('in')
 
   const recentItems = recentItemsByRole[role]
   // Initialize conversation from mock data on role/newUser change
@@ -151,12 +234,61 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
 
   useEffect(() => { if (contentRef.current) contentRef.current.scrollTop = contentRef.current.scrollHeight }, [messages])
 
-  const handleSend = (value: string) => {
-    setMessages((prev) => [...prev, { id: Date.now().toString(), role: 'user', content: value }])
+  // Rotating tip messages — 30-second interval
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTipPhase('out')
+      setTimeout(() => {
+        setTipIndex((prev) => (prev + 1) % tipMessages.length)
+        setTipPhase('in')
+      }, 600)
+    }, 30000)
+    return () => clearInterval(interval)
+  }, [])
+
+  // Animated send flow: user message (wiggle) → thought bubble → response (stream)
+  const sendWithAnimation = useCallback((prompt: string) => {
+    const userMsg: Message = {
+      id: `prompt-${Date.now()}`,
+      role: 'user',
+      content: prompt,
+      animation: 'wiggle',
+    }
+    setMessages((prev) => [...prev, userMsg])
+
+    const thoughtId = `thought-${Date.now()}`
     setTimeout(() => {
-      const response = sparkyResponses[Math.floor(Math.random() * sparkyResponses.length)]
-      setMessages((prev) => [...prev, { id: (Date.now() + 1).toString(), role: 'assistant', content: response }])
-    }, 1000)
+      setMessages((prev) => [
+        ...prev,
+        { id: thoughtId, role: 'assistant', content: '\u{1F4AD}', animation: 'thought-bubble' },
+      ])
+      setTimeout(() => {
+        setMessages((prev) => {
+          const withoutThought = prev.filter((m) => m.id !== thoughtId)
+          return [
+            ...withoutThought,
+            {
+              id: `resp-${Date.now()}`,
+              role: 'assistant' as const,
+              content: getContextualResponse(prompt, role),
+              animation: 'text-stream' as const,
+            },
+          ]
+        })
+      }, 500)
+    }, 300)
+  }, [role])
+
+  // Handle programmatic sends from quick start / capability cards
+  useEffect(() => {
+    if (pendingPrompt && isOpen) {
+      sendWithAnimation(pendingPrompt)
+      onPromptConsumed?.()
+    }
+  }, [pendingPrompt, isOpen, sendWithAnimation, onPromptConsumed])
+
+  const handleSend = (value: string) => {
+    sendWithAnimation(value)
   }
 
   const handleNewConversation = () => {
@@ -187,7 +319,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
                     <IconPencilPlus className="size-[18px]" stroke={1.75} />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={4}>New session</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">New session</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
@@ -195,7 +327,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
                     <Sparkles className="size-[18px]" />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={4}>Train Sparky</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">Train Sparky</TooltipContent>
               </Tooltip>
             </TooltipProvider>
           </div>
@@ -230,6 +362,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
               avatar={message.role === 'user' ? user.avatar : undefined}
               name={message.role === 'user' ? user.name : 'Sparky'}
               className="mb-4"
+              animation={message.animation}
             />
           ))}
         </div>
@@ -239,8 +372,15 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
             onSend={handleSend}
             className={cn(isExpanded && 'max-w-[72ch] w-full')}
           />
-          <p className={cn('text-[11px] text-muted-foreground mt-2 text-center', isExpanded && 'max-w-[72ch] w-full')}>
-            Use / to add an action and @ to describe a member
+          <p
+            key={tipIndex}
+            className={cn(
+              'text-[11px] text-muted-foreground mt-2 text-center',
+              tipPhase === 'in' ? 'animate-tip-in' : 'animate-tip-out',
+              isExpanded && 'max-w-[72ch] w-full'
+            )}
+          >
+            {tipMessages[tipIndex]}
           </p>
         </div>
       </aside>
