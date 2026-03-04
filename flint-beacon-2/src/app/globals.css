@@ -144,9 +144,9 @@
   --destructive-foreground: #FFFFFF;
 
   /* ── Borders (3 levels) ── */
-  --border: rgba(54, 52, 46, 0.10);
-  --border-hover: rgba(54, 52, 46, 0.21);
-  --border-strong: rgba(54, 52, 46, 0.30);
+  --border: rgba(54, 52, 46, 0.15);
+  --border-hover: rgba(54, 52, 46, 0.28);
+  --border-strong: rgba(54, 52, 46, 0.35);
 
   /* ── Inputs ── */
   --input: transparent;

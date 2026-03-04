@@ -94,7 +94,7 @@ export function TopBar({ onSearchClick, onNotificationsClick, notificationCount 
         >
           <IconBell className="size-[18px]" stroke={1.75} />
           {notificationCount > 0 && (
-            <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-primary" />
+            <span className="absolute top-1 right-0.5 w-2 h-2 rounded-full bg-primary" />
           )}
         </button>
 

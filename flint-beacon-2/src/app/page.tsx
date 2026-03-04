@@ -17,7 +17,23 @@ import {
   IconSchool,
   IconSparkles,
   IconMessageCircle2,
+  IconPencil,
+  IconFlask,
+  IconWriting,
+  IconTarget,
+  IconClipboard,
+  IconBulb,
+  IconFileImport,
+  IconMail,
+  IconCalendarEvent,
+  IconSettings,
+  IconPresentation,
+  IconAtom,
+  IconDna,
+  IconCalendar,
+  IconMessage,
 } from '@tabler/icons-react'
+import type { TablerIcon } from '@tabler/icons-react'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
@@ -50,89 +66,95 @@ const upcomingEvents = [
   { title: 'Spring Science Fair', date: 'Mar 15', emoji: '🔬', className: 'All classes', urgent: false },
 ]
 
-/* ── Contextual suggestion chips per persona ── */
+/* ── Quick start suggestion cards per persona ── */
 interface Suggestion {
   label: string
-  icon: string
-  color: string
+  icon: TablerIcon
+  iconColor: string
 }
 
-const suggestionColors = [
-  'bg-blue-500/10 text-blue-600 dark:text-blue-400',
-  'bg-amber-500/10 text-amber-600 dark:text-amber-400',
-  'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400',
-  'bg-purple-500/10 text-purple-600 dark:text-purple-400',
+const quickStartIconColors = [
+  'text-primary',         // orange-red
+  'text-status-blue',     // indigo
+  'text-status-green',    // teal
+  'text-status-yellow',   // amber
 ] as const
 
 const homeSuggestions: Record<string, Suggestion[]> = {
   teacher: [
-    { label: "Grade the Cell Division lab reports for Honors Bio", icon: "\u270f\ufe0f", color: suggestionColors[0] },
-    { label: "Create a stoichiometry practice quiz for tomorrow", icon: "\ud83e\uddea", color: suggestionColors[1] },
-    { label: "Write report card comments for AP Chemistry", icon: "\ud83d\udcdd", color: suggestionColors[2] },
-    { label: "Differentiate my worksheet for ESL students", icon: "\ud83c\udfaf", color: suggestionColors[3] },
+    { label: "Grade the Cell Division lab reports for Honors Bio", icon: IconPencil, iconColor: quickStartIconColors[0] },
+    { label: "Create a stoichiometry practice quiz for tomorrow", icon: IconFlask, iconColor: quickStartIconColors[1] },
+    { label: "Write report card comments for AP Chemistry", icon: IconWriting, iconColor: quickStartIconColors[2] },
+    { label: "Differentiate my worksheet for ESL students", icon: IconTarget, iconColor: quickStartIconColors[3] },
   ],
   teacherNew: [
-    { label: "Help me plan my first chemistry lesson", icon: "\ud83e\uddea", color: suggestionColors[0] },
-    { label: "Create a grading rubric for lab reports", icon: "\ud83d\udccb", color: suggestionColors[1] },
-    { label: "What activities work well for 10th graders?", icon: "\ud83d\udca1", color: suggestionColors[2] },
-    { label: "Import my curriculum standards", icon: "\ud83d\udce5", color: suggestionColors[3] },
+    { label: "Help me plan my first chemistry lesson", icon: IconFlask, iconColor: quickStartIconColors[0] },
+    { label: "Create a grading rubric for lab reports", icon: IconClipboard, iconColor: quickStartIconColors[1] },
+    { label: "What activities work well for 10th graders?", icon: IconBulb, iconColor: quickStartIconColors[2] },
+    { label: "Import my curriculum standards", icon: IconFileImport, iconColor: quickStartIconColors[3] },
   ],
   admin: [
-    { label: "Which teachers haven\u2019t created activities this week?", icon: "\ud83d\udcca", color: suggestionColors[0] },
-    { label: "Summarize student engagement trends for February", icon: "\ud83d\udcc8", color: suggestionColors[1] },
-    { label: "Draft a parent newsletter about our AI program", icon: "\u2709\ufe0f", color: suggestionColors[2] },
-    { label: "Show me classes with declining test scores", icon: "\ud83d\uddd3\ufe0f", color: suggestionColors[3] },
+    { label: "Which teachers haven\u2019t created activities this week?", icon: IconChartBar, iconColor: quickStartIconColors[0] },
+    { label: "Summarize student engagement trends for February", icon: IconTrendingUp, iconColor: quickStartIconColors[1] },
+    { label: "Draft a parent newsletter about our AI program", icon: IconMail, iconColor: quickStartIconColors[2] },
+    { label: "Show me classes with declining test scores", icon: IconCalendarEvent, iconColor: quickStartIconColors[3] },
   ],
   adminNew: [
-    { label: "Help me configure our school grading policy", icon: "\u2699\ufe0f", color: suggestionColors[0] },
-    { label: "What reports can I generate for the school board?", icon: "\ud83d\udcca", color: suggestionColors[1] },
-    { label: "How do I invite teachers to the workspace?", icon: "\ud83d\udc65", color: suggestionColors[2] },
-    { label: "Show me a sample analytics dashboard", icon: "\ud83d\udcc8", color: suggestionColors[3] },
+    { label: "Help me configure our school grading policy", icon: IconSettings, iconColor: quickStartIconColors[0] },
+    { label: "What reports can I generate for the school board?", icon: IconChartBar, iconColor: quickStartIconColors[1] },
+    { label: "How do I invite teachers to the workspace?", icon: IconUsers, iconColor: quickStartIconColors[2] },
+    { label: "Show me a sample analytics dashboard", icon: IconPresentation, iconColor: quickStartIconColors[3] },
   ],
   student: [
-    { label: "Quiz me on periodic table trends for Friday", icon: "\u269b\ufe0f", color: suggestionColors[0] },
-    { label: "Help me outline my AP English essay", icon: "\ud83d\udcdd", color: suggestionColors[1] },
-    { label: "Explain cell division for tomorrow\u2019s lab report", icon: "\ud83e\uddec", color: suggestionColors[2] },
-    { label: "Create a study plan for my chemistry midterm", icon: "\ud83d\udcc5", color: suggestionColors[3] },
+    { label: "Quiz me on periodic table trends for Friday", icon: IconAtom, iconColor: quickStartIconColors[0] },
+    { label: "Help me outline my AP English essay", icon: IconWriting, iconColor: quickStartIconColors[1] },
+    { label: "Explain cell division for tomorrow\u2019s lab report", icon: IconDna, iconColor: quickStartIconColors[2] },
+    { label: "Create a study plan for my chemistry midterm", icon: IconCalendar, iconColor: quickStartIconColors[3] },
   ],
   studentNew: [
-    { label: "Quiz me on what I learned in chemistry today", icon: "\ud83e\uddea", color: suggestionColors[0] },
-    { label: "Help me organize my study schedule this week", icon: "\ud83d\udcc5", color: suggestionColors[1] },
-    { label: "Explain how Flint activities work", icon: "\ud83d\udca1", color: suggestionColors[2] },
-    { label: "What can you help me with?", icon: "\u2728", color: suggestionColors[3] },
+    { label: "Quiz me on what I learned in chemistry today", icon: IconFlask, iconColor: quickStartIconColors[0] },
+    { label: "Help me organize my study schedule this week", icon: IconCalendar, iconColor: quickStartIconColors[1] },
+    { label: "Explain how Flint activities work", icon: IconBulb, iconColor: quickStartIconColors[2] },
+    { label: "What can you help me with?", icon: IconSparkles, iconColor: quickStartIconColors[3] },
   ],
   parent: [
-    { label: "How did Paris do on her biology lab this week?", icon: "\ud83e\uddec", color: suggestionColors[0] },
-    { label: "What\u2019s Eli struggling with in 7th grade math?", icon: "\ud83d\udcca", color: suggestionColors[1] },
-    { label: "Summarize both kids\u2019 grades for February", icon: "\ud83d\udccb", color: suggestionColors[2] },
-    { label: "Are there any deadlines I should know about?", icon: "\ud83d\udcc5", color: suggestionColors[3] },
+    { label: "How did Paris do on her biology lab this week?", icon: IconDna, iconColor: quickStartIconColors[0] },
+    { label: "What\u2019s Eli struggling with in 7th grade math?", icon: IconChartBar, iconColor: quickStartIconColors[1] },
+    { label: "Summarize both kids\u2019 grades for February", icon: IconClipboard, iconColor: quickStartIconColors[2] },
+    { label: "Are there any deadlines I should know about?", icon: IconCalendar, iconColor: quickStartIconColors[3] },
   ],
   parentNew: [
-    { label: "How is Paris doing in her classes overall?", icon: "\ud83c\udf93", color: suggestionColors[0] },
-    { label: "What assignments does Eli have coming up?", icon: "\ud83d\udcc5", color: suggestionColors[1] },
-    { label: "Show me Paris\u2019s recent teacher feedback", icon: "\ud83d\udcac", color: suggestionColors[2] },
-    { label: "What can Sparky tell me as a parent?", icon: "\u2728", color: suggestionColors[3] },
+    { label: "How is Paris doing in her classes overall?", icon: IconSchool, iconColor: quickStartIconColors[0] },
+    { label: "What assignments does Eli have coming up?", icon: IconCalendar, iconColor: quickStartIconColors[1] },
+    { label: "Show me Paris\u2019s recent teacher feedback", icon: IconMessage, iconColor: quickStartIconColors[2] },
+    { label: "What can Sparky tell me as a parent?", icon: IconSparkles, iconColor: quickStartIconColors[3] },
   ],
 }
 
 function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
   return (
-    <div className="grid grid-cols-2 gap-3 mt-5">
-      {suggestions.map((s) => (
-        <button
-          key={s.label}
-          className={cn(
-            'flex flex-col gap-2 rounded-xl border border-border p-4',
-            'hover:border-border-hover hover:bg-secondary/40 hover:shadow-sm',
-            'transition-all cursor-pointer bg-card text-left'
-          )}
-        >
-          <span className="text-2xl leading-none">{s.icon}</span>
-          <span className="text-sm text-muted-foreground leading-snug line-clamp-2">
-            {s.label}
-          </span>
-        </button>
-      ))}
+    <div>
+      <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Quick start</span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-3">
+        {suggestions.map((s) => {
+          const SIcon = s.icon
+          return (
+            <button
+              key={s.label}
+              className={cn(
+                'flex flex-col items-start gap-3 rounded-xl p-4 pt-5 min-h-[120px]',
+                'border border-transparent hover:border-brand-dark-hover',
+                'transition-all cursor-pointer bg-brand-deep-brown text-left'
+              )}
+            >
+              <SIcon className={cn('size-7', s.iconColor)} stroke={1.5} />
+              <span className="text-sm text-brand-cream/80 leading-snug line-clamp-3">
+                {s.label}
+              </span>
+            </button>
+          )
+        })}
+      </div>
     </div>
   )
 }
@@ -185,13 +207,11 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-20 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
-              {greeting}, {userName}
-            </h1>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+            {greeting}, {userName}
+          </h1>
 
-            <SuggestionCards suggestions={homeSuggestions.teacher} />
-          </div>
+          <SuggestionCards suggestions={homeSuggestions.teacher} />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -329,16 +349,14 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
-              Welcome to Flint, {userName}! 🎉
-            </h1>
-            <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
-            <SuggestionCards suggestions={homeSuggestions.teacherNew} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+            Welcome to Flint, {userName}! 🎉
+          </h1>
+          <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
+          <SuggestionCards suggestions={homeSuggestions.teacherNew} />
         </div>
 
-        <div className="max-w-[700px] mx-auto animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="animate-fade-up" style={{ animationDelay: '100ms' }}>
           <SectionHeader label="Get started" />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {onboardingCards.map((card) => (
@@ -376,12 +394,10 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-12 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
-              {greeting}, {userName}
-            </h1>
-            <SuggestionCards suggestions={homeSuggestions.admin} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+            {greeting}, {userName}
+          </h1>
+          <SuggestionCards suggestions={homeSuggestions.admin} />
         </div>
 
         {/* Metrics row */}
@@ -548,16 +564,14 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
-              Welcome to Flint, {userName}! 🎉
-            </h1>
-            <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
-            <SuggestionCards suggestions={homeSuggestions.adminNew} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+            Welcome to Flint, {userName}! 🎉
+          </h1>
+          <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
+          <SuggestionCards suggestions={homeSuggestions.adminNew} />
         </div>
 
-        <div className="max-w-[700px] mx-auto animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="animate-fade-up" style={{ animationDelay: '100ms' }}>
           <SectionHeader label="Setup checklist" />
           <div className="flex flex-col gap-3">
             {steps.map((step, i) => (
@@ -604,12 +618,10 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-24 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
-              {greeting}, {userName}
-            </h1>
-            <SuggestionCards suggestions={homeSuggestions.student} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+            {greeting}, {userName}
+          </h1>
+          <SuggestionCards suggestions={homeSuggestions.student} />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
@@ -753,18 +765,16 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
-              Welcome to Flint, {userName}! 🎉
-            </h1>
-            <p className="text-base text-muted-foreground mb-6">
-              You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
-            </p>
-            <SuggestionCards suggestions={homeSuggestions.studentNew} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+            Welcome to Flint, {userName}! 🎉
+          </h1>
+          <p className="text-base text-muted-foreground mb-6">
+            You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
+          </p>
+          <SuggestionCards suggestions={homeSuggestions.studentNew} />
         </div>
 
-        <div className="max-w-[700px] mx-auto space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div>
             <SectionHeader label="Your classes" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -824,12 +834,10 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-12 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-5 leading-tight tracking-tight">
-              {greeting}, {userName}
-            </h1>
-            <SuggestionCards suggestions={homeSuggestions.parent} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+            {greeting}, {userName}
+          </h1>
+          <SuggestionCards suggestions={homeSuggestions.parent} />
         </div>
 
         {/* Children summary cards */}
@@ -952,18 +960,16 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <div className="max-w-[700px] mx-auto">
-            <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
-              Welcome to Flint, {userName}! 🎉
-            </h1>
-            <p className="text-base text-muted-foreground mb-6">
-              You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
-            </p>
-            <SuggestionCards suggestions={homeSuggestions.parentNew} />
-          </div>
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+            Welcome to Flint, {userName}! 🎉
+          </h1>
+          <p className="text-base text-muted-foreground mb-6">
+            You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
+          </p>
+          <SuggestionCards suggestions={homeSuggestions.parentNew} />
         </div>
 
-        <div className="max-w-[700px] mx-auto space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
+        <div className="space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div>
             <SectionHeader label="Your children" />
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

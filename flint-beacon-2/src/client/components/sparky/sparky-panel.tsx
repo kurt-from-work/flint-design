@@ -1,7 +1,8 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
-import { ChevronDown, Plus, Sparkles, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, Users } from 'lucide-react'
+import { ChevronDown, Sparkles, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, Users } from 'lucide-react'
+import { IconPencilPlus } from '@tabler/icons-react'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { ChatBox } from '@/client/components/chat/chat-box'
@@ -169,7 +170,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
     <>
       <div className={cn('fixed inset-0 bg-black/30 z-[1001] transition-opacity duration-200 lg:hidden', isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none hidden')} onClick={onClose} />
       <aside aria-label="Sparky AI assistant" className={cn('fixed top-0 right-0 h-screen bg-[#FFFDFB] dark:bg-background border-l border-border z-[1002] flex flex-col transition-[transform,width] duration-250 ease-in-out', isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0', isExpanded ? (sidebarCollapsed ? 'w-[calc(100vw-56px)]' : 'w-[calc(100vw-231px)]') : 'w-[400px]', 'max-md:w-full')}>
-        <div className="flex items-center justify-between p-4 border-b border-border relative">
+        <div className="flex items-center justify-between p-4 border-b border-border relative shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)]">
           <div className="flex items-center gap-2">
             <button className="flex items-center gap-2 bg-transparent border border-border rounded-full py-1 pl-1 pr-2.5 cursor-pointer transition-all hover:bg-secondary hover:border-muted-foreground" onClick={() => setDropdownOpen(!dropdownOpen)} aria-expanded={dropdownOpen} aria-label="Switch conversation">
               {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -183,25 +184,25 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed }: SparkyPanelPr
               <Tooltip>
                 <TooltipTrigger asChild>
                   <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" onClick={handleNewConversation} aria-label="New session">
-                    <Plus className="size-[18px]" />
+                    <IconPencilPlus className="size-[18px]" stroke={1.75} />
                   </button>
                 </TooltipTrigger>
                 <TooltipContent side="bottom" sideOffset={4}>New session</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" aria-label="Customize Sparky">
+                  <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" aria-label="Train Sparky">
                     <Sparkles className="size-[18px]" />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={4}>Customize Sparky</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4}>Train Sparky</TooltipContent>
               </Tooltip>
             </TooltipProvider>
           </div>
           {dropdownOpen && (
             <div className="absolute top-full left-4 right-4 mt-1 bg-card border border-border rounded-xl shadow-lg z-[100] max-h-[300px] overflow-y-auto">
               <div className="flex items-center gap-3 px-4 py-2.5 cursor-pointer transition-colors hover:bg-secondary border-b border-border" onClick={handleNewConversation}>
-                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-secondary text-foreground"><Plus className="size-3.5" /></div>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center bg-secondary text-foreground"><IconPencilPlus className="size-3.5" stroke={1.75} /></div>
                 <div className="text-sm font-medium text-foreground">New conversation</div>
               </div>
               <div className="px-4 pt-3 pb-2 text-xs font-semibold text-muted-foreground uppercase tracking-[0.5px]">Recent</div>
