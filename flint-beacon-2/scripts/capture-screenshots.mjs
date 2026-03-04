@@ -160,14 +160,24 @@ async function setPersona(page, role, userType) {
     },
     { role, userType },
   )
+  // Force reload so React context re-reads localStorage
+  await page.reload({ waitUntil: 'networkidle' })
+  await page.waitForTimeout(400)
 }
 
 async function hidePersonaSwitcher(page) {
   await page.evaluate(() => {
-    const switcher = document.querySelector('[class*="fixed"][class*="bottom"]')
-    if (switcher) switcher.style.display = 'none'
-    const el = document.querySelector('.fixed.bottom-5.left-1\\/2')
-    if (el) el.style.display = 'none'
+    // Target the PersonaSwitcher: fixed bottom-5 left-1/2 z-50
+    document.querySelectorAll('.fixed.bottom-5, .fixed.bottom-5.left-1\\/2, [class*="fixed"][class*="bottom-5"][class*="z-50"]').forEach(el => {
+      el.style.display = 'none'
+    })
+    // Fallback: hide any fixed element near the bottom center
+    document.querySelectorAll('.fixed').forEach(el => {
+      const rect = el.getBoundingClientRect()
+      if (rect.bottom > window.innerHeight - 80 && rect.left > window.innerWidth * 0.3 && rect.right < window.innerWidth * 0.7) {
+        el.style.display = 'none'
+      }
+    })
   })
 }
 
