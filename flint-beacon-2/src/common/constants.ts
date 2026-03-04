@@ -76,7 +76,7 @@ export const parentNavItems: NavItem[] = [
 export const workspace = {
   id: 'chilton-prep',
   name: 'Chilton Preparatory',
-  logo: '/images/ocean-school-logo.svg',
+  logo: '/images/chilton-prep.png',
   color: '#E84530',
 } as const;
 
@@ -108,7 +108,7 @@ export const adminUser: UserProfile = {
   initials: 'HC',
   email: 'hanlin.charleston@chiltonprep.edu',
   avatar:
-    'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face',
+    'https://images.unsplash.com/photo-1566616213894-2d4e1baee5d8?w=128&h=128&fit=crop&crop=face',
   role: 'admin',
 };
 

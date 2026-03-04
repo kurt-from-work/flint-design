@@ -122,16 +122,13 @@ function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
       {suggestions.map((s) => (
         <button
           key={s.label}
-          className="flex items-center gap-3 rounded-xl border border-border p-3.5
-            hover:border-border-hover hover:bg-secondary/40
-            transition-colors cursor-pointer bg-transparent text-left"
+          className={cn(
+            'flex flex-col gap-2 rounded-xl border border-border p-4',
+            'hover:border-border-hover hover:bg-secondary/40 hover:shadow-sm',
+            'transition-all cursor-pointer bg-card text-left'
+          )}
         >
-          <span className={cn(
-            'flex-shrink-0 w-8 h-8 rounded-lg flex items-center justify-center text-base',
-            s.color
-          )}>
-            {s.icon}
-          </span>
+          <span className="text-2xl leading-none">{s.icon}</span>
           <span className="text-sm text-muted-foreground leading-snug line-clamp-2">
             {s.label}
           </span>
