@@ -12,7 +12,7 @@
 import { useState, useEffect } from 'react'
 import { usePathname } from 'next/navigation'
 import Image from 'next/image'
-import { IconMenu2, IconSearch, IconBell } from '@tabler/icons-react'
+import { IconMenu2, IconSearch, IconBell, IconX } from '@tabler/icons-react'
 import { Sidebar } from './sidebar'
 import { TopBar } from './top-bar'
 import { SearchModal } from '@/client/components/overlays/search-modal'
@@ -36,11 +36,15 @@ export function AppShell({ children }: AppShellProps) {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
   const [sparkyPanelOpen, setSparkyPanelOpen] = useState(false)
+  const [sparkyExpanded, setSparkyExpanded] = useState(false)
   const [pendingSparkyPrompt, setPendingSparkyPrompt] = useState<string | null>(null)
+  const [pendingIsVideoRequest, setPendingIsVideoRequest] = useState(false)
+  const [videoModalSrc, setVideoModalSrc] = useState<string | null>(null)
 
-  // Close mobile menu on route change
+  // Close mobile menu + video modal on route change
   useEffect(() => {
     setMobileMenuOpen(false)
+    setVideoModalSrc(null)
   }, [pathname])
 
   // Standalone pages bypass the shell entirely
@@ -64,13 +68,26 @@ export function AppShell({ children }: AppShellProps) {
   useEffect(() => {
     const handleOpenSparky = (e: Event) => {
       setSparkyPanelOpen(true)
-      const detail = (e as CustomEvent<{ prompt?: string }>).detail
+      const detail = (e as CustomEvent<{ prompt?: string; isVideoRequest?: boolean }>).detail
       if (detail?.prompt) {
         setPendingSparkyPrompt(detail.prompt)
+      }
+      if (detail?.isVideoRequest) {
+        setPendingIsVideoRequest(true)
       }
     }
     window.addEventListener('open-sparky', handleOpenSparky)
     return () => window.removeEventListener('open-sparky', handleOpenSparky)
+  }, [])
+
+  // Listen for play-video events from Sparky panel
+  useEffect(() => {
+    const handlePlayVideo = (e: Event) => {
+      const src = (e as CustomEvent<{ src: string }>).detail?.src
+      if (src) setVideoModalSrc(src)
+    }
+    window.addEventListener('play-video', handlePlayVideo)
+    return () => window.removeEventListener('play-video', handlePlayVideo)
   }, [])
 
   const sidebarContent = (
@@ -113,8 +130,8 @@ export function AppShell({ children }: AppShellProps) {
         {sidebarContent}
       </div>
 
-      {/* Main content area — always shifted for Sparky panel on desktop */}
-      <div className="flex-1 flex flex-col min-w-0 overflow-hidden lg:mr-[400px]">
+      {/* Main content area — shifted for Sparky panel on desktop (unless expanded) */}
+      <div className={cn("flex-1 flex flex-col min-w-0 overflow-hidden transition-[margin] duration-250 ease-in-out", sparkyPanelOpen && !sparkyExpanded ? 'lg:mr-[400px]' : '')}>
         {/* Mobile top bar: hamburger + Flint logo (left) | search + bell + Sparky (right) */}
         <div className="md:hidden flex items-center justify-between px-4 py-3 border-b border-border bg-background flex-shrink-0">
           {/* Left: hamburger + Flint logo */}
@@ -184,14 +201,61 @@ export function AppShell({ children }: AppShellProps) {
       {/* Notifications panel */}
       <NotificationsPanel isOpen={notificationsOpen} onClose={() => setNotificationsOpen(false)} />
 
+      {/* Video modal — covers main content area between sidebar and Sparky panel */}
+      {videoModalSrc && (
+        <div
+          className="fixed inset-0 z-[999] flex items-center justify-center bg-background/95"
+          style={{
+            left: sidebarCollapsed ? 56 : 231,
+            right: sparkyPanelOpen ? (sparkyExpanded ? 0 : 400) : 0,
+          }}
+        >
+          <button
+            onClick={() => setVideoModalSrc(null)}
+            className="absolute top-4 right-4 w-9 h-9 rounded-lg flex items-center justify-center border-none bg-secondary text-foreground cursor-pointer hover:bg-secondary/80 transition-colors"
+            aria-label="Close video"
+          >
+            <IconX className="size-5" stroke={1.75} />
+          </button>
+          {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+          <video
+            src={videoModalSrc}
+            controls
+            autoPlay
+            className="max-w-[90%] max-h-[80vh] rounded-xl shadow-lg"
+          />
+        </div>
+      )}
+
       {/* Sparky AI panel */}
       <SparkyPanel
         isOpen={sparkyPanelOpen}
-        onClose={() => setSparkyPanelOpen(false)}
+        onClose={() => { setSparkyPanelOpen(false); setSparkyExpanded(false) }}
         sidebarCollapsed={sidebarCollapsed}
         pendingPrompt={pendingSparkyPrompt}
-        onPromptConsumed={() => setPendingSparkyPrompt(null)}
+        pendingIsVideoRequest={pendingIsVideoRequest}
+        onPromptConsumed={() => { setPendingSparkyPrompt(null); setPendingIsVideoRequest(false) }}
+        isExpanded={sparkyExpanded}
+        onExpandedChange={setSparkyExpanded}
       />
+
+      {/* Sparky FAB — desktop only, visible when panel is closed */}
+      {!sparkyPanelOpen && (
+        <button
+          onClick={() => setSparkyPanelOpen(true)}
+          className="fixed bottom-6 right-6 z-[1000] w-14 h-14 rounded-full p-0 border-none cursor-pointer animate-sparky-fab-enter hidden lg:flex items-center justify-center hover:scale-110 active:scale-95 transition-transform"
+          aria-label="Open Sparky AI assistant"
+        >
+          <Image
+            src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`}
+            alt="Sparky"
+            width={56}
+            height={56}
+            className="rounded-full"
+            unoptimized
+          />
+        </button>
+      )}
 
       {/* Persona switcher (floating bottom-center) */}
       <PersonaSwitcher />

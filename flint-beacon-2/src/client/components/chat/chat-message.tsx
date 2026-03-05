@@ -19,6 +19,7 @@ import {
   IconMessageCircle,
   IconBolt,
   IconMessageReport,
+  IconPlayerPlayFilled,
 } from '@tabler/icons-react'
 import {
   DropdownMenu,
@@ -35,6 +36,9 @@ interface ChatMessageProps {
   name?: string
   className?: string
   animation?: 'wiggle' | 'thought-bubble' | 'text-stream'
+  contentType?: 'text' | 'video'
+  videoSrc?: string
+  onVideoClick?: (src: string) => void
 }
 
 export function ChatMessage({
@@ -44,6 +48,9 @@ export function ChatMessage({
   name,
   className,
   animation,
+  contentType,
+  videoSrc,
+  onVideoClick,
 }: ChatMessageProps) {
   const isUser = role === 'user'
   const animationClass = animation === 'wiggle' ? 'animate-wiggle'
@@ -87,6 +94,20 @@ export function ChatMessage({
           <div className="text-sm leading-relaxed text-foreground">
             {content}
           </div>
+          {contentType === 'video' && videoSrc && (
+            <button
+              onClick={() => onVideoClick?.(videoSrc)}
+              className="mt-3 relative group rounded-xl overflow-hidden cursor-pointer border border-border hover:border-foreground/20 transition-all bg-transparent p-0"
+            >
+              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+              <video src={videoSrc} className="w-full max-w-[300px] rounded-xl" muted preload="metadata" />
+              <div className="absolute inset-0 flex items-center justify-center bg-black/20 group-hover:bg-black/30 transition-colors rounded-xl">
+                <div className="w-12 h-12 rounded-full bg-white/90 flex items-center justify-center">
+                  <IconPlayerPlayFilled className="size-6 text-foreground ml-0.5" />
+                </div>
+              </div>
+            </button>
+          )}
           <div className="flex items-center gap-0.5 mt-1.5">
             <button
               className="h-7 w-7 rounded-md flex items-center justify-center text-muted-foreground

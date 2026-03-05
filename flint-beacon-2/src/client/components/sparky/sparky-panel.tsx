@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect, useCallback } from 'react'
 import { ChevronDown, Sparkles, Table2, FileText, MessageCircle, ClipboardList, BookOpen, BarChart3, Users } from 'lucide-react'
-import { IconPencilPlus } from '@tabler/icons-react'
+import { IconPencilPlus, IconMaximize, IconMinimize, IconX } from '@tabler/icons-react'
+import { usePathname } from 'next/navigation'
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip'
 import { cn } from '@/lib/utils'
 import { ChatBox } from '@/client/components/chat/chat-box'
@@ -15,12 +16,15 @@ interface SparkyPanelProps {
   onClose: () => void
   sidebarCollapsed: boolean
   pendingPrompt?: string | null
+  pendingIsVideoRequest?: boolean
   onPromptConsumed?: () => void
+  isExpanded: boolean
+  onExpandedChange: (expanded: boolean) => void
 }
 
 interface RecentItem { id: string; icon: 'table' | 'file' | 'message' | 'clipboard' | 'chart' | 'book' | 'users'; color: 'peach' | 'blue' | 'green' | 'purple'; title: string; type: string; time: string }
 
-interface Message { id: string; role: 'user' | 'assistant'; content: string; animation?: 'wiggle' | 'thought-bubble' | 'text-stream' }
+interface Message { id: string; role: 'user' | 'assistant'; content: string; animation?: 'wiggle' | 'thought-bubble' | 'text-stream'; contentType?: 'text' | 'video'; videoSrc?: string }
 
 interface MockSession { name: string; messages: Message[] }
 
@@ -214,9 +218,9 @@ function getContextualResponse(prompt: string, role: Role): string {
   return genericResponses[Math.floor(Math.random() * genericResponses.length)]
 }
 
-export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, onPromptConsumed }: SparkyPanelProps) {
+export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, pendingIsVideoRequest, onPromptConsumed, isExpanded, onExpandedChange }: SparkyPanelProps) {
   const { role, user, isNewUser } = useRole()
-  const [isExpanded, setIsExpanded] = useState(false)
+  const pathname = usePathname()
   const [dropdownOpen, setDropdownOpen] = useState(false)
   const [messages, setMessages] = useState<Message[]>([])
   const [currentConversation, setCurrentConversation] = useState<string | null>(null)
@@ -231,6 +235,9 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
     setMessages(session.messages)
     setCurrentConversation(session.name)
   }, [role, isNewUser])
+
+  // Auto-collapse expanded panel on navigation
+  useEffect(() => { onExpandedChange(false) }, [pathname, onExpandedChange])
 
   useEffect(() => { if (contentRef.current) contentRef.current.scrollTop = contentRef.current.scrollHeight }, [messages])
 
@@ -247,7 +254,7 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
   }, [])
 
   // Animated send flow: user message (wiggle) → thought bubble → response (stream)
-  const sendWithAnimation = useCallback((prompt: string) => {
+  const sendWithAnimation = useCallback((prompt: string, options?: { isVideoRequest?: boolean }) => {
     const userMsg: Message = {
       id: `prompt-${Date.now()}`,
       role: 'user',
@@ -265,6 +272,19 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
       setTimeout(() => {
         setMessages((prev) => {
           const withoutThought = prev.filter((m) => m.id !== thoughtId)
+          if (options?.isVideoRequest) {
+            return [
+              ...withoutThought,
+              {
+                id: `resp-${Date.now()}`,
+                role: 'assistant' as const,
+                content: "Here's your custom Flint walkthrough! Click to watch:",
+                contentType: 'video' as const,
+                videoSrc: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/97dde5bd-b3ad-4a5d-a8f0-1a0c6c2fc1da.mp4`,
+                animation: 'text-stream' as const,
+              },
+            ]
+          }
           return [
             ...withoutThought,
             {
@@ -282,10 +302,10 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
   // Handle programmatic sends from quick start / capability cards
   useEffect(() => {
     if (pendingPrompt && isOpen) {
-      sendWithAnimation(pendingPrompt)
+      sendWithAnimation(pendingPrompt, { isVideoRequest: pendingIsVideoRequest || false })
       onPromptConsumed?.()
     }
-  }, [pendingPrompt, isOpen, sendWithAnimation, onPromptConsumed])
+  }, [pendingPrompt, isOpen, sendWithAnimation, onPromptConsumed, pendingIsVideoRequest])
 
   const handleSend = (value: string) => {
     sendWithAnimation(value)
@@ -301,9 +321,19 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
   return (
     <>
       <div className={cn('fixed inset-0 bg-black/30 z-[1001] transition-opacity duration-200 lg:hidden', isOpen ? 'opacity-100' : 'opacity-0 pointer-events-none hidden')} onClick={onClose} />
-      <aside aria-label="Sparky AI assistant" className={cn('fixed top-0 right-0 h-screen bg-[#FFFDFB] dark:bg-background border-l border-border z-[1002] flex flex-col transition-[transform,width] duration-250 ease-in-out', isOpen ? 'translate-x-0' : 'translate-x-full lg:translate-x-0', isExpanded ? (sidebarCollapsed ? 'w-[calc(100vw-56px)]' : 'w-[calc(100vw-231px)]') : 'w-[400px]', 'max-md:w-full')}>
+      <aside aria-label="Sparky AI assistant" className={cn('fixed top-0 right-0 h-screen bg-[#FFFDFB] dark:bg-background border-l border-border z-[1002] flex flex-col transition-[transform,width] duration-250 ease-in-out', isOpen ? 'translate-x-0' : 'translate-x-full', isExpanded ? (sidebarCollapsed ? 'w-[calc(100vw-56px)]' : 'w-[calc(100vw-231px)]') : 'w-[400px]', 'max-md:w-full')}>
         <div className="flex items-center justify-between p-4 border-b border-border relative shadow-[0_2px_8px_-2px_rgba(0,0,0,0.06)]">
           <div className="flex items-center gap-2">
+            <TooltipProvider delayDuration={300}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" aria-label="Train Sparky">
+                    <Sparkles className="size-[18px]" />
+                  </button>
+                </TooltipTrigger>
+                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">Train Sparky</TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
             <button className="flex items-center gap-2 bg-transparent border border-border rounded-full py-1 pl-1 pr-2.5 cursor-pointer transition-all hover:bg-secondary hover:border-muted-foreground" onClick={() => setDropdownOpen(!dropdownOpen)} aria-expanded={dropdownOpen} aria-label="Switch conversation">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/sparky.png`} alt="Sparky" className="w-7 h-7 rounded-full object-cover" />
@@ -315,19 +345,31 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
             <TooltipProvider delayDuration={300}>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" onClick={handleNewConversation} aria-label="New session">
-                    <IconPencilPlus className="size-[18px]" stroke={1.75} />
+                  <button
+                    onClick={() => onExpandedChange(!isExpanded)}
+                    className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground"
+                    aria-label={isExpanded ? 'Minimize panel' : 'Maximize panel'}
+                  >
+                    {isExpanded ? (
+                      <IconMinimize className="size-[18px]" stroke={1.75} />
+                    ) : (
+                      <IconMaximize className="size-[18px]" stroke={1.75} />
+                    )}
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">New session</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">{isExpanded ? 'Minimize' : 'Maximize'}</TooltipContent>
               </Tooltip>
               <Tooltip>
                 <TooltipTrigger asChild>
-                  <button className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground" aria-label="Train Sparky">
-                    <Sparkles className="size-[18px]" />
+                  <button
+                    onClick={onClose}
+                    className="w-8 h-8 rounded-lg border-none bg-transparent text-muted-foreground cursor-pointer flex items-center justify-center transition-all hover:bg-secondary hover:text-foreground"
+                    aria-label="Close Sparky"
+                  >
+                    <IconX className="size-[18px]" stroke={1.75} />
                   </button>
                 </TooltipTrigger>
-                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">Train Sparky</TooltipContent>
+                <TooltipContent side="bottom" sideOffset={4} className="z-[1100]">Close</TooltipContent>
               </Tooltip>
             </TooltipProvider>
           </div>
@@ -363,6 +405,9 @@ export function SparkyPanel({ isOpen, onClose, sidebarCollapsed, pendingPrompt, 
               name={message.role === 'user' ? user.name : 'Sparky'}
               className="mb-4"
               animation={message.animation}
+              contentType={message.contentType}
+              videoSrc={message.videoSrc}
+              onVideoClick={(src) => window.dispatchEvent(new CustomEvent('play-video', { detail: { src } }))}
             />
           ))}
         </div>

@@ -9,7 +9,7 @@ errors=0
 
 # Extract all /images/* paths from source files
 # Match /images/filename.ext patterns (must have a filename with extension)
-paths=$(grep -roh '/images/[a-zA-Z0-9._-]\+\.[a-zA-Z]\+' src/ 2>/dev/null | sort -u)
+paths=$(grep -roh '/images/[a-zA-Z0-9._-]\+\.[a-zA-Z0-9]\+' src/ 2>/dev/null | sort -u)
 
 for img in $paths; do
   file="public${img}"

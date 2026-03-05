@@ -1,5 +1,6 @@
 'use client'
 
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -51,6 +52,7 @@ import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
 import { InsightCard } from '@/client/components/cards/insight-card'
 import { GradientIcon } from '@/client/components/ui/gradient-icon'
+import { ChatBox } from '@/client/components/chat/chat-box'
 import { useRole } from '@/client/components/role-context'
 import { mockClasses } from '@/common/constants'
 import {
@@ -141,6 +143,64 @@ const homeSuggestions: Record<string, Suggestion[]> = {
     { label: "Show me Paris\u2019s recent teacher feedback", icon: IconMessage, iconColor: quickStartIconColors[2] },
     { label: "What can Sparky tell me as a parent?", icon: IconSparkles, iconColor: quickStartIconColors[3] },
   ],
+}
+
+function VideoWalkthroughCard() {
+  return (
+    <button
+      onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: 'Create a custom video walkthrough of Flint for me', isVideoRequest: true } }))}
+      className={cn(
+        'flex items-center gap-4 rounded-xl px-5 py-4 w-full mb-4',
+        'border border-transparent hover:border-brand-dark-hover',
+        'transition-all cursor-pointer bg-brand-deep-brown text-left'
+      )}
+    >
+      <IconVideo className="size-8 text-primary flex-shrink-0" stroke={1.5} />
+      <span className="text-sm font-medium text-brand-cream">Ask Sparky to create a custom video walkthrough of Flint for me</span>
+    </button>
+  )
+}
+
+const homeTipMessages = [
+  'Use / to add an action and @ to describe a member',
+  'Drag any file here and Sparky will analyze it',
+  'Sparky can now generate videos on any subject',
+  'Tell Sparky if you need it to remember something forever',
+  'Use Command+K to search or just ask Sparky',
+]
+
+function HomeChatBox() {
+  const [tipIndex, setTipIndex] = useState(0)
+  const [tipPhase, setTipPhase] = useState<'in' | 'out'>('in')
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setTipPhase('out')
+      setTimeout(() => {
+        setTipIndex((prev) => (prev + 1) % homeTipMessages.length)
+        setTipPhase('in')
+      }, 600)
+    }, 30000)
+    return () => clearInterval(interval)
+  }, [])
+
+  return (
+    <div className="mb-6">
+      <ChatBox
+        placeholder="What would you like to do today?"
+        onSend={(msg) => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: msg } }))}
+      />
+      <p
+        key={tipIndex}
+        className={cn(
+          'text-[11px] text-muted-foreground mt-2 text-center',
+          tipPhase === 'in' ? 'animate-tip-in' : 'animate-tip-out'
+        )}
+      >
+        {homeTipMessages[tipIndex]}
+      </p>
+    </div>
+  )
 }
 
 function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
@@ -273,7 +333,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
             {greeting}, {userName}
           </h1>
-
+          <HomeChatBox />
           <SuggestionCards suggestions={homeSuggestions.teacher} />
           <CapabilityCards role="teacher" />
         </div>
@@ -417,6 +477,8 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
             Welcome to Flint, {userName}! 🎉
           </h1>
           <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
+          <HomeChatBox />
+          <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.teacherNew} />
           <CapabilityCards role="teacher" />
         </div>
@@ -459,6 +521,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
             {greeting}, {userName}
           </h1>
+          <HomeChatBox />
           <SuggestionCards suggestions={homeSuggestions.admin} />
         </div>
 
@@ -612,6 +675,8 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
             Welcome to Flint, {userName}! 🎉
           </h1>
           <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
+          <HomeChatBox />
+          <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.adminNew} />
         </div>
 
@@ -665,6 +730,7 @@ function StudentHomepage({ greeting, userName }: { greeting: string; userName: s
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
             {greeting}, {userName}
           </h1>
+          <HomeChatBox />
           <SuggestionCards suggestions={homeSuggestions.student} />
           <CapabilityCards role="student" />
         </div>
@@ -816,6 +882,8 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
           <p className="text-base text-muted-foreground mb-6">
             You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
           </p>
+          <HomeChatBox />
+          <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.studentNew} />
           <CapabilityCards role="student" />
         </div>
@@ -885,6 +953,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
             {greeting}, {userName}
           </h1>
+          <HomeChatBox />
           <SuggestionCards suggestions={homeSuggestions.parent} />
         </div>
 
@@ -1014,6 +1083,8 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
           <p className="text-base text-muted-foreground mb-6">
             You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
           </p>
+          <HomeChatBox />
+          <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.parentNew} />
         </div>
 
