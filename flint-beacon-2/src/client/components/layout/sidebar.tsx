@@ -72,7 +72,6 @@ import {
   SIDEBAR_WIDTH,
 } from '@/common/constants'
 import { useRole } from '@/client/components/role-context'
-import { FlintLogo } from '@/client/components/icons/flint-logo'
 
 /* ── Icon lookup ── */
 const iconMap: Record<string, TablerIcon> = {
@@ -142,72 +141,68 @@ export function Sidebar({
     >
       {/* ── Header zone: Flint logo + panel toggle ── */}
       <div className={cn(
-        'flex items-center flex-shrink-0 h-11',
-        collapsed ? 'justify-center px-2' : 'justify-between px-4'
+        'flex items-center flex-shrink-0 h-11 transition-[padding] duration-200 ease-in-out',
+        collapsed ? 'pl-[23px]' : 'pl-4 pr-2'
       )}>
-        {/* Logo: flame icon (always) + "Flint" text (fades on collapse) */}
-        <div className="flex items-center">
-          {/* Flame icon — always visible, hover cross-fade when collapsed */}
-          <div className="relative w-7 h-7 flex items-center justify-center flex-shrink-0">
-            <FlintLogo
-              size={18}
+        {/* Logo — full PNG clips to icon-only on collapse, position animates */}
+        <div className="relative flex-shrink-0">
+          <div className={cn(
+            'overflow-hidden h-[18px] transition-[width] duration-200 ease-in-out',
+            collapsed ? 'w-[18px]' : 'w-[67px]'
+          )}>
+            <Image
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude.png`}
+              alt=""
+              width={67}
+              height={18}
               className={cn(
-                'text-primary transition-opacity duration-200',
-                collapsed && 'group-hover/sidebar:opacity-0'
+                'h-[18px] w-auto transition-opacity duration-200',
+                collapsed && 'group-hover/sidebar:opacity-0',
+                'dark:hidden'
               )}
+              unoptimized
+              aria-hidden
             />
-            {collapsed && onToggleCollapse && (
-              <button
-                onClick={onToggleCollapse}
-                aria-label="Expand sidebar"
-                className="absolute inset-0 w-7 h-7 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-all duration-200 opacity-0 group-hover/sidebar:opacity-100 hover:bg-secondary hover:text-foreground"
-              >
-                <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
-              </button>
-            )}
-          </div>
-          {/* "Flint" wordmark — clips logo image to text-only, collapses on sidebar close */}
-          <div
-            className={cn(
-              'overflow-hidden transition-all',
-              collapsed
-                ? 'w-0 opacity-0 duration-100 ease-in'
-                : 'w-[52px] opacity-100 ml-px duration-200 delay-75 ease-out'
-            )}
-          >
-            <div className="relative h-[18px] w-[52px] overflow-hidden">
-              <Image
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude.png`}
-                alt=""
-                width={75}
-                height={18}
-                className="h-[18px] w-auto absolute -left-[18px] top-0 transition-opacity duration-100 dark:opacity-0"
-                unoptimized
-                aria-hidden
-              />
-              <Image
-                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude-dark.png`}
-                alt=""
-                width={75}
-                height={18}
-                className="h-[18px] w-auto absolute -left-[18px] top-0 opacity-0 transition-opacity duration-100 dark:opacity-100"
-                unoptimized
-                aria-hidden
-              />
-            </div>
+            <Image
+              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude-dark.png`}
+              alt=""
+              width={67}
+              height={18}
+              className={cn(
+                'h-[18px] w-auto transition-opacity duration-200',
+                collapsed && 'group-hover/sidebar:opacity-0',
+                'hidden dark:block'
+              )}
+              unoptimized
+              aria-hidden
+            />
           </div>
           <span className="sr-only">Flint</span>
+
+          {/* Expand overlay — fades in on hover when collapsed */}
+          {collapsed && onToggleCollapse && (
+            <button
+              onClick={onToggleCollapse}
+              aria-label="Expand sidebar"
+              className="absolute inset-0 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-all duration-200 opacity-0 group-hover/sidebar:opacity-100 hover:bg-secondary hover:text-foreground"
+            >
+              <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
+            </button>
+          )}
         </div>
 
-        {/* Collapse toggle (expanded only) */}
+        {/* Spacer + collapse toggle (expanded only) */}
         {!collapsed && onToggleCollapse && (
-          <button
-            onClick={onToggleCollapse}
-            aria-label="Collapse sidebar"
-            className="w-7 h-7 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-          >
-            <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
-          </button>
+          <>
+            <div className="flex-1" />
+            <button
+              onClick={onToggleCollapse}
+              aria-label="Collapse sidebar"
+              className="w-7 h-7 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+            >
+              <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
+            </button>
+          </>
         )}
       </div>
 

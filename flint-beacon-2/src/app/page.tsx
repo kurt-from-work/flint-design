@@ -363,44 +363,41 @@ function SuggestedActivities() {
           <button
             key={idea.title}
             onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: idea.prompt } }))}
-            className={cn(
-              'flex flex-col items-start gap-2 rounded-xl p-4',
-              'border border-transparent hover:border-brand-dark-hover',
-              'transition-all cursor-pointer bg-brand-deep-brown text-left'
-            )}
+            className="text-left w-full"
           >
-            <div className="flex items-center gap-2">
-              <span className="text-lg leading-none">{idea.emoji}</span>
-              <span className="text-sm font-semibold text-brand-cream">{idea.title}</span>
-            </div>
-            <span className="text-xs text-brand-cream/60 leading-relaxed">{idea.description}</span>
-            <div className="flex items-center justify-between w-full mt-1">
-              <span className="text-[11px] text-brand-cream/40">{idea.className}</span>
-              <span className="text-xs font-medium text-primary flex items-center gap-1">
-                Build this <IconArrowRight className="size-3" stroke={2} />
-              </span>
-            </div>
+            <Card variant="interactive" className="gap-2 h-full">
+              <div className="flex items-center gap-2">
+                <span className="text-lg leading-none">{idea.emoji}</span>
+                <span className="text-sm font-semibold text-foreground">{idea.title}</span>
+              </div>
+              <p className="text-xs text-muted-foreground leading-relaxed">{idea.description}</p>
+              <div className="flex items-center justify-between w-full mt-auto">
+                <span className="text-[11px] text-muted-foreground">{idea.className}</span>
+                <span className="text-xs font-medium text-primary flex items-center gap-1">
+                  Build this <IconArrowRight className="size-3" stroke={2} />
+                </span>
+              </div>
+            </Card>
           </button>
         ))}
       </div>
       <div className="mt-3 flex justify-center">
         {exhausted ? (
-          <Link
-            href="/activities/new"
-            className="inline-flex items-center gap-2 text-sm font-medium text-primary no-underline hover:underline"
-          >
-            <IconRocket className="size-4" stroke={1.75} />
-            Let&apos;s build a new activity
+          <Link href="/activities/new" className="no-underline">
+            <Button variant="ghost" size="sm">
+              <IconRocket className="size-4" stroke={1.75} />
+              Let&apos;s build a new activity
+            </Button>
           </Link>
         ) : (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             onClick={() => setRefreshCount((c) => c + 1)}
-            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
           >
             <IconRefresh className="size-4" stroke={1.75} />
             Show me more ideas
-            <span className="text-xs text-muted-foreground/60">({SUGGESTED_MAX_REFRESHES - refreshCount} left)</span>
-          </button>
+          </Button>
         )}
       </div>
     </div>
@@ -457,18 +454,12 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
-        {/* Full-width hero: greeting + chatbox + alert */}
+        {/* Full-width hero: greeting + chatbox */}
         <div className="animate-fade-up">
           <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
           <HomeChatBox />
-          <AlertBanner
-            variant="urgent"
-            message="3 lab reports are overdue for Honors Biology"
-            actionLabel="Grade now"
-            actionHref="/gradebook"
-          />
         </div>
 
         {/* 2-column layout: everything below hero */}
@@ -559,6 +550,14 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
 
           {/* ── Right column (280px, no card containers) ── */}
           <div className="space-y-8">
+            {/* Alert */}
+            <AlertBanner
+              variant="urgent"
+              message="3 lab reports are overdue for Honors Biology"
+              actionLabel="Grade now"
+              actionHref="/gradebook"
+            />
+
             {/* Needs grading */}
             {needsGrading.length > 0 && (
               <div>
