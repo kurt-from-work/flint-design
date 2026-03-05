@@ -72,6 +72,7 @@ import {
   SIDEBAR_WIDTH,
 } from '@/common/constants'
 import { useRole } from '@/client/components/role-context'
+import { FlintLogo } from '@/client/components/icons/flint-logo'
 
 /* ── Icon lookup ── */
 const iconMap: Record<string, TablerIcon> = {
@@ -140,43 +141,47 @@ export function Sidebar({
       style={{ width: collapsed ? SIDEBAR_WIDTH.collapsed : SIDEBAR_WIDTH.expanded }}
     >
       {/* ── Header zone: Flint logo + panel toggle ── */}
+      {/* Padding transition slides the icon from its in-logo position (pl-4)
+          to the collapsed-center position (pl-[23px]). The logo/icon swap is
+          instant (conditional render), so only the position animates. */}
       <div className={cn(
         'flex items-center flex-shrink-0 h-11 transition-[padding] duration-200 ease-in-out',
         collapsed ? 'pl-[23px]' : 'pl-4 pr-2'
       )}>
-        {/* Logo — full PNG clips to icon-only on collapse, position animates */}
         <div className="relative flex-shrink-0">
-          <div className={cn(
-            'overflow-hidden h-[18px] transition-[width] duration-200 ease-in-out',
-            collapsed ? 'w-[18px]' : 'w-[67px]'
-          )}>
-            <Image
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude.png`}
-              alt=""
-              width={67}
-              height={18}
-              className={cn(
-                'h-[18px] w-auto transition-opacity duration-200',
-                collapsed && 'group-hover/sidebar:opacity-0',
-                'dark:hidden'
-              )}
-              unoptimized
-              aria-hidden
+          {/* Full PNG logo — shown when expanded (instant mount/unmount) */}
+          {!collapsed && (
+            <>
+              <Image
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude.png`}
+                alt=""
+                width={67}
+                height={18}
+                className="h-[18px] w-auto dark:hidden"
+                unoptimized
+                aria-hidden
+              />
+              <Image
+                src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude-dark.png`}
+                alt=""
+                width={67}
+                height={18}
+                className="h-[18px] w-auto hidden dark:block"
+                unoptimized
+                aria-hidden
+              />
+            </>
+          )}
+
+          {/* FlintLogo icon — shown when collapsed (instant mount/unmount).
+              Fades out on hover to reveal the expand button underneath. */}
+          {collapsed && (
+            <FlintLogo
+              size={18}
+              className="text-foreground transition-opacity duration-200 group-hover/sidebar:opacity-0"
             />
-            <Image
-              src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude-dark.png`}
-              alt=""
-              width={67}
-              height={18}
-              className={cn(
-                'h-[18px] w-auto transition-opacity duration-200',
-                collapsed && 'group-hover/sidebar:opacity-0',
-                'hidden dark:block'
-              )}
-              unoptimized
-              aria-hidden
-            />
-          </div>
+          )}
+
           <span className="sr-only">Flint</span>
 
           {/* Expand overlay — fades in on hover when collapsed */}

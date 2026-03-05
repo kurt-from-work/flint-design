@@ -558,13 +558,26 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               actionHref="/gradebook"
             />
 
+            {/* Recent */}
+            <div>
+              <SectionHeader label="Recent" />
+              <div>
+                {recentItems.map((item, i) => (
+                  <Link key={i} href={item.href} className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl cursor-pointer no-underline hover:bg-secondary/60 transition-colors">
+                    <span className="text-lg flex-shrink-0 leading-none">{item.emoji}</span>
+                    <div className="flex-1 min-w-0">
+                      <div className="text-sm font-medium text-foreground truncate">{item.title}</div>
+                      <div className="text-xs text-muted-foreground">{item.type} · {item.time}</div>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+
             {/* Needs grading */}
             {needsGrading.length > 0 && (
               <div>
-                <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-section-header">Needs grading</span>
-                  <span className="text-xs font-semibold text-status-red">{needsGrading.reduce((sum, a) => sum + a.needsAttention, 0)}</span>
-                </div>
+                <SectionHeader label="Needs grading" seeAllHref="/gradebook" />
                 <div>
                   {needsGrading.map((activity) => {
                     const cls = activity.classIds.map((id) => mockClasses.find((c) => c.id === id)).filter(Boolean)
@@ -605,22 +618,6 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
                     </Link>
                   )
                 })}
-              </div>
-            </div>
-
-            {/* Recent */}
-            <div>
-              <SectionHeader label="Recent" />
-              <div>
-                {recentItems.map((item, i) => (
-                  <Link key={i} href={item.href} className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl cursor-pointer no-underline hover:bg-secondary/60 transition-colors">
-                    <span className="text-lg flex-shrink-0 leading-none">{item.emoji}</span>
-                    <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-foreground truncate">{item.title}</div>
-                      <div className="text-xs text-muted-foreground">{item.type} · {item.time}</div>
-                    </div>
-                  </Link>
-                ))}
               </div>
             </div>
 
