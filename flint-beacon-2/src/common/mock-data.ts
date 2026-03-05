@@ -1675,3 +1675,72 @@ export const adminWorkspaceHealth = {
     '6 teachers haven\'t uploaded curriculum standards',
   ],
 };
+
+// ---------------------------------------------------------------------------
+// Admin — Setup Checklist (shared by new + returning admin homepages)
+// ---------------------------------------------------------------------------
+
+export interface AdminSetupStep {
+  emoji: string
+  title: string
+  desc: string
+  href: string
+  cta: string
+  done: boolean
+}
+
+export const adminSetupChecklist: AdminSetupStep[] = [
+  { emoji: '🏫', title: 'Set up your workspace', desc: 'Configure your school name, term dates, and grade levels.', href: '/settings', cta: 'Configure workspace', done: true },
+  { emoji: '📅', title: 'Set term dates', desc: 'Define semester start/end dates and grading periods.', href: '/settings', cta: 'Set dates', done: true },
+  { emoji: '🔗', title: 'Connect your LMS', desc: 'Link your learning management system for automatic roster sync.', href: '/settings', cta: 'Connect LMS', done: false },
+  { emoji: '📋', title: 'Upload curriculum standards', desc: 'Upload AP, IB, or Common Core standards for alignment tracking.', href: '/curriculum', cta: 'Upload curriculum', done: false },
+  { emoji: '👥', title: 'Invite teachers', desc: 'Add teachers and staff to your workspace so they can start creating.', href: '/staff', cta: 'Invite teachers', done: false },
+  { emoji: '📚', title: 'Create class groups', desc: 'Organize students into classes and assign teachers.', href: '/classes', cta: 'Create groups', done: false },
+  { emoji: '🎯', title: 'Review grading policies', desc: 'Set up grade scales, weighting, and report card formats.', href: '/gradebook', cta: 'Review policies', done: false },
+  { emoji: '📊', title: 'Configure analytics', desc: 'Choose which engagement and performance metrics to track.', href: '/analytics', cta: 'Set up dashboards', done: false },
+];
+
+// ---------------------------------------------------------------------------
+// Teacher — Suggested Activity Ideas (6 batches × 4 = 24 ideas)
+// ---------------------------------------------------------------------------
+
+export interface SuggestedActivity {
+  title: string
+  description: string
+  className: string
+  emoji: string
+  prompt: string
+}
+
+export const suggestedActivityIdeas: SuggestedActivity[] = [
+  // Batch 0 (initial)
+  { title: 'Mitosis Sequence Sort', description: 'Students drag-and-drop mitosis phases into correct order with visual diagrams', className: 'Honors Biology', emoji: '🧬', prompt: 'Build an interactive mitosis sequence sorting activity for Honors Biology' },
+  { title: 'Periodic Table Scavenger Hunt', description: 'Find elements by clues about their properties, electron configs, and uses', className: 'Honors Chemistry', emoji: '⚗️', prompt: 'Build a periodic table scavenger hunt activity for Honors Chemistry' },
+  { title: 'Lab Report Peer Review', description: 'Guided peer review rubric for the Cell Division lab with feedback prompts', className: 'Honors Biology', emoji: '🔬', prompt: 'Build a lab report peer review activity for Honors Biology Cell Division lab' },
+  { title: 'Mole Conversion Challenge', description: 'Timed problem set converting between moles, grams, and particles', className: 'AP Chemistry', emoji: '🧪', prompt: 'Build a mole conversion challenge activity for AP Chemistry' },
+  // Batch 1
+  { title: 'Ecosystem Food Web Builder', description: 'Construct food webs from species cards and predict impact of removing a species', className: 'Honors Biology', emoji: '🌿', prompt: 'Build an ecosystem food web builder activity for Honors Biology' },
+  { title: 'Acid-Base Titration Sim', description: 'Virtual titration with indicator color changes and pH curve graphing', className: 'AP Chemistry', emoji: '🧫', prompt: 'Build a virtual acid-base titration simulation for AP Chemistry' },
+  { title: 'DNA Replication Walkthrough', description: 'Step-by-step annotation of DNA replication with enzyme identification', className: 'AP Biology', emoji: '🧬', prompt: 'Build a DNA replication walkthrough activity for AP Biology' },
+  { title: 'Balancing Equations Race', description: 'Competitive timed activity to balance chemical equations with increasing difficulty', className: 'Honors Chemistry', emoji: '⚖️', prompt: 'Build a balancing equations race activity for Honors Chemistry' },
+  // Batch 2
+  { title: 'Cell Organelle Trading Cards', description: 'Students create trading cards for organelles with stats, functions, and analogies', className: 'Biology 9', emoji: '🃏', prompt: 'Build a cell organelle trading cards activity for Biology 9' },
+  { title: 'Reaction Rate Factors Lab', description: 'Design experiments testing temperature, concentration, and catalyst effects on rate', className: 'AP Chemistry', emoji: '⏱️', prompt: 'Build a reaction rate factors virtual lab for AP Chemistry' },
+  { title: 'Natural Selection Simulation', description: 'Run generations of a population with varying traits and environmental pressures', className: 'AP Biology', emoji: '🦎', prompt: 'Build a natural selection simulation for AP Biology' },
+  { title: 'Lewis Structure Workshop', description: 'Draw Lewis structures and predict molecular geometry for common compounds', className: 'Honors Chemistry', emoji: '⚛️', prompt: 'Build a Lewis structure drawing workshop for Honors Chemistry' },
+  // Batch 3
+  { title: 'Photosynthesis vs Respiration Venn', description: 'Compare and contrast the two processes with drag-and-drop fact sorting', className: 'Honors Biology', emoji: '☀️', prompt: 'Build a photosynthesis vs respiration comparison activity for Honors Biology' },
+  { title: 'Stoichiometry Word Problems', description: 'Real-world stoichiometry scenarios: baking, industrial chemistry, medicine dosing', className: 'AP Chemistry', emoji: '📐', prompt: 'Build real-world stoichiometry word problems for AP Chemistry' },
+  { title: 'Microscope Skills Challenge', description: 'Identify specimens from microscope images with progressive difficulty levels', className: 'Biology 9', emoji: '🔬', prompt: 'Build a microscope skills challenge for Biology 9' },
+  { title: 'Thermodynamics Energy Diagrams', description: 'Draw and interpret energy diagrams for exothermic and endothermic reactions', className: 'AP Chemistry', emoji: '🔥', prompt: 'Build a thermodynamics energy diagram activity for AP Chemistry' },
+  // Batch 4
+  { title: 'Genetics Probability Lab', description: 'Calculate offspring probabilities using Punnett squares and chi-square analysis', className: 'AP Biology', emoji: '🎲', prompt: 'Build a genetics probability lab for AP Biology' },
+  { title: 'Electrochemistry Cell Builder', description: 'Construct galvanic and electrolytic cells by selecting electrodes and solutions', className: 'AP Chemistry', emoji: '🔋', prompt: 'Build an electrochemistry cell builder for AP Chemistry' },
+  { title: 'Biome Classification Activity', description: 'Sort organisms and climate data to identify and characterize major biomes', className: 'Biology 9', emoji: '🌍', prompt: 'Build a biome classification activity for Biology 9' },
+  { title: 'Gas Laws Problem Set', description: 'Apply Boyle\'s, Charles\'s, and ideal gas law to solve real-world scenarios', className: 'Honors Chemistry', emoji: '💨', prompt: 'Build a gas laws problem set for Honors Chemistry' },
+  // Batch 5
+  { title: 'Protein Folding Challenge', description: 'Explore how amino acid sequences determine protein structure and function', className: 'AP Biology', emoji: '🧩', prompt: 'Build a protein folding challenge for AP Biology' },
+  { title: 'Redox Reaction Identifier', description: 'Assign oxidation numbers and identify what\'s oxidized vs reduced in reactions', className: 'AP Chemistry', emoji: '⚡', prompt: 'Build a redox reaction identifier activity for AP Chemistry' },
+  { title: 'Plant Cell vs Animal Cell', description: 'Interactive comparison with labeled diagrams and function matching', className: 'Biology 9', emoji: '🌱', prompt: 'Build a plant cell vs animal cell comparison for Biology 9' },
+  { title: 'Solution Dilution Calculator', description: 'Practice M1V1=M2V2 with visual beaker representations and real lab contexts', className: 'Honors Chemistry', emoji: '💧', prompt: 'Build a solution dilution calculator activity for Honors Chemistry' },
+];

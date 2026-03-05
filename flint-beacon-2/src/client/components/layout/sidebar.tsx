@@ -141,15 +141,22 @@ export function Sidebar({
       style={{ width: collapsed ? SIDEBAR_WIDTH.collapsed : SIDEBAR_WIDTH.expanded }}
     >
       {/* ── Header zone: Flint logo + panel toggle ── */}
-      <div className={cn('flex items-center flex-shrink-0 h-11', collapsed ? 'justify-center px-2' : 'justify-between px-4')}>
-        {collapsed ? (
-          /* Collapsed: logo + expand icon occupy same space, cross-fade on nav hover */
-          <div className="relative w-7 h-7 flex items-center justify-center">
+      <div className={cn(
+        'flex items-center flex-shrink-0 h-11',
+        collapsed ? 'justify-center px-2' : 'justify-between px-4'
+      )}>
+        {/* Logo: flame icon (always) + "Flint" text (fades on collapse) */}
+        <div className="flex items-center">
+          {/* Flame icon — always visible, hover cross-fade when collapsed */}
+          <div className="relative w-7 h-7 flex items-center justify-center flex-shrink-0">
             <FlintLogo
               size={18}
-              className="text-primary absolute transition-opacity duration-200 opacity-100 group-hover/sidebar:opacity-0"
+              className={cn(
+                'text-primary transition-opacity duration-200',
+                collapsed && 'group-hover/sidebar:opacity-0'
+              )}
             />
-            {onToggleCollapse && (
+            {collapsed && onToggleCollapse && (
               <button
                 onClick={onToggleCollapse}
                 aria-label="Expand sidebar"
@@ -159,38 +166,48 @@ export function Sidebar({
               </button>
             )}
           </div>
-        ) : (
-          /* Expanded: Flint wordmark + collapse toggle */
-          <>
-            <div className="relative h-5 w-[72px]">
+          {/* "Flint" wordmark — clips logo image to text-only, collapses on sidebar close */}
+          <div
+            className={cn(
+              'overflow-hidden transition-all',
+              collapsed
+                ? 'w-0 opacity-0 duration-100 ease-in'
+                : 'w-[52px] opacity-100 ml-px duration-200 delay-75 ease-out'
+            )}
+          >
+            <div className="relative h-[18px] w-[52px] overflow-hidden">
               <Image
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude.png`}
-                alt="Flint"
-                width={72}
-                height={24}
-                className="absolute inset-0 h-5 w-auto transition-opacity duration-100 dark:opacity-0"
+                alt=""
+                width={75}
+                height={18}
+                className="h-[18px] w-auto absolute -left-[18px] top-0 transition-opacity duration-100 dark:opacity-0"
                 unoptimized
+                aria-hidden
               />
               <Image
                 src={`${process.env.NEXT_PUBLIC_BASE_PATH || ''}/images/flint-logo-claude-dark.png`}
                 alt=""
-                width={72}
-                height={24}
-                className="absolute inset-0 h-5 w-auto opacity-0 transition-opacity duration-100 dark:opacity-100"
+                width={75}
+                height={18}
+                className="h-[18px] w-auto absolute -left-[18px] top-0 opacity-0 transition-opacity duration-100 dark:opacity-100"
                 unoptimized
                 aria-hidden
               />
             </div>
-            {onToggleCollapse && (
-              <button
-                onClick={onToggleCollapse}
-                aria-label="Collapse sidebar"
-                className="w-7 h-7 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
-              >
-                <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
-              </button>
-            )}
-          </>
+          </div>
+          <span className="sr-only">Flint</span>
+        </div>
+
+        {/* Collapse toggle (expanded only) */}
+        {!collapsed && onToggleCollapse && (
+          <button
+            onClick={onToggleCollapse}
+            aria-label="Collapse sidebar"
+            className="w-7 h-7 rounded-md flex items-center justify-center border-none bg-transparent cursor-pointer text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground"
+          >
+            <IconLayoutSidebar className="size-[18px]" stroke={1.75} />
+          </button>
         )}
       </div>
 

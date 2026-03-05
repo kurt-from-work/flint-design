@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { toast } from 'sonner'
@@ -49,8 +49,12 @@ import {
   IconAlertTriangle,
   IconCircleDashedCheck,
   IconFileReport,
+  IconRefresh,
+  IconChevronDown,
+  IconChevronUp,
 } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
+import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { cn } from '@/lib/utils'
@@ -76,6 +80,8 @@ import {
   adminTeacherMetrics,
   adminStudentMetrics,
   adminWorkspaceHealth,
+  suggestedActivityIdeas,
+  adminSetupChecklist,
 } from '@/common/mock-data'
 
 /* ── Mock upcoming calendar events ── */
@@ -341,6 +347,66 @@ function CapabilityCards({ role }: { role: 'student' | 'teacher' }) {
   )
 }
 
+const SUGGESTED_BATCH_SIZE = 4
+const SUGGESTED_MAX_REFRESHES = 5
+
+function SuggestedActivities() {
+  const [refreshCount, setRefreshCount] = useState(0)
+  const batch = suggestedActivityIdeas.slice(refreshCount * SUGGESTED_BATCH_SIZE, refreshCount * SUGGESTED_BATCH_SIZE + SUGGESTED_BATCH_SIZE)
+  const exhausted = refreshCount >= SUGGESTED_MAX_REFRESHES
+
+  return (
+    <div>
+      <SectionHeader label="Suggested activities" />
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        {batch.map((idea) => (
+          <button
+            key={idea.title}
+            onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: idea.prompt } }))}
+            className={cn(
+              'flex flex-col items-start gap-2 rounded-xl p-4',
+              'border border-transparent hover:border-brand-dark-hover',
+              'transition-all cursor-pointer bg-brand-deep-brown text-left'
+            )}
+          >
+            <div className="flex items-center gap-2">
+              <span className="text-lg leading-none">{idea.emoji}</span>
+              <span className="text-sm font-semibold text-brand-cream">{idea.title}</span>
+            </div>
+            <span className="text-xs text-brand-cream/60 leading-relaxed">{idea.description}</span>
+            <div className="flex items-center justify-between w-full mt-1">
+              <span className="text-[11px] text-brand-cream/40">{idea.className}</span>
+              <span className="text-xs font-medium text-primary flex items-center gap-1">
+                Build this <IconArrowRight className="size-3" stroke={2} />
+              </span>
+            </div>
+          </button>
+        ))}
+      </div>
+      <div className="mt-3 flex justify-center">
+        {exhausted ? (
+          <Link
+            href="/activities/new"
+            className="inline-flex items-center gap-2 text-sm font-medium text-primary no-underline hover:underline"
+          >
+            <IconRocket className="size-4" stroke={1.75} />
+            Let&apos;s build a new activity
+          </Link>
+        ) : (
+          <button
+            onClick={() => setRefreshCount((c) => c + 1)}
+            className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+          >
+            <IconRefresh className="size-4" stroke={1.75} />
+            Show me more ideas
+            <span className="text-xs text-muted-foreground/60">({SUGGESTED_MAX_REFRESHES - refreshCount} left)</span>
+          </button>
+        )}
+      </div>
+    </div>
+  )
+}
+
 export default function HomePage() {
   const { role, user, isNewUser } = useRole()
 
@@ -384,16 +450,18 @@ export default function HomePage() {
 function TeacherHomepage({ greeting, userName }: { greeting: string; userName: string }) {
   const activeActivities = beaconActivities.filter((a) => a.status === 'active')
   const assignedToGroups = activeActivities.filter((a) => a.classIds.length > 0).slice(0, 4)
+  const needsGrading = activeActivities.filter((a) => a.needsAttention > 0).slice(0, 4)
+  const thisWeekEvents = upcomingEvents.slice(0, 3)
   useHomepageToast('Paris Geller just completed the Cell Division Lab Report', { type: 'success' })
 
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
-        <div className="mb-20 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
+        {/* Full-width hero: greeting + chatbox + alert */}
+        <div className="animate-fade-up">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
-          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">3 activities need grading · 2 deadlines this week</p>
           <HomeChatBox />
           <AlertBanner
             variant="urgent"
@@ -401,13 +469,19 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
             actionLabel="Grade now"
             actionHref="/gradebook"
           />
-          <SuggestionCards suggestions={homeSuggestions.teacher} />
-          <CapabilityCards role="teacher" />
         </div>
 
-        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
+        {/* 2-column layout: everything below hero */}
+        <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 mt-10 animate-fade-up" style={{ animationDelay: '100ms' }}>
+          {/* ── Left column (main) ── */}
           <div className="space-y-8">
-            {/* PM Priority #4: Action items for student needs (elevated) */}
+            {/* Priority #1: Suggested activities */}
+            <SuggestedActivities />
+
+            {/* Quick start prompts */}
+            <SuggestionCards suggestions={homeSuggestions.teacher} />
+
+            {/* Action items for student needs */}
             {teacherInsights.filter((i) => i.type === 'needs-attention').length > 0 && (
               <div>
                 <SectionHeader label="Action items" seeAllHref="/activities" />
@@ -419,7 +493,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             )}
 
-            {/* PM Priority #3: Student progress (elevated) */}
+            {/* Student progress: activities assigned */}
             <div>
               <SectionHeader label="Activities assigned to classes" seeAllHref="/activities" />
               <div className="flex flex-col gap-3">
@@ -450,7 +524,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             </div>
 
-            {/* Celebrations (pushed down from top) */}
+            {/* Celebrations */}
             {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
               <div>
                 <SectionHeader label="Celebrations" seeAllHref="/activities" />
@@ -462,7 +536,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             )}
 
-            {/* Professional development (pushed to bottom) */}
+            {/* Professional development */}
             <div>
               <SectionHeader label="Professional development" seeAllHref="/libraries" />
               <div className="flex flex-col gap-3">
@@ -483,15 +557,67 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
             </div>
           </div>
 
+          {/* ── Right column (280px, no card containers) ── */}
           <div className="space-y-8">
+            {/* Needs grading */}
+            {needsGrading.length > 0 && (
+              <div>
+                <div className="flex items-baseline justify-between mb-2">
+                  <span className="text-section-header">Needs grading</span>
+                  <span className="text-xs font-semibold text-status-red">{needsGrading.reduce((sum, a) => sum + a.needsAttention, 0)}</span>
+                </div>
+                <div>
+                  {needsGrading.map((activity) => {
+                    const cls = activity.classIds.map((id) => mockClasses.find((c) => c.id === id)).filter(Boolean)
+                    const className = cls[0]?.name || 'Unknown'
+                    const emoji = cls[0]?.emoji || '📄'
+                    return (
+                      <Link key={activity.id} href="/gradebook" className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl no-underline hover:bg-secondary/60 transition-colors">
+                        <span className="text-lg flex-shrink-0 leading-none">{emoji}</span>
+                        <div className="flex-1 min-w-0">
+                          <div className="text-sm font-medium text-foreground truncate">{activity.title}</div>
+                          <div className="text-xs text-muted-foreground">{className} · {activity.needsAttention} ungraded</div>
+                        </div>
+                      </Link>
+                    )
+                  })}
+                </div>
+              </div>
+            )}
+
+            {/* This week */}
+            <div>
+              <SectionHeader label="This week" />
+              <div>
+                {thisWeekEvents.map((ev, i) => {
+                  const endsWithDue = ev.title.endsWith(' Due')
+                  const activityName = endsWithDue ? ev.title.slice(0, -4) : ev.title
+                  return (
+                    <Link key={i} href="/calendar" className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl no-underline hover:bg-secondary/60 transition-colors">
+                      <span className="text-lg flex-shrink-0 leading-none">{ev.emoji}</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="text-sm text-foreground truncate">
+                          <span className="font-medium">{activityName}</span>
+                          {endsWithDue && <span className="font-normal text-muted-foreground"> Due</span>}
+                        </div>
+                        <div className="text-xs text-muted-foreground">{ev.className}</div>
+                      </div>
+                      <span className={cn('text-xs font-semibold flex-shrink-0', ev.urgent ? 'text-status-red' : 'text-muted-foreground')}>{ev.date}</span>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+
+            {/* Recent */}
             <div>
               <SectionHeader label="Recent" />
               <div>
                 {recentItems.map((item, i) => (
                   <Link key={i} href={item.href} className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl cursor-pointer no-underline hover:bg-secondary/60 transition-colors">
-                    <span className="text-2xl flex-shrink-0 leading-none">{item.emoji}</span>
+                    <span className="text-lg flex-shrink-0 leading-none">{item.emoji}</span>
                     <div className="flex-1 min-w-0">
-                      <div className="text-sm font-medium text-foreground">{item.title}</div>
+                      <div className="text-sm font-medium text-foreground truncate">{item.title}</div>
                       <div className="text-xs text-muted-foreground">{item.type} · {item.time}</div>
                     </div>
                   </Link>
@@ -499,6 +625,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             </div>
 
+            {/* Coming up */}
             <div>
               <SectionHeader label="Coming up" />
               <div>
@@ -507,7 +634,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
                   const activityName = endsWithDue ? ev.title.slice(0, -4) : ev.title
                   return (
                     <Link key={i} href="/calendar" className="flex items-center gap-3 py-2.5 px-3 -mx-3 rounded-xl no-underline hover:bg-secondary/60 transition-colors">
-                      <span className="text-2xl flex-shrink-0 leading-none">{ev.emoji}</span>
+                      <span className="text-lg flex-shrink-0 leading-none">{ev.emoji}</span>
                       <div className="flex-1 min-w-0">
                         <div className="text-sm text-foreground truncate">
                           <span className="font-medium">{activityName}</span>
@@ -587,6 +714,14 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
 
 function AdminHomepage({ greeting, userName }: { greeting: string; userName: string }) {
   useHomepageToast('Weekly usage report is ready to view', { type: 'info' })
+  const [checklistExpanded, setChecklistExpanded] = useState(false)
+
+  const doneCount = adminSetupChecklist.filter((s) => s.done).length
+  const checklistProgress = Math.round((doneCount / adminSetupChecklist.length) * 100)
+  const firstIncompleteStep = adminSetupChecklist.find((s) => !s.done)
+  const CHECKLIST_COLLAPSED_COUNT = 4
+  const visibleSteps = checklistExpanded ? adminSetupChecklist : adminSetupChecklist.slice(0, CHECKLIST_COLLAPSED_COUNT)
+  const hiddenCount = adminSetupChecklist.length - CHECKLIST_COLLAPSED_COUNT
 
   return (
     <div>
@@ -608,6 +743,71 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
+            {/* Setup checklist — top priority for admin */}
+            <div>
+              <SectionHeader label="Setup checklist" />
+              <Card className="gap-0 overflow-hidden">
+                {/* Progress bar */}
+                <div className="flex items-center justify-between mb-2">
+                  <span className="text-xs font-medium text-muted-foreground">Setup completion</span>
+                  <span className="text-sm font-bold text-foreground">{checklistProgress}%</span>
+                </div>
+                <div className="h-2 bg-secondary rounded-full overflow-hidden mb-4">
+                  <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${checklistProgress}%` }} />
+                </div>
+
+                {/* Checklist items */}
+                <div className="space-y-1">
+                  {visibleSteps.map((step, i) => (
+                    <Link key={i} href={step.href} className="flex items-start gap-3 py-2.5 px-3 -mx-3 rounded-xl no-underline hover:bg-secondary/60 transition-colors">
+                      <span className="text-lg flex-shrink-0 leading-none mt-0.5">{step.emoji}</span>
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <span className={cn('text-sm font-medium', step.done ? 'text-muted-foreground line-through' : 'text-foreground')}>{step.title}</span>
+                          {step.done && (
+                            <div className="w-5 h-5 rounded-full bg-status-green/15 flex items-center justify-center flex-shrink-0">
+                              <IconCheck className="size-3 text-status-green" stroke={2} />
+                            </div>
+                          )}
+                        </div>
+                        <p className="text-xs text-muted-foreground leading-relaxed mt-0.5">{step.desc}</p>
+                        {!step.done && (
+                          <span className="text-xs font-semibold text-primary mt-1 flex items-center gap-1">
+                            {step.cta} <IconArrowRight className="size-3" stroke={2} />
+                          </span>
+                        )}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+
+                {/* Expand/collapse toggle */}
+                {hiddenCount > 0 && (
+                  <button
+                    onClick={() => setChecklistExpanded(!checklistExpanded)}
+                    className="flex items-center justify-center gap-1.5 w-full py-2 mt-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors border-none bg-transparent cursor-pointer"
+                  >
+                    {checklistExpanded ? (
+                      <>Show fewer <IconChevronUp className="size-3" stroke={2} /></>
+                    ) : (
+                      <>Show {hiddenCount} more items <IconChevronDown className="size-3" stroke={2} /></>
+                    )}
+                  </button>
+                )}
+
+                {/* CTA button */}
+                {firstIncompleteStep && (
+                  <div className="mt-3 pt-3 border-t border-border">
+                    <Link href={firstIncompleteStep.href} className="no-underline">
+                      <Button className="w-full" size="sm">
+                        {doneCount > 0 ? 'Continue setup' : 'Begin setup'} <IconArrowRight className="size-3.5 ml-1" stroke={2} />
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+              </Card>
+            </div>
+
             {/* PM Priority #1: How teachers use Flint */}
             <div>
               <SectionHeader label="Teacher usage" seeAllHref="/staff" />
@@ -661,30 +861,6 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
                   </div>
                 </Card>
               </div>
-            </div>
-
-            {/* PM Priority #3: Workspace setup gaps */}
-            <div>
-              <SectionHeader label="Workspace health" seeAllHref="/settings" />
-              <Card className="gap-3">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-medium text-muted-foreground">Setup completion</span>
-                  <span className="text-sm font-bold text-foreground">{adminWorkspaceHealth.setupCompletion}%</span>
-                </div>
-                <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                  <div className="h-full rounded-full bg-primary" style={{ width: `${adminWorkspaceHealth.setupCompletion}%` }} />
-                </div>
-                {adminWorkspaceHealth.gaps.length > 0 && (
-                  <div className="space-y-1.5">
-                    {adminWorkspaceHealth.gaps.map((gap, i) => (
-                      <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
-                        <IconCircleDashedCheck className="size-3.5 text-status-yellow flex-shrink-0" stroke={1.75} />
-                        {gap}
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </Card>
             </div>
 
             {/* PM Priority #4: Anything concerning */}
@@ -843,12 +1019,9 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
    ══════════════════════════════════════════════ */
 
 function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: string }) {
-  const steps = [
-    { emoji: '🏫', title: 'Set up your workspace', desc: 'Configure your school name, term dates, and grade levels.', href: '/settings', cta: 'Configure workspace', done: true },
-    { emoji: '🔗', title: 'Connect your LMS', desc: 'Link your learning management system for automatic data sync.', href: '/settings', cta: 'Connect LMS', done: false },
-    { emoji: '📋', title: 'Upload curriculum standards', desc: 'Upload AP, IB, or Common Core standards for alignment tracking.', href: '/curriculum', cta: 'Upload curriculum', done: false },
-    { emoji: '👥', title: 'Invite teachers', desc: 'Add teachers and staff to your workspace so they can start creating.', href: '/staff', cta: 'Invite teachers', done: false },
-  ]
+  const newDoneCount = adminSetupChecklist.filter((s) => s.done).length
+  const newProgress = Math.round((newDoneCount / adminSetupChecklist.length) * 100)
+  const newFirstIncomplete = adminSetupChecklist.find((s) => !s.done)
 
   return (
     <div>
@@ -865,8 +1038,20 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
 
         <div className="animate-fade-up" style={{ animationDelay: '100ms' }}>
           <SectionHeader label="Setup checklist" />
+
+          {/* Progress bar */}
+          <Card className="gap-0 mb-4">
+            <div className="flex items-center justify-between mb-2">
+              <span className="text-xs font-medium text-muted-foreground">{newDoneCount} of {adminSetupChecklist.length} complete</span>
+              <span className="text-sm font-bold text-foreground">{newProgress}%</span>
+            </div>
+            <div className="h-2 bg-secondary rounded-full overflow-hidden">
+              <div className="h-full rounded-full bg-primary transition-all duration-300" style={{ width: `${newProgress}%` }} />
+            </div>
+          </Card>
+
           <div className="flex flex-col gap-3">
-            {steps.map((step, i) => (
+            {adminSetupChecklist.map((step, i) => (
               <Link key={i} href={step.href} className="no-underline">
                 <Card variant="interactive" className="gap-2">
                   <div className="flex items-start gap-3">
@@ -892,6 +1077,17 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
               </Link>
             ))}
           </div>
+
+          {/* Begin setup CTA */}
+          {newFirstIncomplete && (
+            <div className="mt-4">
+              <Link href={newFirstIncomplete.href} className="no-underline">
+                <Button className="w-full" size="sm">
+                  {newDoneCount > 0 ? 'Continue setup' : 'Begin setup'} <IconArrowRight className="size-3.5 ml-1" stroke={2} />
+                </Button>
+              </Link>
+            </div>
+          )}
         </div>
 
         {/* What you'll unlock — preview of dashboard features */}

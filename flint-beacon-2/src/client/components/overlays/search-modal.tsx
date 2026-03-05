@@ -139,7 +139,7 @@ export function SearchModal({ isOpen, onClose }: SearchModalProps) {
         {/* Footer hint */}
         <div className="px-4 py-2.5 border-t border-border bg-secondary/30">
           <p className="text-xs text-muted-foreground text-center">
-            Press <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[0.625rem] font-mono">⌘K</kbd> to search anytime
+            Press <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[0.625rem] font-mono">⌘</kbd> + <kbd className="px-1.5 py-0.5 rounded bg-secondary text-[0.625rem] font-mono">K</kbd> to search anytime
           </p>
         </div>
       </DialogContent>
