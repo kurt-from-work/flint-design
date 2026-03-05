@@ -218,7 +218,7 @@ export default function ActivityCreatorPage() {
       </div>
 
       {/* ═══ Right panel: Session Preview ═══ */}
-      <div className="w-96 flex-shrink-0 flex-col bg-secondary/30 hidden lg:flex">
+      <div className="w-96 flex-shrink-0 flex-col hidden lg:flex">
         <SessionPreview
           activityName={activityName}
           activityEmoji={activityEmoji}

@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useRef, useEffect } from 'react'
+import Link from 'next/link'
 import Image from 'next/image'
-import { IconPlayerPlay, IconArrowLeft, IconMessage } from '@tabler/icons-react'
+import { IconPlayerPlay, IconArrowLeft, IconMessage, IconRobot, IconChevronDown } from '@tabler/icons-react'
 import { Button } from '@/components/ui/button'
 import { ChatMessage } from '@/client/components/chat/chat-message'
 import { ChatBox } from '@/client/components/chat/chat-box'
@@ -91,7 +92,7 @@ export function SessionPreview({
 
   return (
     <div className="flex flex-col h-full">
-      <div className="px-5 py-3 border-b border-border">
+      <div className="px-5 py-3">
         <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
           Session Preview
         </p>
@@ -99,11 +100,11 @@ export function SessionPreview({
 
       <div className="flex-1 overflow-y-auto">
         {/* Activity card preview */}
-        <div className="px-5 py-5">
-          <div className="bg-card border border-border rounded-xl p-4 space-y-3">
+        <div className="px-5 pb-5">
+          <div className="rounded-xl p-4 space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="text-2xl leading-none">{activityEmoji || '📝'}</span>
-              <span className="text-sm font-semibold text-foreground">
+              <span className="text-sm font-semibold text-foreground leading-tight">
                 {activityName || 'Untitled Activity'}
               </span>
             </div>
@@ -134,20 +135,74 @@ export function SessionPreview({
         </div>
 
         {/* Action buttons */}
-        <div className="px-5 space-y-2.5">
+        <div className="px-5 space-y-3">
           <Button
             variant="outline"
             className="w-full gap-2 justify-center"
             onClick={handleStartChat}
           >
             <IconPlayerPlay className="size-4" stroke={1.75} />
-            Start a session manually
+            Test this session as a student
           </Button>
 
-          <p className="text-xs text-muted-foreground text-center px-4">
-            Test how students will interact with this activity
-          </p>
+          <AutomatedSessionButton />
         </div>
+      </div>
+    </div>
+  )
+}
+
+const gradeOptions = ['Excellent', 'Good', 'Fair', 'Poor'] as const
+
+function AutomatedSessionButton() {
+  const [grade, setGrade] = useState<(typeof gradeOptions)[number]>('Excellent')
+  const [dropdownOpen, setDropdownOpen] = useState(false)
+
+  return (
+    <div className="space-y-2.5">
+      <Button
+        variant="outline"
+        className="w-full gap-2 justify-center"
+      >
+        <IconRobot className="size-4" stroke={1.75} />
+        Play automated session
+      </Button>
+
+      <p className="text-xs text-muted-foreground text-center px-2 leading-relaxed">
+        See generated responses based on a student receiving a grade of{' '}
+        <span className="relative inline-block">
+          <button
+            onClick={() => setDropdownOpen(!dropdownOpen)}
+            className="inline-flex items-center gap-0.5 bg-transparent border-none cursor-pointer p-0 text-xs font-semibold text-foreground underline underline-offset-2 decoration-primary"
+          >
+            {grade.toLowerCase()}
+            <IconChevronDown className="size-3" stroke={2} />
+          </button>
+          {dropdownOpen && (
+            <div className="absolute top-full left-0 mt-1 bg-popover border border-border rounded-lg shadow-lg py-1 z-50 min-w-[100px]">
+              {gradeOptions.map((opt) => (
+                <button
+                  key={opt}
+                  onClick={() => { setGrade(opt); setDropdownOpen(false) }}
+                  className={`w-full text-left px-3 py-1.5 text-xs bg-transparent border-none cursor-pointer transition-colors ${
+                    opt === grade ? 'text-foreground font-semibold bg-secondary' : 'text-muted-foreground hover:bg-secondary hover:text-foreground'
+                  }`}
+                >
+                  {opt}
+                </button>
+              ))}
+            </div>
+          )}
+        </span>
+      </p>
+
+      <div className="text-center">
+        <Link
+          href="/gradebook"
+          className="text-xs text-muted-foreground underline underline-offset-2 hover:text-foreground transition-colors"
+        >
+          Update activity grading rubric
+        </Link>
       </div>
     </div>
   )

@@ -1,6 +1,5 @@
 'use client'
 
-import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import {
@@ -161,44 +160,13 @@ function VideoWalkthroughCard() {
   )
 }
 
-const homeTipMessages = [
-  'Use / to add an action and @ to describe a member',
-  'Drag any file here and Sparky will analyze it',
-  'Sparky can now generate videos on any subject',
-  'Tell Sparky if you need it to remember something forever',
-  'Use Command+K to search or just ask Sparky',
-]
-
 function HomeChatBox() {
-  const [tipIndex, setTipIndex] = useState(0)
-  const [tipPhase, setTipPhase] = useState<'in' | 'out'>('in')
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setTipPhase('out')
-      setTimeout(() => {
-        setTipIndex((prev) => (prev + 1) % homeTipMessages.length)
-        setTipPhase('in')
-      }, 600)
-    }, 30000)
-    return () => clearInterval(interval)
-  }, [])
-
   return (
-    <div className="mb-6">
+    <div className="mb-6 sm:ml-[calc(25%+3px)]">
       <ChatBox
         placeholder="What would you like to do today?"
         onSend={(msg) => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: msg } }))}
       />
-      <p
-        key={tipIndex}
-        className={cn(
-          'text-[11px] text-muted-foreground mt-2 text-center',
-          tipPhase === 'in' ? 'animate-tip-in' : 'animate-tip-out'
-        )}
-      >
-        {homeTipMessages[tipIndex]}
-      </p>
     </div>
   )
 }
