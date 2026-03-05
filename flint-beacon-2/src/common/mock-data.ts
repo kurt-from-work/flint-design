@@ -1634,3 +1634,44 @@ export const mockBuilderSuggestions = [
   'Change the grading rubric',
   'Generate practice problems',
 ];
+
+// ---------------------------------------------------------------------------
+// Admin — Teacher Usage Metrics (Homepage persona restructure)
+// ---------------------------------------------------------------------------
+
+export const adminTeacherMetrics = {
+  activeTeachers: 42,
+  totalTeachers: 48,
+  activitiesCreatedThisWeek: 23,
+  avgSessionsPerTeacher: 8.4,
+  topTeachers: [
+    { name: 'Sarah Chen', avatar: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=128&h=128&fit=crop&crop=face', activities: 12, sessions: 34 },
+    { name: 'Marcus Webb', avatar: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=128&h=128&fit=crop&crop=face', activities: 8, sessions: 28 },
+    { name: 'Diana Reyes', avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=128&h=128&fit=crop&crop=face', activities: 7, sessions: 25 },
+  ],
+};
+
+// ---------------------------------------------------------------------------
+// Admin — Student Engagement Metrics (Homepage persona restructure)
+// ---------------------------------------------------------------------------
+
+export const adminStudentMetrics = {
+  activeStudents: 847,
+  totalStudents: 920,
+  sessionsThisWeek: 2340,
+  completionRate: 78,
+  trend: 'up' as const,
+  trendDelta: 5,
+};
+
+// ---------------------------------------------------------------------------
+// Admin — Workspace Health (Homepage persona restructure)
+// ---------------------------------------------------------------------------
+
+export const adminWorkspaceHealth = {
+  setupCompletion: 85,
+  gaps: [
+    'LMS integration not connected',
+    '6 teachers haven\'t uploaded curriculum standards',
+  ],
+};

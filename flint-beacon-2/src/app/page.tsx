@@ -1,7 +1,9 @@
 'use client'
 
+import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
+import { toast } from 'sonner'
 import {
   IconMessageCircle,
   IconBolt,
@@ -44,6 +46,9 @@ import {
   IconChartInfographic,
   IconTable,
   IconFileAnalytics,
+  IconAlertTriangle,
+  IconCircleDashedCheck,
+  IconFileReport,
 } from '@tabler/icons-react'
 import type { TablerIcon } from '@tabler/icons-react'
 import { Card } from '@/components/ui/card'
@@ -68,6 +73,9 @@ import {
   parentChildSummaries,
   parentUpcomingDeadlines,
   parentTeacherFeedback,
+  adminTeacherMetrics,
+  adminStudentMetrics,
+  adminWorkspaceHealth,
 } from '@/common/mock-data'
 
 /* ── Mock upcoming calendar events ── */
@@ -162,13 +170,96 @@ function VideoWalkthroughCard() {
 
 function HomeChatBox() {
   return (
-    <div className="mb-6 sm:ml-[calc(25%+3px)]">
+    <div className="mb-6 max-w-2xl mx-auto">
       <ChatBox
         placeholder="What would you like to do today?"
         onSend={(msg) => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: msg } }))}
       />
     </div>
   )
+}
+
+/* ── AlertBanner — persistent inline alert for urgent/actionable items ── */
+
+type AlertVariant = 'urgent' | 'info' | 'celebration'
+
+const alertVariantConfig: Record<AlertVariant, { icon: TablerIcon; bgClass: string; gradientFrom: string; gradientTo: string }> = {
+  urgent: { icon: IconAlertTriangle, bgClass: 'bg-status-red/8 border-status-red/20', gradientFrom: '#BE123C', gradientTo: '#E94060' },
+  info: { icon: IconBulb, bgClass: 'bg-status-blue/8 border-status-blue/20', gradientFrom: '#5658F1', gradientTo: '#818CF8' },
+  celebration: { icon: IconSparkles, bgClass: 'bg-status-green/8 border-status-green/20', gradientFrom: '#0D9488', gradientTo: '#5EEAD4' },
+}
+
+function AlertBanner({ variant, message, actionLabel, actionHref }: {
+  variant: AlertVariant
+  message: string
+  actionLabel?: string
+  actionHref?: string
+}) {
+  const config = alertVariantConfig[variant]
+  const BIcon = config.icon
+  return (
+    <div className={cn('flex items-center gap-3 rounded-xl border px-4 py-3 mb-6 animate-alert-banner-enter max-w-2xl mx-auto', config.bgClass)}>
+      <GradientIcon icon={BIcon} from={config.gradientFrom} to={config.gradientTo} size={20} />
+      <span className="text-sm text-foreground flex-1">{message}</span>
+      {actionLabel && actionHref && (
+        <Link href={actionHref} className="text-xs font-semibold text-primary no-underline hover:underline flex items-center gap-1 flex-shrink-0">
+          {actionLabel} <IconArrowRight className="size-3" stroke={2} />
+        </Link>
+      )}
+    </div>
+  )
+}
+
+/* ── ChatVsActivityCard — explains chats vs activities for new users ── */
+
+function ChatVsActivityCard() {
+  return (
+    <div className="grid grid-cols-2 gap-3 mb-6">
+      <button
+        onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: 'Help me get started' } }))}
+        className={cn(
+          'flex flex-col items-start gap-3 rounded-xl p-5',
+          'border border-transparent hover:border-brand-dark-hover',
+          'transition-all cursor-pointer bg-brand-deep-brown text-left'
+        )}
+      >
+        <IconMessageCircle className="size-7 text-primary" stroke={1.5} />
+        <div>
+          <h3 className="text-sm font-semibold text-brand-cream mb-1">Chats</h3>
+          <p className="text-xs text-brand-cream/70 leading-relaxed">Quick conversations with Sparky. Ask anything, get instant help.</p>
+        </div>
+      </button>
+      <Link href="/activities/new" className="no-underline">
+        <div className={cn(
+          'flex flex-col items-start gap-3 rounded-xl p-5 h-full',
+          'border border-transparent hover:border-brand-dark-hover',
+          'transition-all cursor-pointer bg-brand-deep-brown text-left'
+        )}>
+          <IconClipboard className="size-7 text-status-blue" stroke={1.5} />
+          <div>
+            <h3 className="text-sm font-semibold text-brand-cream mb-1">Activities</h3>
+            <p className="text-xs text-brand-cream/70 leading-relaxed">Structured learning experiences. Build lessons, quizzes, and assignments for students.</p>
+          </div>
+        </div>
+      </Link>
+    </div>
+  )
+}
+
+/* ── useHomepageToast — fires a toast once on mount ── */
+
+function useHomepageToast(message: string, options?: { type?: 'success' | 'info' | 'default' }) {
+  const hasFired = useRef(false)
+  useEffect(() => {
+    if (hasFired.current) return
+    hasFired.current = true
+    const timer = setTimeout(() => {
+      if (options?.type === 'success') toast.success(message)
+      else if (options?.type === 'info') toast.info(message)
+      else toast(message)
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, []) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
 function SuggestionCards({ suggestions }: { suggestions: Suggestion[] }) {
@@ -293,35 +384,33 @@ export default function HomePage() {
 function TeacherHomepage({ greeting, userName }: { greeting: string; userName: string }) {
   const activeActivities = beaconActivities.filter((a) => a.status === 'active')
   const assignedToGroups = activeActivities.filter((a) => a.classIds.length > 0).slice(0, 4)
+  useHomepageToast('Paris Geller just completed the Cell Division Lab Report', { type: 'success' })
 
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-20 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">3 activities need grading · 2 deadlines this week</p>
           <HomeChatBox />
+          <AlertBanner
+            variant="urgent"
+            message="3 lab reports are overdue for Honors Biology"
+            actionLabel="Grade now"
+            actionHref="/gradebook"
+          />
           <SuggestionCards suggestions={homeSuggestions.teacher} />
           <CapabilityCards role="teacher" />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
-            {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
-              <div>
-                <SectionHeader label="Celebrations" seeAllHref="/activities" />
-                <div className="flex flex-col gap-3">
-                  {teacherInsights.filter((i) => i.type === 'celebration').map((insight) => (
-                    <InsightCard key={insight.id} insight={insight} />
-                  ))}
-                </div>
-              </div>
-            )}
-
+            {/* PM Priority #4: Action items for student needs (elevated) */}
             {teacherInsights.filter((i) => i.type === 'needs-attention').length > 0 && (
               <div>
-                <SectionHeader label="What needs your attention" seeAllHref="/activities" />
+                <SectionHeader label="Action items" seeAllHref="/activities" />
                 <div className="flex flex-col gap-3">
                   {teacherInsights.filter((i) => i.type === 'needs-attention').map((insight) => (
                     <InsightCard key={insight.id} insight={insight} />
@@ -330,6 +419,7 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             )}
 
+            {/* PM Priority #3: Student progress (elevated) */}
             <div>
               <SectionHeader label="Activities assigned to classes" seeAllHref="/activities" />
               <div className="flex flex-col gap-3">
@@ -360,6 +450,19 @@ function TeacherHomepage({ greeting, userName }: { greeting: string; userName: s
               </div>
             </div>
 
+            {/* Celebrations (pushed down from top) */}
+            {teacherInsights.filter((i) => i.type === 'celebration').length > 0 && (
+              <div>
+                <SectionHeader label="Celebrations" seeAllHref="/activities" />
+                <div className="flex flex-col gap-3">
+                  {teacherInsights.filter((i) => i.type === 'celebration').map((insight) => (
+                    <InsightCard key={insight.id} insight={insight} />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Professional development (pushed to bottom) */}
             <div>
               <SectionHeader label="Professional development" seeAllHref="/libraries" />
               <div className="flex flex-col gap-3">
@@ -441,11 +544,12 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             Welcome to Flint, {userName}! 🎉
           </h1>
-          <p className="text-base text-muted-foreground mb-6">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">You&apos;ve been invited to Chilton Preparatory. Let&apos;s get you set up.</p>
           <HomeChatBox />
+          <ChatVsActivityCard />
           <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.teacherNew} />
           <CapabilityCards role="teacher" />
@@ -482,19 +586,108 @@ function TeacherNewHomepage({ greeting, userName }: { greeting: string; userName
    ══════════════════════════════════════════════ */
 
 function AdminHomepage({ greeting, userName }: { greeting: string; userName: string }) {
+  useHomepageToast('Weekly usage report is ready to view', { type: 'info' })
+
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-20 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">{adminTeacherMetrics.activeTeachers} teachers active · {adminStudentMetrics.sessionsThisWeek.toLocaleString()} student sessions this week · {adminInsights.filter((i) => i.type === 'needs-attention').length} areas need attention</p>
           <HomeChatBox />
+          <AlertBanner
+            variant="info"
+            message={`${adminTeacherMetrics.totalTeachers - adminTeacherMetrics.activeTeachers} teachers haven't created activities in 2 weeks`}
+            actionLabel="View staff"
+            actionHref="/staff"
+          />
           <SuggestionCards suggestions={homeSuggestions.admin} />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
+            {/* PM Priority #1: How teachers use Flint */}
+            <div>
+              <SectionHeader label="Teacher usage" seeAllHref="/staff" />
+              <div className="grid grid-cols-3 gap-3 mb-4">
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Active teachers</span>
+                  <span className="text-2xl font-bold text-foreground">{adminTeacherMetrics.activeTeachers}<span className="text-sm font-normal text-muted-foreground">/{adminTeacherMetrics.totalTeachers}</span></span>
+                </Card>
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Activities this week</span>
+                  <span className="text-2xl font-bold text-foreground">{adminTeacherMetrics.activitiesCreatedThisWeek}</span>
+                </Card>
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Avg sessions / teacher</span>
+                  <span className="text-2xl font-bold text-foreground">{adminTeacherMetrics.avgSessionsPerTeacher}</span>
+                </Card>
+              </div>
+              <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
+                {adminTeacherMetrics.topTeachers.map((teacher, i) => (
+                  <div key={i} className="flex items-center gap-3 px-4 py-2.5">
+                    <Image src={teacher.avatar} alt={teacher.name} width={28} height={28} className="rounded-full flex-shrink-0" unoptimized />
+                    <div className="flex-1 min-w-0">
+                      <span className="text-sm font-medium text-foreground">{teacher.name}</span>
+                    </div>
+                    <span className="text-xs text-muted-foreground">{teacher.activities} activities · {teacher.sessions} sessions</span>
+                  </div>
+                ))}
+              </Card>
+            </div>
+
+            {/* PM Priority #2: How students use Flint */}
+            <div>
+              <SectionHeader label="Student engagement" seeAllHref="/analytics" />
+              <div className="grid grid-cols-3 gap-3 mb-4">
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Active students</span>
+                  <span className="text-2xl font-bold text-foreground">{adminStudentMetrics.activeStudents}<span className="text-sm font-normal text-muted-foreground">/{adminStudentMetrics.totalStudents}</span></span>
+                </Card>
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Sessions this week</span>
+                  <span className="text-2xl font-bold text-foreground">{adminStudentMetrics.sessionsThisWeek.toLocaleString()}</span>
+                </Card>
+                <Card className="gap-1">
+                  <span className="text-xs text-muted-foreground">Completion rate</span>
+                  <div className="flex items-center gap-1.5">
+                    <span className="text-2xl font-bold text-foreground">{adminStudentMetrics.completionRate}%</span>
+                    <div className="flex items-center gap-0.5 text-status-green">
+                      <IconTrendingUp className="size-3.5" stroke={2} />
+                      <span className="text-xs font-semibold">+{adminStudentMetrics.trendDelta}%</span>
+                    </div>
+                  </div>
+                </Card>
+              </div>
+            </div>
+
+            {/* PM Priority #3: Workspace setup gaps */}
+            <div>
+              <SectionHeader label="Workspace health" seeAllHref="/settings" />
+              <Card className="gap-3">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-medium text-muted-foreground">Setup completion</span>
+                  <span className="text-sm font-bold text-foreground">{adminWorkspaceHealth.setupCompletion}%</span>
+                </div>
+                <div className="h-2 bg-secondary rounded-full overflow-hidden">
+                  <div className="h-full rounded-full bg-primary" style={{ width: `${adminWorkspaceHealth.setupCompletion}%` }} />
+                </div>
+                {adminWorkspaceHealth.gaps.length > 0 && (
+                  <div className="space-y-1.5">
+                    {adminWorkspaceHealth.gaps.map((gap, i) => (
+                      <div key={i} className="flex items-center gap-2 text-xs text-muted-foreground">
+                        <IconCircleDashedCheck className="size-3.5 text-status-yellow flex-shrink-0" stroke={1.75} />
+                        {gap}
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </Card>
+            </div>
+
+            {/* PM Priority #4: Anything concerning */}
             <div>
               <SectionHeader label="Areas needing attention" seeAllHref="/analytics" />
               <div className="flex flex-col gap-3">
@@ -504,6 +697,26 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
               </div>
             </div>
 
+            {/* PM Priority #5: Create reports */}
+            <div>
+              <SectionHeader label="Generate reports" />
+              <button
+                onClick={() => window.dispatchEvent(new CustomEvent('open-sparky', { detail: { prompt: 'Generate a usage report for parents and stakeholders covering this month\'s engagement, student progress, and teacher activity at Chilton Preparatory' } }))}
+                className={cn(
+                  'flex items-center gap-4 rounded-xl px-5 py-4 w-full',
+                  'border border-transparent hover:border-brand-dark-hover',
+                  'transition-all cursor-pointer bg-brand-deep-brown text-left'
+                )}
+              >
+                <IconFileReport className="size-7 text-primary flex-shrink-0" stroke={1.5} />
+                <div>
+                  <span className="text-sm font-medium text-brand-cream block">Ask Sparky to generate a report</span>
+                  <span className="text-xs text-brand-cream/60">Usage summaries, engagement trends, and progress reports for parents and stakeholders</span>
+                </div>
+              </button>
+            </div>
+
+            {/* Pushed down: Celebrations */}
             {adminInsights.filter((i) => i.type === 'celebration').length > 0 && (
               <div>
                 <SectionHeader label="Celebrations" seeAllHref="/analytics" />
@@ -515,6 +728,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
               </div>
             )}
 
+            {/* Pushed down: Staff activity detail */}
             <div>
               <SectionHeader label="Staff activity" seeAllHref="/staff" />
               <Card className="p-0 gap-0 divide-y divide-border overflow-hidden">
@@ -537,6 +751,7 @@ function AdminHomepage({ greeting, userName }: { greeting: string; userName: str
               </Card>
             </div>
 
+            {/* Pushed down: Professional development */}
             <div>
               <SectionHeader label="Professional development" seeAllHref="/libraries" />
               <div className="flex flex-col gap-3">
@@ -639,10 +854,10 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             Welcome to Flint, {userName}! 🎉
           </h1>
-          <p className="text-base text-muted-foreground mb-6">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">Your workspace is ready. Let&apos;s get Chilton Preparatory set up.</p>
           <HomeChatBox />
           <VideoWalkthroughCard />
           <SuggestionCards suggestions={homeSuggestions.adminNew} />
@@ -678,6 +893,28 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
             ))}
           </div>
         </div>
+
+        {/* What you'll unlock — preview of dashboard features */}
+        <div className="mt-10 animate-fade-up" style={{ animationDelay: '200ms' }}>
+          <SectionHeader label="What you'll unlock" />
+          <p className="text-xs text-muted-foreground -mt-1 mb-3">Complete your setup to access these insights.</p>
+          <div className="grid grid-cols-3 gap-3">
+            {[
+              { icon: IconUsers, label: 'Teacher usage', desc: 'See which teachers are most active and how they use Flint' },
+              { icon: IconChartBar, label: 'Student engagement', desc: 'Track student sessions, completion rates, and trends' },
+              { icon: IconFileReport, label: 'Reports', desc: 'Generate usage reports for parents and stakeholders' },
+            ].map((item) => {
+              const UIcon = item.icon
+              return (
+                <Card key={item.label} className="gap-2 opacity-60">
+                  <UIcon className="size-6 text-muted-foreground" stroke={1.75} />
+                  <h3 className="text-sm font-semibold text-foreground">{item.label}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{item.desc}</p>
+                </Card>
+              )
+            })}
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -690,54 +927,58 @@ function AdminNewHomepage({ greeting, userName }: { greeting: string; userName: 
 function StudentHomepage({ greeting, userName }: { greeting: string; userName: string }) {
   const activeAssignments = studentAssignments.filter((a) => a.status !== 'completed')
   const completedAssignments = studentAssignments.filter((a) => a.status === 'completed')
+  useHomepageToast('Reminder: Cell Division Lab Report due tomorrow')
 
   return (
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-24 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">{activeAssignments.length} assignment{activeAssignments.length !== 1 ? 's' : ''} due this week · Chemistry grade trending up ↑</p>
           <HomeChatBox />
+          <AlertBanner
+            variant="urgent"
+            message="Cell Division Lab Report is due tomorrow"
+            actionLabel="Start now"
+            actionHref="/activities/ba-3/overview"
+          />
+
+          {/* PM Priority #1: What's expected of me — elevated to hero area */}
+          {activeAssignments.length > 0 && (
+            <div className="mb-6">
+              <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Assigned to you</span>
+              <div className="flex flex-col gap-2 mt-3">
+                {activeAssignments.map((assignment) => {
+                  const daysUntilDue = Math.ceil((new Date(assignment.dueDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
+                  const isUrgent = daysUntilDue <= 2
+                  return (
+                    <Link key={assignment.id} href={`/activities/${assignment.activityId}/overview`} className="no-underline">
+                      <Card variant="interactive" className="gap-2">
+                        <div className="flex items-center justify-between">
+                          <Badge variant={assignment.status === 'in-progress' ? 'default' : 'outline'} className="text-xs">{assignment.status === 'in-progress' ? 'In Progress' : 'Not Started'}</Badge>
+                          <span className={cn('text-xs flex-shrink-0', isUrgent ? 'text-status-red font-semibold' : 'text-muted-foreground')}>Due in {daysUntilDue} days</span>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <span className="text-base flex-shrink-0">{assignment.classEmoji}</span>
+                          <h3 className="text-sm font-semibold text-foreground">{assignment.title}</h3>
+                        </div>
+                        <span className="text-xs text-muted-foreground">{assignment.className}</span>
+                      </Card>
+                    </Link>
+                  )
+                })}
+              </div>
+            </div>
+          )}
+
           <SuggestionCards suggestions={homeSuggestions.student} />
           <CapabilityCards role="student" />
         </div>
 
         <div className="grid grid-cols-1 min-[1400px]:grid-cols-[minmax(0,1fr)_280px] gap-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div className="space-y-8">
-            <div>
-              <SectionHeader label="Assigned to you" seeAllHref="/activities" />
-              {activeAssignments.length === 0 ? (
-                <Card className="p-8 gap-2 text-center">
-                  <IconCheck className="size-10 text-status-green mx-auto mb-2" stroke={1.75} />
-                  <h3 className="text-sm font-semibold text-foreground">You&apos;re all caught up!</h3>
-                  <p className="text-xs text-muted-foreground">No assignments due right now.</p>
-                </Card>
-              ) : (
-                <div className="flex flex-col gap-3">
-                  {activeAssignments.map((assignment) => {
-                    const daysUntilDue = Math.ceil((new Date(assignment.dueDate).getTime() - new Date().getTime()) / (1000 * 60 * 60 * 24))
-                    const isUrgent = daysUntilDue <= 2
-                    return (
-                      <Link key={assignment.id} href={`/activities/${assignment.activityId}/overview`} className="no-underline">
-                        <Card variant="interactive" className="gap-2">
-                          <div className="flex items-center justify-between">
-                            <Badge variant={assignment.status === 'in-progress' ? 'default' : 'outline'} className="text-xs">{assignment.status === 'in-progress' ? 'In Progress' : 'Not Started'}</Badge>
-                            <span className={cn('text-xs flex-shrink-0', isUrgent ? 'text-status-red font-semibold' : 'text-muted-foreground')}>Due in {daysUntilDue} days</span>
-                          </div>
-                          <div className="flex items-center gap-2">
-                            <span className="text-base flex-shrink-0">{assignment.classEmoji}</span>
-                            <h3 className="text-sm font-semibold text-foreground">{assignment.title}</h3>
-                          </div>
-                          <span className="text-xs text-muted-foreground">{assignment.className}</span>
-                        </Card>
-                      </Link>
-                    )
-                  })}
-                </div>
-              )}
-            </div>
-
             {completedAssignments.length > 0 && (
               <div>
                 <SectionHeader label="Recently completed" seeAllHref="/gradebook" />
@@ -844,22 +1085,18 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             Welcome to Flint, {userName}! 🎉
           </h1>
-          <p className="text-base text-muted-foreground mb-6">
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">
             You&apos;re enrolled in {enrolledClasses.length} classes. No assignments yet — your teachers will add them soon.
           </p>
           <HomeChatBox />
-          <VideoWalkthroughCard />
-          <SuggestionCards suggestions={homeSuggestions.studentNew} />
-          <CapabilityCards role="student" />
-        </div>
 
-        <div className="space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
-          <div>
-            <SectionHeader label="Your classes" />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {/* PM Priority #1: What's expected — classes elevated to hero */}
+          <div className="mb-6">
+            <span className="text-[11px] font-semibold uppercase tracking-widest text-muted-foreground">Your classes</span>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-3">
               {enrolledClasses.map((cls) => (
                 <Link key={cls.id} href={`/classes/${cls.id}`} className="no-underline">
                   <Card variant="interactive" className="gap-1">
@@ -867,13 +1104,20 @@ function StudentNewHomepage({ greeting, userName }: { greeting: string; userName
                       <span className="text-lg">{cls.emoji}</span>
                       <h3 className="text-sm font-semibold text-foreground">{cls.name}</h3>
                     </div>
-                    <p className="text-xs text-muted-foreground">{cls.teacher} · No assignments yet</p>
+                    <p className="text-xs text-muted-foreground">{cls.teacher} · No assignments yet — check back soon!</p>
                   </Card>
                 </Link>
               ))}
             </div>
           </div>
 
+          <ChatVsActivityCard />
+          <VideoWalkthroughCard />
+          <SuggestionCards suggestions={homeSuggestions.studentNew} />
+          <CapabilityCards role="student" />
+        </div>
+
+        <div className="space-y-8 animate-fade-up" style={{ animationDelay: '100ms' }}>
           <div>
             <SectionHeader label="Try chatting with Sparky" />
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -918,7 +1162,7 @@ function ParentHomepage({ greeting, userName }: { greeting: string; userName: st
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-12 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-6 leading-tight tracking-tight max-w-2xl mx-auto">
             {greeting}, {userName}
           </h1>
           <HomeChatBox />
@@ -1045,10 +1289,10 @@ function ParentNewHomepage({ greeting, userName }: { greeting: string; userName:
     <div>
       <div className="pt-20 pb-6 px-6 md:pt-28 md:pb-8 md:px-10 lg:px-8 mx-auto">
         <div className="mb-16 animate-fade-up">
-          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight">
+          <h1 className="font-display text-[28px] md:text-[32px] font-semibold text-foreground mb-2 leading-tight tracking-tight max-w-2xl mx-auto">
             Welcome to Flint, {userName}! 🎉
           </h1>
-          <p className="text-base text-muted-foreground mb-6">
+          <p className="text-base text-muted-foreground mb-6 max-w-2xl mx-auto">
             You&apos;re connected to Paris and Eli&apos;s accounts at Chilton Preparatory.
           </p>
           <HomeChatBox />
